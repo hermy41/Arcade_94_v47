@@ -1,0 +1,2069 @@
+===== ARCADE94 COMPLETE SOURCE PART 06 OF 10 =====
+ORIGINAL FILE: Arcade_94_v47_Super_Lolo_HD.html
+SOURCE SHA-256: 17f8c708a25f9d1fb2500e3ffc81808e5f0e6f2aae631a46bc080080683347f2
+SOURCE LINES: 7976 TO 10038
+IMPORTANT: KEEP THIS FILE UNCHANGED
+===== SOURCE STARTS ON THE NEXT LINE =====
+    {
+      id: 4, name: 'STORM CITADEL', loc: 'COASTAL GRID · TEMPEST',
+      w: 1760, groundY: 204, theme: 'storm', music: 5,
+      sky: ['#050a18', '#152847', '#334e68'], gCol: ['#334155', '#1e293b', '#0f172a'],
+      bossName: 'TWIN SENTINELS', bossType: 'twins', bossX: 1620, arenaX: 1440, cpX: 880,
+      rankS: 19500, rankA: 14500, rankB: 10200, rankC: 6500,
+      brief: 'BREACH THE ELECTRIFIED CITADEL & SHUT DOWN THE LINKED TWIN SENTINELS.',
+      plats: [
+        { x: 150, y: 166, w: 68 }, { x: 255, y: 132, w: 66 }, { x: 355, y: 102, w: 70 },
+        { x: 475, y: 146, w: 78 }, { x: 615, y: 168, w: 72 }, { x: 725, y: 134, w: 74 },
+        { x: 940, y: 166, w: 76 }, { x: 1055, y: 130, w: 72 }, { x: 1165, y: 100, w: 68 },
+        { x: 1275, y: 152, w: 76 }, { x: 1480, y: 152, w: 58 }, { x: 1615, y: 152, w: 58 }
+      ],
+      moving: [
+        { x: 560, y: 126, w: 42, dx: 0, dy: 38, spd: 1.6 },
+        { x: 1225, y: 132, w: 40, dx: 34, dy: 0, spd: 1.6 }
+      ],
+      pits: [],
+      hazards: [
+        { x: 320, y: 184, w: 22, h: 20, k: 'elec', per: 2.6, on: 1.1 },
+        { x: 690, y: 184, w: 22, h: 20, k: 'elec', per: 2.4, on: 1.0 },
+        { x: 1030, y: 184, w: 22, h: 20, k: 'elec', per: 2.4, on: 1.0 },
+        { x: 1340, y: 184, w: 22, h: 20, k: 'elec', per: 2.5, on: 1.0 }
+      ],
+      barrels: [{ x: 455, y: 186 }, { x: 1130, y: 186 }],
+      workers: [{ x: 385, y: 86 }, { x: 1190, y: 84 }],
+      pickups: [
+        { x: 280, y: 118, k: 'wpn', v: 4 }, { x: 505, y: 132, k: 'shd', v: 1 },
+        { x: 755, y: 120, k: 'wpn', v: 5 }, { x: 870, y: 190, k: 'hp', v: 50 },
+        { x: 970, y: 152, k: 'gren', v: 3 }, { x: 1305, y: 138, k: 'wpn', v: 3 },
+        { x: 1415, y: 190, k: 'hp', v: 50 }
+      ],
+      enemies: [
+        { x: 210, y: 180, t: 'shield' }, { x: 280, y: 108, t: 'rifle' },
+        { x: 390, y: 78, t: 'turret' }, { x: 495, y: 122, t: 'gren' },
+        { x: 540, y: 90, t: 'drone' }, { x: 645, y: 180, t: 'walker' },
+        { x: 755, y: 110, t: 'rock' }, { x: 825, y: 180, t: 'mine' },
+        { x: 975, y: 142, t: 'rifle' }, { x: 1085, y: 106, t: 'turret' },
+        { x: 1150, y: 180, t: 'walker' }, { x: 1225, y: 92, t: 'drone' },
+        { x: 1310, y: 128, t: 'rock' }, { x: 1380, y: 180, t: 'shield' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 5, name: 'THE IRON HEART', loc: 'DOMINION COMMAND · CORE',
+      w: 1840, groundY: 204, theme: 'heart', music: 6,
+      sky: ['#090412', '#260b24', '#4c1124'], gCol: ['#3f3f46', '#27272a', '#18181b'],
+      bossName: 'OMEGA DOMINION', bossType: 'omega', bossX: 1690, arenaX: 1500, cpX: 920,
+      rankS: 23000, rankA: 17000, rankB: 12000, rankC: 7500,
+      brief: 'DESTROY OMEGA DOMINION INSIDE THE CENTRAL REACTOR & ESCAPE BEFORE DETONATION!',
+      plats: [
+        { x: 160, y: 164, w: 72 }, { x: 280, y: 134, w: 74 }, { x: 420, y: 164, w: 74 },
+        { x: 555, y: 136, w: 76 }, { x: 695, y: 164, w: 74 }, { x: 810, y: 132, w: 66 },
+        { x: 985, y: 162, w: 76 }, { x: 1115, y: 132, w: 74 }, { x: 1255, y: 162, w: 76 },
+        { x: 1380, y: 136, w: 66 }, { x: 1540, y: 156, w: 56 }, { x: 1660, y: 156, w: 56 }
+      ],
+      moving: [{ x: 650, y: 126, w: 42, dx: 40, dy: 0, spd: 1.7 }],
+      pits: [],
+      hazards: [
+        { x: 370, y: 184, w: 20, h: 20, k: 'elec', per: 2.3, on: 1.0 },
+        { x: 1080, y: 184, w: 20, h: 20, k: 'elec', per: 2.2, on: 1.0 }
+      ],
+      barrels: [{ x: 470, y: 186 }, { x: 1200, y: 186 }],
+      workers: [{ x: 585, y: 120 }, { x: 1145, y: 116 }],
+      pickups: [
+        { x: 195, y: 150, k: 'wpn', v: 2 }, { x: 455, y: 150, k: 'wpn', v: 4 },
+        { x: 725, y: 150, k: 'shd', v: 1 }, { x: 910, y: 190, k: 'hp', v: 55 },
+        { x: 1015, y: 148, k: 'wpn', v: 3 }, { x: 1285, y: 148, k: 'gren', v: 4 },
+        { x: 1470, y: 190, k: 'hp', v: 55 }
+      ],
+      enemies: [
+        { x: 220, y: 180, t: 'shield' }, { x: 310, y: 110, t: 'rock' },
+        { x: 430, y: 92, t: 'drone' }, { x: 490, y: 180, t: 'walker' },
+        { x: 585, y: 112, t: 'turret' }, { x: 660, y: 180, t: 'mine' },
+        { x: 750, y: 180, t: 'gren' }, { x: 830, y: 108, t: 'rifle' },
+        { x: 1005, y: 138, t: 'rock' }, { x: 1070, y: 92, t: 'drone' },
+        { x: 1160, y: 180, t: 'walker' }, { x: 1265, y: 138, t: 'turret' },
+        { x: 1350, y: 180, t: 'shield' }, { x: 1410, y: 112, t: 'gren' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 6, name: 'SANDSTORM EXPRESS', loc: 'RED DUNES · CONVOY',
+      w: 1860, groundY: 204, theme: 'desert', music: 9,
+      sky: ['#3b1518', '#8c3118', '#f7c56b'], gCol: ['#a69c70', '#7f724c', '#4f432b'],
+      bossName: 'DUNE SCORPION', bossType: 'scorpion', bossX: 1715, arenaX: 1520, cpX: 930,
+      rankS: 21000, rankA: 15500, rankB: 11000, rankC: 7000,
+      brief: 'RIDE THE MFX-7 BULLDOG ACROSS RED DUNES & CRUSH THE DUNE SCORPION!',
+      plats: [
+        { x: 165, y: 166, w: 76 }, { x: 350, y: 146, w: 78 }, { x: 525, y: 164, w: 84 },
+        { x: 695, y: 138, w: 74 }, { x: 860, y: 162, w: 78 }, { x: 1020, y: 144, w: 76 },
+        { x: 1185, y: 164, w: 82 }, { x: 1350, y: 138, w: 74 }, { x: 1555, y: 154, w: 58 },
+        { x: 1675, y: 154, w: 58 }
+      ],
+      moving: [
+        { x: 455, y: 160, w: 46, dx: 42, dy: 0, spd: 1.5 },
+        { x: 1105, y: 158, w: 44, dx: 44, dy: 0, spd: 1.6 }
+      ],
+      pits: [{ x: 445, w: 68, k: 'chasm' }, { x: 1100, w: 68, k: 'chasm' }],
+      hazards: [],
+      barrels: [{ x: 320, y: 186 }, { x: 790, y: 186 }, { x: 1295, y: 186 }],
+      workers: [{ x: 380, y: 130 }, { x: 1375, y: 122 }],
+      pickups: [
+        { x: 195, y: 152, k: 'wpn', v: 3 }, { x: 560, y: 150, k: 'gren', v: 3 },
+        { x: 725, y: 124, k: 'shd', v: 1 }, { x: 920, y: 190, k: 'hp', v: 50 },
+        { x: 1055, y: 130, k: 'wpn', v: 1 }, { x: 1220, y: 150, k: 'wpn', v: 2 },
+        { x: 1495, y: 190, k: 'hp', v: 50 }
+      ],
+      enemies: [
+        { x: 225, y: 180, t: 'rifle' }, { x: 370, y: 122, t: 'rock' },
+        { x: 560, y: 180, t: 'shield' }, { x: 635, y: 92, t: 'drone' },
+        { x: 730, y: 114, t: 'gren' }, { x: 820, y: 180, t: 'walker' },
+        { x: 895, y: 180, t: 'mine' }, { x: 1045, y: 120, t: 'turret' },
+        { x: 1210, y: 140, t: 'rock' }, { x: 1270, y: 180, t: 'walker' },
+        { x: 1330, y: 94, t: 'drone' }, { x: 1390, y: 180, t: 'shield' },
+        { x: 1445, y: 180, t: 'gren' }, { x: 1470, y: 180, t: 'rifle' }
+      ],
+      hasVehicle: true, vehX: 250
+    },
+    {
+      id: 7, name: 'VERDANT RUINS', loc: 'EMERALD JUNGLE · TEMPLE',
+      w: 1880, groundY: 204, theme: 'jungle', music: 10,
+      sky: ['#0c2924', '#1b5244', '#98d4a0'], gCol: ['#495a33', '#322e19', '#241201'],
+      bossName: 'CANOPY WYVERN', bossType: 'wyvern', bossX: 1710, arenaX: 1540, cpX: 940,
+      rankS: 22500, rankA: 16500, rankB: 11800, rankC: 7400,
+      brief: 'FIGHT THROUGH OVERGROWN TEMPLE RUINS & GROUND THE CANOPY WYVERN.',
+      plats: [
+        { x: 155, y: 168, w: 70 }, { x: 265, y: 136, w: 72 }, { x: 390, y: 108, w: 68 },
+        { x: 515, y: 152, w: 80 }, { x: 655, y: 130, w: 74 }, { x: 785, y: 164, w: 78 },
+        { x: 990, y: 158, w: 76 }, { x: 1110, y: 126, w: 76 }, { x: 1245, y: 154, w: 78 },
+        { x: 1380, y: 130, w: 72 }, { x: 1580, y: 152, w: 60 }, { x: 1705, y: 152, w: 60 }
+      ],
+      moving: [
+        { x: 605, y: 140, w: 42, dx: 0, dy: 38, spd: 1.5 },
+        { x: 1195, y: 138, w: 42, dx: 36, dy: -16, spd: 1.6 }
+      ],
+      pits: [{ x: 340, w: 58, k: 'chasm' }, { x: 1190, w: 62, k: 'chasm' }],
+      hazards: [
+        { x: 555, y: 184, w: 18, h: 20, k: 'steam', per: 2.6, on: 1.1 },
+        { x: 1030, y: 184, w: 18, h: 20, k: 'steam', per: 2.5, on: 1.0 },
+        { x: 1340, y: 184, w: 18, h: 20, k: 'steam', per: 2.4, on: 1.0 }
+      ],
+      barrels: [{ x: 485, y: 186 }, { x: 890, y: 186 }, { x: 1300, y: 186 }],
+      workers: [{ x: 415, y: 92 }, { x: 1140, y: 110 }],
+      pickups: [
+        { x: 295, y: 122, k: 'wpn', v: 5 }, { x: 545, y: 138, k: 'med', v: 800 },
+        { x: 685, y: 116, k: 'wpn', v: 4 }, { x: 930, y: 190, k: 'hp', v: 55 },
+        { x: 1020, y: 144, k: 'gren', v: 4 }, { x: 1275, y: 140, k: 'wpn', v: 3 },
+        { x: 1515, y: 190, k: 'hp', v: 55 }
+      ],
+      enemies: [
+        { x: 215, y: 180, t: 'gren' }, { x: 295, y: 112, t: 'rifle' },
+        { x: 420, y: 84, t: 'turret' }, { x: 525, y: 180, t: 'shield' },
+        { x: 645, y: 88, t: 'drone' }, { x: 705, y: 180, t: 'walker' },
+        { x: 825, y: 140, t: 'rock' }, { x: 875, y: 180, t: 'mine' },
+        { x: 1015, y: 134, t: 'gren' }, { x: 1135, y: 102, t: 'turret' },
+        { x: 1270, y: 180, t: 'walker' }, { x: 1320, y: 90, t: 'drone' },
+        { x: 1410, y: 106, t: 'rock' }, { x: 1465, y: 180, t: 'shield' },
+        { x: 1495, y: 180, t: 'rifle' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 8, name: 'SKY DREADNOUGHT', loc: 'STRATOSPHERE · AIRSHIP',
+      w: 1920, groundY: 204, theme: 'skyship', music: 11,
+      sky: ['#0f172a', '#3b2458', '#f7b26b'], gCol: ['#546166', '#31383c', '#1e293b'],
+      bossName: 'VALKYRIE CORE', bossType: 'valkyrie', bossX: 1755, arenaX: 1580, cpX: 960,
+      rankS: 24500, rankA: 18000, rankB: 12800, rankC: 8000,
+      brief: 'BOARD THE DOMINION AIRSHIP ABOVE THE CLOUDS & DESTROY VALKYRIE CORE!',
+      plats: [
+        { x: 150, y: 164, w: 72, conv: 36 }, { x: 270, y: 134, w: 76 }, { x: 410, y: 162, w: 78 },
+        { x: 545, y: 128, w: 74, conv: -36 }, { x: 690, y: 160, w: 80 }, { x: 820, y: 132, w: 70 },
+        { x: 1015, y: 162, w: 78, conv: 42 }, { x: 1150, y: 128, w: 76 }, { x: 1295, y: 158, w: 80 },
+        { x: 1430, y: 132, w: 72 }, { x: 1620, y: 152, w: 58 }, { x: 1745, y: 152, w: 58 }
+      ],
+      moving: [
+        { x: 355, y: 156, w: 46, dx: 40, dy: 0, spd: 1.6 },
+        { x: 1095, y: 136, w: 44, dx: 0, dy: 38, spd: 1.7 }
+      ],
+      pits: [{ x: 350, w: 64, k: 'chasm' }, { x: 1230, w: 60, k: 'chasm' }],
+      hazards: [
+        { x: 485, y: 184, w: 22, h: 20, k: 'elec', per: 2.3, on: 1.0 },
+        { x: 890, y: 184, w: 22, h: 20, k: 'elec', per: 2.2, on: 1.0 },
+        { x: 1365, y: 184, w: 22, h: 20, k: 'elec', per: 2.1, on: 1.0 }
+      ],
+      barrels: [{ x: 445, y: 186 }, { x: 755, y: 186 }, { x: 1335, y: 186 }],
+      workers: [{ x: 575, y: 112 }, { x: 1180, y: 112 }],
+      pickups: [
+        { x: 180, y: 150, k: 'wpn', v: 1 }, { x: 440, y: 148, k: 'wpn', v: 4 },
+        { x: 720, y: 146, k: 'shd', v: 1 }, { x: 950, y: 190, k: 'hp', v: 60 },
+        { x: 1045, y: 148, k: 'wpn', v: 3 }, { x: 1325, y: 144, k: 'gren', v: 4 },
+        { x: 1555, y: 190, k: 'hp', v: 60 }
+      ],
+      enemies: [
+        { x: 220, y: 180, t: 'shield' }, { x: 300, y: 110, t: 'rock' },
+        { x: 430, y: 92, t: 'drone' }, { x: 515, y: 180, t: 'walker' },
+        { x: 580, y: 104, t: 'turret' }, { x: 660, y: 180, t: 'mine' },
+        { x: 745, y: 180, t: 'gren' }, { x: 845, y: 108, t: 'rock' },
+        { x: 1040, y: 138, t: 'rifle' }, { x: 1105, y: 90, t: 'drone' },
+        { x: 1180, y: 104, t: 'turret' }, { x: 1320, y: 180, t: 'walker' },
+        { x: 1395, y: 90, t: 'drone' }, { x: 1460, y: 108, t: 'rock' },
+        { x: 1510, y: 180, t: 'shield' }, { x: 1545, y: 180, t: 'gren' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 9, name: 'ORBITAL CITADEL', loc: 'LOW ORBIT · APEX CORE',
+      w: 1980, groundY: 204, theme: 'orbital', music: 12,
+      sky: ['#02040d', '#07122b', '#0f2854'], gCol: ['#475569', '#1e293b', '#090d1a'],
+      bossName: 'APEX OVERLORD', bossType: 'apex', bossX: 1815, arenaX: 1640, cpX: 990,
+      rankS: 28000, rankA: 20500, rankB: 14500, rankC: 9000,
+      brief: 'ASSAULT THE ORBITAL CITADEL, SHATTER APEX OVERLORD & ESCAPE TO POD!',
+      plats: [
+        { x: 155, y: 162, w: 74 }, { x: 280, y: 130, w: 76 }, { x: 420, y: 160, w: 76 },
+        { x: 560, y: 128, w: 76 }, { x: 705, y: 162, w: 76 }, { x: 840, y: 130, w: 72 },
+        { x: 1045, y: 160, w: 78 }, { x: 1180, y: 126, w: 76 }, { x: 1325, y: 158, w: 78 },
+        { x: 1470, y: 130, w: 74 }, { x: 1675, y: 152, w: 58 }, { x: 1805, y: 152, w: 58 }
+      ],
+      moving: [
+        { x: 645, y: 134, w: 44, dx: 42, dy: 0, spd: 1.8 },
+        { x: 1260, y: 136, w: 44, dx: 42, dy: -16, spd: 1.8 }
+      ],
+      pits: [{ x: 640, w: 62, k: 'chasm' }, { x: 1255, w: 64, k: 'chasm' }],
+      hazards: [
+        { x: 370, y: 184, w: 22, h: 20, k: 'elec', per: 2.1, on: 1.0 },
+        { x: 915, y: 184, w: 22, h: 20, k: 'elec', per: 2.0, on: 1.0 },
+        { x: 1415, y: 184, w: 22, h: 20, k: 'elec', per: 2.0, on: 1.0 }
+      ],
+      barrels: [{ x: 470, y: 186 }, { x: 790, y: 186 }, { x: 1370, y: 186 }],
+      workers: [{ x: 590, y: 112 }, { x: 1210, y: 110 }],
+      pickups: [
+        { x: 185, y: 148, k: 'wpn', v: 4 }, { x: 450, y: 146, k: 'wpn', v: 3 },
+        { x: 735, y: 148, k: 'shd', v: 1 }, { x: 980, y: 190, k: 'hp', v: 65 },
+        { x: 1075, y: 146, k: 'wpn', v: 2 }, { x: 1355, y: 144, k: 'gren', v: 4 },
+        { x: 1610, y: 190, k: 'hp', v: 65 }
+      ],
+      enemies: [
+        { x: 225, y: 180, t: 'shield' }, { x: 310, y: 106, t: 'rock' },
+        { x: 445, y: 88, t: 'drone' }, { x: 510, y: 180, t: 'walker' },
+        { x: 590, y: 104, t: 'turret' }, { x: 745, y: 180, t: 'mine' },
+        { x: 865, y: 106, t: 'gren' }, { x: 945, y: 180, t: 'walker' },
+        { x: 1075, y: 136, t: 'rock' }, { x: 1140, y: 88, t: 'drone' },
+        { x: 1210, y: 102, t: 'turret' }, { x: 1355, y: 180, t: 'walker' },
+        { x: 1435, y: 88, t: 'drone' }, { x: 1495, y: 106, t: 'rock' },
+        { x: 1555, y: 180, t: 'shield' }, { x: 1595, y: 180, t: 'gren' }
+      ],
+      hasVehicle: false
+    }
+  ];
+
+
+  /* --- RUNTIME GAME STATE & INPUT --- */
+  let state = 'title', menuIdx = 0, mapSel = 0, charSel = SAV.charId, setTab = 0, setRow = 0;
+  let confirmDlg = null, rebindKey = null, pauseIdx = 0, resIdx = 0;
+  let nameStr = SAV.name, nameCx = 0, nameCy = 0;
+  let titleT = 0, briefT = 0, endT = 0, credY = 0;
+  let KRAW = {}, KPREV = {}, MFK = {}, MFQ = {};
+  let WLD = null; /* Active stage world */
+  let hitStop = 0, shakeT = 0, shakeAmt = 0, flashT = 0, flashCol = '#fff';
+  let wxParts = [...Array(28)].map((_, i) => ({ x: (i * 37) % MW, y: (i * 53) % MH, s: 1 + (i % 3) * 0.4 }));
+  let bossWarnT = 0, bannerMsg = '', bannerT = 0, lastResult = null;
+  let tutDone = { move: 0, jump: 0, fire: 0, gren: 0 };
+
+  function setBanner(msg, dur = 1.6) { bannerMsg = msg; bannerT = dur; }
+  function addShake(amt, dur = 0.2) {
+    if (SAV.set.redMotion || SAV.set.shake === 0) return;
+    const mul = SAV.set.shake === 1 ? 0.5 : 1.0;
+    shakeAmt = M.max(shakeAmt, amt * mul);
+    shakeT = M.max(shakeT, dur);
+  }
+  function addFlash(col = '#fff', dur = 0.08) {
+    if (SAV.set.redFlash) return;
+    flashCol = col; flashT = M.max(flashT, dur);
+  }
+
+  /* --- INPUT MAPPING (KEYBOARD + REBINDS + ARCADE 94 TOUCH PAD) --- */
+  function syncInput() {
+    const ks = SAV.keys;
+    const kd = name => !!KRAW[ks[name]];
+    MFK.l = kd('left') || !!KRAW['arrowleft'] || !!TC.l;
+    MFK.r = kd('right') || !!KRAW['arrowright'] || !!TC.r;
+    MFK.u = kd('up') || !!KRAW['arrowup'] || !!TC.u;
+    MFK.d = kd('down') || !!KRAW['arrowdown'] || !!TC.d;
+    MFK.jump = kd('jump') || !!TC.b;
+    MFK.fire = kd('fire') || !!KRAW['z'] || !!TC.a;
+    MFK.gren = kd('gren') || !!TC.x;
+    MFK.skill = kd('skill') || !!TC.s;
+    MFK.veh = kd('veh') || !!TC.e;
+    MFK.pause = kd('pause') || !!KRAW['escape'] || !!KRAW['enter'] || !!TC.t;
+    MFK.ok = !!KRAW['enter'] || kd('fire') || kd('jump') || !!TC.a || !!TC.b || !!TC.t;
+    MFK.back = !!KRAW['escape'] || !!TC.e;
+  }
+  const hit = k => !!MFK[k] && !MFQ[k];
+  function clearInputs() {
+    for (const k in KRAW) KRAW[k] = 0;
+    for (const k in MFK) MFK[k] = MFQ[k] = 0;
+  }
+
+  /* --- ENTITY FACTORIES & STAGE LOADER --- */
+  function makeEnemy(def, dif) {
+    const t = def.t;
+    const baseHp = { rifle: 24, shield: 34, gren: 28, drone: 20, mine: 16, walker: 75, turret: 30, rock: 32 }[t] || 24;
+    const w = t === 'walker' ? 24 : t === 'mine' ? 16 : 16;
+    const h = t === 'walker' ? 26 : t === 'mine' ? 14 : t === 'drone' ? 14 : t === 'turret' ? 14 : 22;
+    return {
+      t, x: def.x, y: def.y, ox: def.x, oy: def.y, w, h, vx: 0, vy: 0,
+      hp: baseHp, maxHp: baseHp, dir: -1, cd: 0.9 + R() * 0.6,
+      tele: 0, anim: R() * 6, hurtT: 0, dead: 0, score: { rifle: 150, shield: 250, gren: 220, drone: 200, mine: 180, walker: 550, turret: 240, rock: 280 }[t] || 150
+    };
+  }
+
+  function makeBoss(st) {
+    const bHp = [360, 420, 480, 500, 560, 740, 620, 660, 720, 920][st.id] || 480;
+    const b = {
+      type: st.bossType, name: st.bossName, x: st.bossX, y: st.groundY - 52,
+      w: 58, h: 52, hp: bHp, maxHp: bHp,
+      st: 'intro', stT: 1.5, atkIdx: 0, phase: 1,
+      vuln: 0, hurtT: 0, blockT: 0, vx: 0, vy: 0, dir: -1,
+      ang: 0, subA: 120, subB: 120, /* Omega shoulder weapons */
+      /* Twin Sentinels secondary body */
+      s1: { x: st.arenaX + 75, y: st.groundY - 46, hp: bHp * 0.5, maxHp: bHp * 0.5, alive: 1, vuln: 0, hurtT: 0 },
+      s2: { x: st.arenaX + 245, y: st.groundY - 46, hp: bHp * 0.5, maxHp: bHp * 0.5, alive: 1, vuln: 0, hurtT: 0 },
+      activeTwin: 0, dead: 0, defeatT: 0
+    };
+    if (b.type === 'gunship' || b.type === 'wyvern') { b.y = 68; b.w = 68; b.h = 36; }
+    if (b.type === 'titan') { b.y = st.groundY - 64; b.w = 52; b.h = 64; }
+    if (b.type === 'scorpion') { b.y = st.groundY - 48; b.w = 64; b.h = 48; }
+    if (b.type === 'valkyrie') { b.y = st.groundY - 54; b.w = 60; b.h = 54; }
+    if (b.type === 'omega' || b.type === 'apex') { b.y = st.groundY - 70; b.w = 66; b.h = 70; }
+    return b;
+  }
+
+  function buildStageState(stId, livesLeft, deathsCount) {
+    const st = STAGES[stId], ch = CHARS[SAV.charId], dif = CFG.dif[SAV.dif];
+    const extraP = [];
+    if (dif.extraHeal > 0) extraP.push({ x: st.cpX - 280, y: st.groundY - 14, k: 'hp', v: 40 });
+    const picks = [...st.pickups, ...extraP].filter((p, idx) => !(dif.extraHeal < 0 && p.k === 'hp' && idx % 2 === 0))
+      .map((p, i) => ({ ...p, id: i, taken: 0 }));
+    const w = {
+      stId, st, dif, ch,
+      t: 0, score: 0, kills: 0, rescued: 0, combo: 0, maxCombo: 0, comboT: 0,
+      lives: livesLeft != null ? livesLeft : dif.lives,
+      deaths: deathsCount || 0,
+      camX: 0, camLock: 0,
+      p: {
+        x: 36, y: st.groundY - CFG.standH, vx: 0, vy: 0, w: CFG.pW, h: CFG.standH,
+        dir: 1, aimX: 1, aimY: 0, onG: 0, crouch: 0, coyoteT: 0, jBufT: 0,
+        hp: ch.hp, maxHp: ch.hp, invT: 0.5, hurtT: 0,
+        wpn: 0, ammo: -1, fireCd: 0, gren: CFG.grenade.start,
+        skillCd: 0, skillT: 0, shieldHp: 0, shieldMax: 60,
+        inVeh: 0, anim: 0, muzT: 0, dead: 0, respawnT: 0, landT: 0, skidT: 0, prevOnG: 1, stepFrm: -1
+      },
+      drone: null,
+      veh: st.hasVehicle ? { x: st.vehX, y: st.groundY - 24, vx: 0, vy: 0, w: 34, h: 24, hp: 160, maxHp: 160, shells: 10, fireCd: 0, onG: 0, dir: 1, alive: 1, anim: 0 } : null,
+      plats: st.plats.map(p => ({ ...p })),
+      moving: st.moving.map(m => ({ ...m, bx: m.x, by: m.y, ph: 0, px: m.x, py: m.y })),
+      barrels: st.barrels.map((b, i) => ({ ...b, id: i, hp: 16, dead: 0 })),
+      workers: st.workers.map((wk, i) => ({ ...wk, id: i, freed: 0, x2: wk.x, gone: 0 })),
+      pickups: picks,
+      enemies: st.enemies.map(e => makeEnemy(e, dif)),
+      boss: null, bossTriggered: 0,
+      pb: [], eb: [], grn: [], parts: [], dmgPop: [], beams: [],
+      cpReached: 0, cpSnap: null,
+      escaping: 0, escapeT: 0, escapeGoalX: st.w - 40,
+      victoryT: 0, done: 0
+    };
+    return w;
+  }
+
+  function takeCheckpoint(w) {
+    w.cpReached = 1;
+    w.cpSnap = {
+      x: w.st.cpX, y: w.st.groundY - CFG.standH,
+      score: w.score, kills: w.kills, rescued: w.rescued, maxCombo: w.maxCombo,
+      takenPicks: w.pickups.map(p => p.taken),
+      freedWorkers: w.workers.map(wk => wk.freed),
+      deadBarrels: w.barrels.map(b => b.dead),
+      wpn: w.p.wpn, ammo: w.p.ammo, gren: M.max(3, w.p.gren)
+    };
+    sfxCheck();
+    setBanner('CHECKPOINT REACHED', 1.8);
+  }
+
+  function restoreCheckpoint(w) {
+    const snap = w.cpSnap;
+    const ch = w.ch;
+    w.pb = []; w.eb = []; w.grn = []; w.beams = []; w.parts = []; w.dmgPop = [];
+    w.drone = null; w.combo = 0; w.comboT = 0; w.camLock = 0; w.boss = null; w.bossTriggered = 0;
+    const p = w.p;
+    p.dead = 0; p.inVeh = 0; p.vx = 0; p.vy = 0; p.crouch = 0; p.h = CFG.standH;
+    p.hp = ch.hp; p.invT = 1.6; p.skillT = 0; p.skillCd = 0; p.shieldHp = 0; p.fireCd = 0;
+    if (w.escaping) {
+      /* Escape checkpoint at start of Stage 6 escape */
+      p.x = w.st.arenaX + 20; p.y = w.st.groundY - CFG.standH;
+      w.escapeT = 22.0; w.camX = M.max(0, p.x - 90);
+      setBanner('ESCAPE RETRY — RUN RIGHT!', 1.8);
+      return;
+    }
+    if (snap) {
+      p.x = snap.x; p.y = snap.y;
+      w.score = snap.score; w.kills = snap.kills; w.rescued = snap.rescued; w.maxCombo = snap.maxCombo;
+      p.wpn = snap.wpn; p.ammo = snap.ammo; p.gren = snap.gren;
+      w.pickups.forEach((pk, i) => { pk.taken = snap.takenPicks[i] || 0; });
+      w.workers.forEach((wk, i) => { wk.freed = snap.freedWorkers[i] || 0; wk.x2 = wk.x; wk.gone = wk.freed; });
+      w.barrels.forEach((b, i) => { b.dead = snap.deadBarrels[i] || 0; b.hp = 16; });
+      w.enemies = w.st.enemies.filter(e => e.x >= snap.x - 40).map(e => makeEnemy(e, w.dif));
+      w.camX = M.max(0, M.min(w.st.w - MW, p.x - 100));
+    } else {
+      const fresh = buildStageState(w.stId, w.lives, w.deaths);
+      WLD = fresh;
+    }
+  }
+
+  /* --- PARTICLES, EXPLOSIONS & DAMAGE NUMBERS --- */
+  function spawnPart(x, y, vx, vy, col, sz, life, grav = 0) {
+    const cap = SAV.set.particles ? 90 : 32;
+    if (!WLD || WLD.parts.length >= cap) return;
+    WLD.parts.push({ x, y, vx, vy, col, sz, t: life, mt: life, grav });
+  }
+  function spawnBoom(x, y, rad, big = 0) {
+    sfxBoom(big);
+    addShake(big ? 4.5 : 2.5, big ? 0.22 : 0.12);
+    if (big) hitStop = M.max(hitStop, 0.045);
+    const n = SAV.set.particles ? (big ? 16 : 10) : 5;
+    for (let i = 0; i < n; i++) {
+      const a = R() * 6.283, sp = 28 + R() * (big ? 95 : 65);
+      spawnPart(x, y, M.cos(a) * sp, M.sin(a) * sp, i % 3 === 0 ? '#fff' : i % 2 ? '#fde047' : '#f97316', big ? 4 : 3, 0.25 + R() * 0.25, 60);
+    }
+    WLD.parts.push({ x, y, vx: 0, vy: 0, col: '#fb923c', sz: rad, t: 0.22, mt: 0.22, ring: 1 });
+  }
+  function popDmg(x, y, txt, col = '#fde047') {
+    if (!SAV.set.dmgNums || !WLD || WLD.dmgPop.length > 20) return;
+    WLD.dmgPop.push({ x, y, txt: String(txt), col, t: 0.65 });
+  }
+
+  function addKillScore(base, x, y) {
+    WLD.kills++;
+    WLD.combo = M.min(CFG.comboMax, WLD.combo + 1);
+    WLD.maxCombo = M.max(WLD.maxCombo, WLD.combo);
+    WLD.comboT = CFG.comboTime;
+    const pts = M.round(base * WLD.combo * WLD.dif.scoreMul);
+    WLD.score += pts;
+    popDmg(x, y - 6, '+' + pts, '#fde047');
+  }
+
+  function damagePlayer(rawDmg) {
+    const p = WLD.p;
+    if (p.dead || p.invT > 0 || (p.skillT > 0 && WLD.ch.id === 1)) return;
+    const dmg = M.max(1, M.round(rawDmg * WLD.dif.dmgMul * (p.skillT > 0 && WLD.ch.id === 0 ? 0.6 : 1.0)));
+    if (p.inVeh && WLD.veh && WLD.veh.alive) {
+      WLD.veh.hp -= dmg;
+      sfxClang(); addShake(2.5, 0.12); p.invT = 0.45;
+      if (WLD.veh.hp <= 0) {
+        WLD.veh.alive = 0; p.inVeh = 0;
+        p.y = M.min(WLD.st.groundY - CFG.standH, WLD.veh.y - 4);
+        p.vy = -120; p.invT = 1.6;
+        spawnBoom(WLD.veh.x + 17, WLD.veh.y + 12, 34, 1);
+        setBanner('BULLDOG DESTROYED — EJECTED!', 1.8);
+      }
+      return;
+    }
+    if (p.shieldHp > 0) {
+      const abs = M.min(p.shieldHp, dmg);
+      p.shieldHp -= abs;
+      sfxClang(); p.invT = 0.45;
+      if (dmg > abs) p.hp -= (dmg - abs);
+      else return;
+    } else {
+      p.hp -= dmg;
+    }
+    WLD.combo = 0; WLD.comboT = 0;
+    p.invT = CFG.invTime; p.hurtT = 0.25;
+    sfxHurt(); addShake(3.2, 0.16); addFlash('#ef4444', 0.08);
+    if (p.hp <= 25 && p.hp > 0) setBanner('LOW HEALTH!', 1.2);
+    if (p.hp <= 0) {
+      p.hp = 0; p.dead = 1; p.respawnT = 1.3; WLD.deaths++;
+      spawnBoom(p.x + p.w / 2, p.y + p.h / 2, 22, 0);
+    }
+  }
+
+  function compactArr(arr, pred) {
+    let w = 0;
+    for (let i = 0; i < arr.length; i++) if (pred(arr[i])) arr[w++] = arr[i];
+    arr.length = w;
+  }
+  const _MF_SETS = [new Set(), new Set(), new Set(), new Set()];
+  let _mfSetDepth = 0;
+  function applyBlast(cx, cy, rad, dmg, fromPlayer) {
+    const r = fromPlayer ? rad * WLD.ch.blastMul : rad;
+    spawnBoom(cx, cy, r, rad >= 34);
+    const hitSet = _mfSetDepth < 4 ? _MF_SETS[_mfSetDepth++] : new Set();
+    hitSet.clear();
+    if (fromPlayer) {
+      for (const b of WLD.barrels) {
+        if (!b.dead && M.hypot(b.x + 7 - cx, b.y + 9 - cy) <= r + 10) { b.dead = 1; applyBlast(b.x + 7, b.y + 9, 44, 55, 1); }
+      }
+      for (const e of WLD.enemies) {
+        if (!e.dead && !hitSet.has(e) && M.hypot(e.x + e.w / 2 - cx, e.y + e.h / 2 - cy) <= r + e.w * 0.5) {
+          hitSet.add(e); damageEnemy(e, dmg, 1);
+        }
+      }
+      if (WLD.boss && !WLD.boss.dead) damageBossAt(cx, cy, r, dmg, 1);
+    } else {
+      const p = WLD.p;
+      if (M.hypot(p.x + p.w / 2 - cx, p.y + p.h / 2 - cy) <= r + 8) damagePlayer(dmg);
+    }
+    if (_mfSetDepth > 0 && hitSet === _MF_SETS[_mfSetDepth - 1]) _mfSetDepth--;
+  }
+
+  function damageEnemy(e, dmg, isExplosive) {
+    if (e.dead) return;
+    e.hp -= dmg; e.hurtT = 0.12;
+    popDmg(e.x + e.w / 2, e.y, dmg, '#fff');
+    if (e.hp <= 0) {
+      e.dead = 1;
+      spawnBoom(e.x + e.w / 2, e.y + e.h / 2, e.t === 'walker' ? 28 : 16, e.t === 'walker');
+      addKillScore(e.score, e.x + e.w / 2, e.y);
+      if (R() < (WLD.dif.extraHeal > 0 ? 0.25 : 0.14)) {
+        WLD.pickups.push({ id: 900 + WLD.kills, x: e.x + 4, y: M.min(WLD.st.groundY - 12, e.y + 6), k: R() < 0.55 ? 'med' : 'hp', v: 25, taken: 0 });
+      }
+    }
+  }
+
+  function damageBossAt(hx, hy, rad, dmg, isExp) {
+    const b = WLD.boss;
+    if (!b || b.dead || b.st === 'intro' || b.st === 'defeat') return 0;
+    /* Twin Sentinels special dual-body logic */
+    if (b.type === 'twins') {
+      let hitAny = 0;
+      for (const s of [b.s1, b.s2]) {
+        if (!s.alive) continue;
+        if (M.hypot(hx - (s.x + 20), hy - (s.y + 22)) <= 24 + rad) {
+          hitAny = 1;
+          if (s.vuln || (!b.s1.alive || !b.s2.alive)) {
+            s.hp -= dmg; s.hurtT = 0.1; popDmg(s.x + 20, s.y, dmg, '#fde047');
+            if (s.hp <= 0) {
+              s.hp = 0; s.alive = 0; spawnBoom(s.x + 20, s.y + 22, 34, 1);
+              setBanner('SENTINEL DOWN — SURVIVOR OVERCHARGED!', 1.8);
+            }
+          } else { sfxClang(); popDmg(s.x + 20, s.y, 'BLOCK', '#94a3b8'); }
+        }
+      }
+      b.hp = M.max(0, b.s1.hp + b.s2.hp);
+      if (b.hp <= 0) triggerBossDefeat(b);
+      return hitAny;
+    }
+    /* Standard & Multi-part Bosses */
+    if (hx + rad < b.x - 4 || hx - rad > b.x + b.w + 4 || hy + rad < b.y - 4 || hy - rad > b.y + b.h + 4) return 0;
+    /* Omega / Apex Phase 1 destructible shoulder pods take bonus damage */
+    if ((b.type === 'omega' || b.type === 'apex') && b.phase === 1 && hy < b.y + 26) {
+      if (b.subA > 0) { b.subA = M.max(0, b.subA - dmg); if (b.subA === 0) spawnBoom(b.x + 12, b.y + 12, 24, 1); }
+      else if (b.subB > 0) { b.subB = M.max(0, b.subB - dmg); if (b.subB === 0) spawnBoom(b.x + b.w - 12, b.y + 12, 24, 1); }
+    }
+    const isWeak = b.vuln || ((b.type === 'gunship' || b.type === 'wyvern') && b.y > 100) || (b.type === 'riot' && (b.vuln || hx > b.x + b.w * 0.55));
+    if (isWeak || isExp) {
+      const eff = isWeak ? dmg : M.max(3, M.round(dmg * 0.4));
+      b.hp -= eff; b.hurtT = 0.1;
+      popDmg(hx, hy - 6, eff, isWeak ? '#fde047' : '#cbd5e1');
+      if (b.hp <= 0) { b.hp = 0; triggerBossDefeat(b); }
+      else if (b.type === 'omega' || b.type === 'apex') {
+        const frac = b.hp / b.maxHp, nm = b.type === 'apex' ? 'APEX' : 'OMEGA';
+        if (b.phase === 1 && frac <= 0.66) { b.phase = 2; b.st = 'phase'; b.stT = 1.2; spawnBoom(b.x + b.w / 2, b.y + 20, 32, 1); setBanner(nm + ' PHASE 2: EXPOSED CORE!', 1.8); }
+        else if (b.phase === 2 && frac <= 0.33) { b.phase = 3; b.st = 'phase'; b.stT = 1.2; spawnBoom(b.x + b.w / 2, b.y + 30, 36, 1); setBanner(nm + ' PHASE 3: REACTOR OVERLOAD!', 1.8); }
+      }
+    } else {
+      b.blockT = 0.12; sfxClang();
+      popDmg(hx, hy - 6, 'ARMOR', '#94a3b8');
+      spawnPart(hx, hy, -40 + R() * 80, -50, '#cbd5e1', 2, 0.18, 90);
+    }
+    return 1;
+  }
+
+  function triggerBossDefeat(b) {
+    b.dead = 1; b.st = 'defeat'; b.defeatT = 2.0;
+    WLD.eb = []; WLD.score += 3000 * WLD.dif.scoreMul;
+    spawnBoom(b.x + b.w / 2, b.y + b.h / 2, 46, 1);
+    sfxVic();
+  }
+
+  /* --- PLAYER FIRING, SKILLS & VEHICLE --- */
+  function firePlayer() {
+    const p = WLD.p, ch = WLD.ch;
+    if (p.inVeh && WLD.veh && WLD.veh.alive) {
+      const v = WLD.veh;
+      const dx = p.aimX || v.dir, dy = p.aimY;
+      const len = M.hypot(dx, dy) || 1;
+      WLD.pb.push({ x: v.x + (v.dir > 0 ? 32 : 2), y: v.y + 8, vx: dx / len * 280, vy: dy / len * 280, dmg: 16, wId: 1, col: '#fde047', r: 3 });
+      p.fireCd = 0.11; p.muzT = 0.06; sfxShoot(1);
+      spawnPart(v.x + 17, v.y + 6, -v.dir * 35, -60, '#fde047', 2, 0.35, 220);
+      return;
+    }
+    const w = CFG.wpns[p.wpn];
+    const rateMul = (p.wpn === 0 ? ch.stdRateMul : 1) * (p.skillT > 0 && ch.id === 0 ? 0.62 : 1);
+    p.fireCd = w.rate * rateMul; p.muzT = 0.07;
+    let dx = p.aimX, dy = p.aimY;
+    if (dx === 0 && dy === 0) dx = p.dir;
+    /* Optional low aim assist snaps gently toward nearby visible enemy in forward cone */
+    if (SAV.set.aimAssist && WLD.enemies.length) {
+      let best = null, bd = 150;
+      for (const e of WLD.enemies) {
+        if (e.dead || e.x < WLD.camX || e.x > WLD.camX + MW) continue;
+        const ex = e.x + e.w / 2 - (p.x + p.w / 2), ey = e.y + e.h / 2 - (p.y + p.h / 2);
+        const d = M.hypot(ex, ey);
+        if (d < bd && ex * p.dir > 0 && M.abs(ey) < 48) { bd = d; best = [ex / d, ey / d]; }
+      }
+      if (best) { dx = best[0]; dy = best[1]; }
+    }
+    const len = M.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    const ox = p.x + p.w / 2 + dx * 8, oy = p.y + (p.crouch ? 7 : 10) + dy * 6;
+    sfxShoot(w.id);
+    /* Shell casing */
+    if (w.id <= 2) spawnPart(p.x + p.w / 2, p.y + 9, -p.dir * (25 + R() * 25), -55 - R() * 25, '#eab308', 2, 0.45, 240);
+
+    if (w.id === 2) { /* Spread Cannon: 5-way spread */
+      const ba = M.atan2(dy, dx);
+      for (let i = -2; i <= 2; i++) {
+        const a = ba + i * 0.14;
+        WLD.pb.push({ x: ox, y: oy, vx: M.cos(a) * w.spd, vy: M.sin(a) * w.spd, dmg: w.dmg, wId: w.id, col: w.col, r: 3 });
+      }
+    } else if (w.id === 4) { /* Arc Beam: true penetrating segment collision */
+      const x2 = ox + dx * w.range, y2 = oy + dy * w.range;
+      WLD.beams.push({ x1: ox, y1: oy, x2, y2, t: 0.14, col: w.col });
+      const hitSet = _MF_SETS[3]; hitSet.clear();
+      for (const e of WLD.enemies) {
+        if (!e.dead && !hitSet.has(e) && segCircle(ox, oy, x2, y2, e.x + e.w / 2, e.y + e.h / 2, e.w * 0.6)) {
+          hitSet.add(e); damageEnemy(e, w.dmg, 0);
+        }
+      }
+      for (const b of WLD.barrels) {
+        if (!b.dead && segCircle(ox, oy, x2, y2, b.x + 7, b.y + 9, 10)) { b.dead = 1; applyBlast(b.x + 7, b.y + 9, 44, 55, 1); }
+      }
+      if (WLD.boss && !WLD.boss.dead) {
+        const bx = WLD.boss.x + WLD.boss.w / 2, by = WLD.boss.y + WLD.boss.h / 2;
+        if (segCircle(ox, oy, x2, y2, bx, by, 30)) damageBossAt(bx, by, 14, w.dmg, 0);
+      }
+    } else if (w.id === 5) { /* Flame Projector: short-range cone with controlled damage interval */
+      for (let i = 0; i < 2; i++) {
+        const a = M.atan2(dy, dx) + (R() - 0.5) * 0.35;
+        WLD.pb.push({ x: ox, y: oy, vx: M.cos(a) * w.spd, vy: M.sin(a) * w.spd, dmg: w.dmg, wId: 5, col: '#f97316', r: 5, life: 0.38, hitIds: new Set() });
+      }
+    } else {
+      WLD.pb.push({ x: ox, y: oy, vx: dx * w.spd, vy: dy * w.spd, dmg: w.dmg, wId: w.id, col: w.col, r: w.id === 3 ? 4 : 2.5, rad: w.rad || 0 });
+    }
+    if (p.ammo > 0) {
+      p.ammo--;
+      if (p.ammo <= 0) { p.wpn = 0; p.ammo = -1; setBanner('STANDARD RIFLE', 1.0); }
+    }
+  }
+
+  function segCircle(x1, y1, x2, y2, cx, cy, r) {
+    const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy || 1;
+    const t = M.max(0, M.min(1, ((cx - x1) * dx + (cy - y1) * dy) / l2));
+    return M.hypot(cx - (x1 + t * dx), cy - (y1 + t * dy)) <= r;
+  }
+
+  function throwGrenade() {
+    const p = WLD.p;
+    if (p.inVeh && WLD.veh && WLD.veh.alive) {
+      if (WLD.veh.shells <= 0) return;
+      WLD.veh.shells--;
+      WLD.pb.push({ x: WLD.veh.x + (WLD.veh.dir > 0 ? 34 : 0), y: WLD.veh.y + 8, vx: WLD.veh.dir * 200, vy: -30, dmg: 46, wId: 3, col: '#f97316', r: 4, rad: 38 });
+      sfxShoot(3); return;
+    }
+    if (p.gren <= 0) return;
+    p.gren--; tutDone.gren = 1;
+    WLD.grn.push({ x: p.x + p.w / 2, y: p.y + 6, vx: p.dir * 130 + p.vx * 0.35, vy: -145, fuse: CFG.grenade.fuse, bounces: 0 });
+    tone(320, 0.06, 'triangle', 0.04, 180);
+  }
+
+  function activateSkill() {
+    const p = WLD.p, ch = WLD.ch;
+    if (p.inVeh || p.skillCd > 0 || p.dead) return;
+    p.skillCd = ch.skillCd; p.skillT = ch.skillDur;
+    sfxSkill(); setBanner(ch.skillName + '!', 1.1);
+    if (ch.id === 1) { /* Nova Phase Dash */
+      const dx = (MFK.r ? 1 : 0) - (MFK.l ? 1 : 0) || p.dir;
+      const dy = (MFK.d ? 1 : 0) - (MFK.u ? 1 : 0);
+      const ln = M.hypot(dx, dy) || 1;
+      p.vx = (dx / ln) * 290; p.vy = (dy / ln) * 180; p.invT = M.max(p.invT, 0.32);
+    } else if (ch.id === 2) { /* Brick Barrier Field */
+      p.shieldHp = p.shieldMax;
+    } else if (ch.id === 3) { /* Kira Sentry Drone */
+      WLD.drone = { x: p.x + p.dir * 16, y: p.y - 14, t: ch.skillDur, fireCd: 0.1 };
+    }
+  }
+
+  /* --- MAIN SIMULATION STEP FOR ACTIVE STAGE --- */
+  function isPitAt(w, x) {
+    for (const pt of w.st.pits) if (x > pt.x + 3 && x < pt.x + pt.w - 3) return pt;
+    return null;
+  }
+
+  function stepPlay() {
+    if (hit('pause')) { pauseIdx = 0; confirmDlg = null; state = 'pause'; clk(); return; }
+    if (bannerT > 0) bannerT = M.max(0, bannerT - DT);
+    if (shakeT > 0) { shakeT = M.max(0, shakeT - DT); if (shakeT <= 0) shakeAmt = 0; }
+    if (flashT > 0) flashT = M.max(0, flashT - DT);
+    if (bossWarnT > 0) { bossWarnT = M.max(0, bossWarnT - DT); if (bossWarnT <= 0 && WLD.boss && WLD.boss.st === 'intro') WLD.boss.st = 'idle'; }
+    if (hitStop > 0) { hitStop = M.max(0, hitStop - DT); return; }
+
+    const w = WLD, st = w.st, p = w.p, ch = w.ch;
+    w.t += DT;
+    if (w.comboT > 0) { w.comboT -= DT; if (w.comboT <= 0) { w.combo = 0; w.comboT = 0; } }
+
+    /* Moving platforms update */
+    for (const m of w.moving) {
+      m.px = m.x; m.py = m.y; m.ph += DT * m.spd;
+      m.x = m.bx + M.sin(m.ph) * m.dx; m.y = m.by + M.sin(m.ph) * m.dy;
+    }
+
+    /* Player Respawn / Game Over Flow */
+    if (p.dead) {
+      p.respawnT -= DT;
+      if (p.respawnT <= 0) {
+        if (w.lives < 90) w.lives--;
+        if (w.lives <= 0) { sfxOver(); state = 'gameover'; menuIdx = 0; return; }
+        restoreCheckpoint(w);
+      }
+      stepParticles(w); return;
+    }
+
+    /* Stage 6 Escape Sequence Timer */
+    if (w.escaping) {
+      w.escapeT -= DT;
+      if (fr % 24 === 0) {
+        addShake(2.2, 0.14);
+        spawnBoom(w.camX + 30 + R() * (MW - 60), st.groundY - 12 - R() * 80, 18, 0);
+      }
+      if (p.x >= w.escapeGoalX) { finishMission(w); return; }
+      if (w.escapeT <= 0) { damagePlayer(999); return; }
+    }
+
+    /* Timers */
+    if (p.invT > 0) p.invT = M.max(0, p.invT - DT);
+    if (p.hurtT > 0) p.hurtT = M.max(0, p.hurtT - DT);
+    if (p.fireCd > 0) p.fireCd = M.max(0, p.fireCd - DT);
+    if (p.muzT > 0) p.muzT = M.max(0, p.muzT - DT);
+    const prevCd = p.skillCd;
+    if (p.skillCd > 0) {
+      p.skillCd = M.max(0, p.skillCd - DT);
+      if (prevCd > 0 && p.skillCd <= 0) setBanner('SKILL READY!', 1.2);
+    }
+    if (p.skillT > 0) {
+      p.skillT = M.max(0, p.skillT - DT);
+      if (p.skillT <= 0 && ch.id === 2) p.shieldHp = 0;
+    }
+
+    /* Vehicle Board / Exit (MFX-7 Bulldog in Stage 4) */
+    if (w.veh && w.veh.alive && hit('veh')) {
+      if (p.inVeh) {
+        p.inVeh = 0; p.x = w.veh.x + 8; p.y = M.min(st.groundY - CFG.standH, w.veh.y - 6); p.vy = -80;
+        setBanner('EXITED BULLDOG', 1.0);
+      } else if (M.hypot(p.x - w.veh.x, p.y - w.veh.y) < 36) {
+        p.inVeh = 1; p.crouch = 0; p.h = CFG.standH;
+        setBanner('MFX-7 BULLDOG ONLINE!', 1.3); sfxSkill();
+      }
+    }
+
+    /* Movement & Aiming */
+    const mx = (MFK.r ? 1 : 0) - (MFK.l ? 1 : 0);
+    if (mx !== 0) { p.dir = mx; tutDone.move = 1; }
+    p.aimX = mx; p.aimY = (MFK.d && !p.onG ? 1 : 0) - (MFK.u ? 1 : 0);
+    if (p.aimX === 0 && p.aimY === 0) p.aimX = p.dir;
+
+    const dashActive = p.skillT > 0 && ch.id === 1;
+    const onIce = p.onG && w.plats.some(pl => pl.ice && p.x + p.w > pl.x && p.x < pl.x + pl.w && M.abs(p.y + p.h - pl.y) < 4);
+    if (p.inVeh && w.veh && w.veh.alive) {
+      const v = w.veh;
+      v.vx = mx * 68; if (mx !== 0) v.dir = mx;
+      if (hit('jump') && v.onG) { v.vy = -170; v.onG = 0; tone(140, 0.08, 'triangle', 0.05, 90); }
+      v.vy = M.min(CFG.maxFall, v.vy + CFG.grav * DT);
+      v.x = M.max(w.camLock ? w.camX + 4 : 8, M.min(st.w - v.w - 8, v.x + v.vx * DT));
+      const prevY = v.y; v.y += v.vy * DT; v.onG = 0;
+      if (!isPitAt(w, v.x + v.w / 2) && v.y + v.h >= st.groundY) { v.y = st.groundY - v.h; v.vy = 0; v.onG = 1; }
+      for (const pl of w.plats) {
+        if (v.vy >= 0 && prevY + v.h <= pl.y + 4 && v.y + v.h >= pl.y && v.x + v.w > pl.x + 2 && v.x < pl.x + pl.w - 2) {
+          v.y = pl.y - v.h; v.vy = 0; v.onG = 1;
+        }
+      }
+      if (v.y > MH + 16) { v.alive = 0; p.inVeh = 0; p.x = M.max(w.camX + 16, v.x - 40); p.y = st.groundY - CFG.standH; p.invT = 1.4; }
+      if (mx !== 0) v.anim += DT * 10;
+      p.x = v.x + 11; p.y = v.y; p.onG = v.onG; p.dir = v.dir;
+    } else {
+      /* Crouch while grounded */
+      const wantCrouch = p.onG && MFK.d && !dashActive;
+      if (wantCrouch && !p.crouch) { p.y += (CFG.standH - CFG.crouchH); p.h = CFG.crouchH; p.crouch = 1; }
+      else if (!wantCrouch && p.crouch) { p.y -= (CFG.standH - CFG.crouchH); p.h = CFG.standH; p.crouch = 0; }
+
+      if (!dashActive) {
+        const tgtVx = p.crouch ? 0 : mx * CFG.baseSpd * ch.spdMul;
+        const accel = onIce ? 0.08 : 0.35;
+        p.vx += (tgtVx - p.vx) * accel;
+        /* Conveyor belts on Stage 3 */
+        if (p.onG) {
+          for (const pl of w.plats) if (pl.conv && p.x + p.w > pl.x && p.x < pl.x + pl.w && M.abs(p.y + p.h - pl.y) < 3) p.x += pl.conv * DT;
+        }
+        /* Coyote time & Jump buffer */
+        if (p.onG) p.coyoteT = CFG.coyote; else p.coyoteT = M.max(0, p.coyoteT - DT);
+        if (hit('jump')) p.jBufT = CFG.jumpBuf; else p.jBufT = M.max(0, p.jBufT - DT);
+        if (p.jBufT > 0 && p.coyoteT > 0) {
+          p.vy = CFG.baseJump * ch.jmpMul; p.onG = 0; p.coyoteT = 0; p.jBufT = 0; tutDone.jump = 1;
+          tone(280, 0.07, 'triangle', 0.04, 460);
+          spawnPart(p.x + p.w / 2, p.y + p.h, -20, -10, '#cbd5e1', 2, 0.22);
+          spawnPart(p.x + p.w / 2, p.y + p.h, 20, -10, '#cbd5e1', 2, 0.22);
+        }
+        /* Variable jump height on release */
+        if (!MFK.jump && p.vy < -85) p.vy *= 0.82;
+        p.vy = M.min(CFG.maxFall, p.vy + CFG.grav * DT);
+      } else {
+        /* Phase dash trail */
+        spawnPart(p.x + p.w / 2, p.y + p.h / 2, 0, 0, '#38bdf8', 5, 0.14);
+      }
+
+      /* Axis-separated collision */
+      const minX = w.camLock ? w.camX + 4 : 6;
+      const maxX = w.camLock ? M.min(st.w - p.w - 6, w.camX + MW - p.w - 4) : st.w - p.w - 6;
+      p.x = M.max(minX, M.min(maxX, p.x + p.vx * DT));
+      const prevY = p.y;
+      p.y += p.vy * DT; p.onG = 0;
+      /* Ground collision (skip over pits) */
+      if (!isPitAt(w, p.x + p.w / 2) && p.y + p.h >= st.groundY) {
+        p.y = st.groundY - p.h; p.vy = 0; p.onG = 1;
+      }
+      /* One-way static & moving platforms */
+      const dropThrough = MFK.d && hit('jump');
+      if (!dropThrough) {
+        for (const pl of w.plats) {
+          if (p.vy >= 0 && prevY + p.h <= pl.y + 4 && p.y + p.h >= pl.y && p.x + p.w > pl.x + 1 && p.x < pl.x + pl.w - 1) {
+            p.y = pl.y - p.h; p.vy = 0; p.onG = 1;
+          }
+        }
+        for (const m of w.moving) {
+          if (p.vy >= 0 && prevY + p.h <= m.py + 5 && p.y + p.h >= m.y - 1 && p.x + p.w > m.x + 1 && p.x < m.x + m.w - 1) {
+            p.y = m.y - p.h; p.vy = 0; p.onG = 1;
+            p.x = M.max(minX, M.min(maxX, p.x + (m.x - m.px)));
+          }
+        }
+      }
+      /* Pit fall */
+      if (p.y > MH + 12) { damagePlayer(999); return; }
+
+      /* Dynamic Running Motion: Speed-Coupled 8-Frame Cadence, Landing Squash, Skid & Biome Footstep Dust */
+      if (p.landT > 0) p.landT = M.max(0, p.landT - DT);
+      if (p.skidT > 0) p.skidT = M.max(0, p.skidT - DT);
+      const dustCol = st.theme === 'frost' ? '#f1f5f9'
+                    : (st.theme === 'neon' || st.theme === 'storm') ? '#bae6fd'
+                    : st.theme === 'foundry' ? '#f97316'
+                    : '#dfd6a3';
+      if (!p.prevOnG && p.onG) {
+        p.landT = 0.11;
+        spawnPart(p.x + 2, p.y + p.h - 1, -24, -14, dustCol, 2.5, 0.22, 40);
+        spawnPart(p.x + p.w - 2, p.y + p.h - 1, 24, -14, dustCol, 2.5, 0.22, 40);
+      }
+      if (p.onG && !p.crouch && mx !== 0 && p.vx * mx < -22) {
+        p.skidT = 0.10;
+        if ((fr & 3) === 0) spawnPart(p.x + p.w / 2 + mx * 4, p.y + p.h - 1, p.vx * 0.25, -18, dustCol, 2, 0.20, 45);
+      }
+      if (M.abs(p.vx) > 10 && p.onG && !p.crouch) {
+        p.anim += DT * (6.0 + M.abs(p.vx) * 0.115);
+        const s8 = (p.anim | 0) & 7;
+        if ((s8 === 0 || s8 === 4) && p.stepFrm !== s8) {
+          p.stepFrm = s8;
+          spawnPart(p.x + p.w / 2 - p.dir * 3, p.y + p.h - 1, -p.dir * (14 + R() * 12), -10 - R() * 10, dustCol, 2, 0.22, 35);
+        }
+      } else {
+        p.stepFrm = -1;
+      }
+      p.prevOnG = p.onG;
+    }
+
+    /* Combat Actions */
+    if (MFK.fire && p.fireCd <= 0) { tutDone.fire = 1; firePlayer(); }
+    if (hit('gren')) throwGrenade();
+    if (hit('skill')) activateSkill();
+
+    /* Kira's Sentry Drone */
+    if (w.drone) {
+      w.drone.t -= DT;
+      w.drone.x += (p.x + p.dir * 16 - w.drone.x) * 0.12;
+      w.drone.y += (p.y - 16 + M.sin(w.t * 6) * 3 - w.drone.y) * 0.12;
+      w.drone.fireCd -= DT;
+      if (w.drone.fireCd <= 0) {
+        let tg = null, bd = 170;
+        for (const e of w.enemies) {
+          if (e.dead || e.x < w.camX || e.x > w.camX + MW) continue;
+          const d = M.hypot(e.x - w.drone.x, e.y - w.drone.y);
+          if (d < bd) { bd = d; tg = { x: e.x + e.w / 2, y: e.y + e.h / 2 }; }
+        }
+        if (!tg && w.boss && !w.boss.dead && w.boss.st !== 'intro') tg = { x: w.boss.x + w.boss.w / 2, y: w.boss.y + w.boss.h / 2 };
+        if (tg) {
+          const a = M.atan2(tg.y - w.drone.y, tg.x - w.drone.x);
+          w.pb.push({ x: w.drone.x, y: w.drone.y, vx: M.cos(a) * 260, vy: M.sin(a) * 260, dmg: 9, wId: 1, col: '#fde047', r: 2.5 });
+          w.drone.fireCd = 0.26; tone(920, 0.03, 'square', 0.025, 480);
+        }
+      }
+      if (w.drone.t <= 0) w.drone = null;
+    }
+
+    /* Checkpoint & Boss Arena Trigger */
+    if (!w.cpReached && p.x >= st.cpX) takeCheckpoint(w);
+    if (!w.bossTriggered && p.x >= st.arenaX + 18) {
+      w.bossTriggered = 1; w.camLock = 1;
+      w.boss = makeBoss(st); bossWarnT = 1.6;
+      sfxWarn(); setBanner('WARNING: ' + st.bossName, 1.8);
+    }
+
+    /* Smooth Camera with Forward Look-Ahead & Boss Lock */
+    if (w.camLock) {
+      const targetX = M.min(st.w - MW, st.arenaX);
+      w.camX += (targetX - w.camX) * 0.12;
+    } else {
+      const targetX = M.max(0, M.min(st.w - MW, p.x - 108 + p.dir * 26));
+      w.camX += (targetX - w.camX) * 0.14;
+    }
+
+    /* Hazards (Timed Steam Vents & Electrical Arcs with Clear Warnings) */
+    for (const hz of st.hazards) {
+      const cyc = w.t % hz.per;
+      const active = cyc < hz.on;
+      if (active && rectHit(p.x + 2, p.y + 2, p.w - 4, p.h - 4, hz.x, hz.y, hz.w, hz.h)) damagePlayer(18);
+    }
+
+    /* Pickups */
+    for (const pk of w.pickups) {
+      if (pk.taken) continue;
+      if (rectHit(p.x - 2, p.y - 2, p.w + 4, p.h + 4, pk.x - 6, pk.y - 6, 12, 12)) {
+        pk.taken = 1; sfxPickup();
+        if (pk.k === 'hp') { p.hp = M.min(p.maxHp, p.hp + pk.v); setBanner('+' + pk.v + ' HEALTH', 1.0); }
+        else if (pk.k === 'gren') { p.gren = M.min(CFG.grenade.max, p.gren + pk.v); setBanner('+' + pk.v + ' GRENADES', 1.0); }
+        else if (pk.k === 'wpn') {
+          const wp = CFG.wpns[pk.v]; p.wpn = pk.v; p.ammo = M.round(wp.ammo * ch.ammoMul);
+          setBanner('WEAPON: ' + wp.name, 1.4);
+        } else if (pk.k === 'med') { w.score += pk.v; popDmg(pk.x, pk.y, '+' + pk.v, '#fde047'); }
+        else if (pk.k === 'shd') { p.shieldHp = 45; setBanner('PROTECTIVE SHIELD!', 1.2); }
+      }
+    }
+
+    /* Captive Maintenance Workers (Optional Rescue Objectives) */
+    for (const wk of w.workers) {
+      if (!wk.freed && M.hypot(p.x - wk.x, p.y - wk.y) < 22) {
+        wk.freed = 1; w.rescued++; w.score += 1000;
+        sfxPickup(); setBanner('WORKER RESCUED! +1000', 1.4);
+      }
+      if (wk.freed && !wk.gone) {
+        wk.x2 -= 65 * DT;
+        if (wk.x2 < w.camX - 24) wk.gone = 1;
+      }
+    }
+
+    /* Player Projectiles (Swept Collision) */
+    for (const b of w.pb) {
+      const px0 = b.x, py0 = b.y;
+      b.x += b.vx * DT; b.y += b.vy * DT;
+      if (b.life != null) { b.life -= DT; if (b.life <= 0) { b.dead = 1; continue; } }
+      if (b.x < w.camX - 20 || b.x > w.camX + MW + 20 || b.y < -20 || b.y > MH + 20) { b.dead = 1; continue; }
+      if (b.y >= st.groundY && !isPitAt(w, b.x)) {
+        if (b.rad) applyBlast(b.x, st.groundY - 4, b.rad, b.dmg, 1);
+        b.dead = 1; continue;
+      }
+      /* Barrels */
+      for (const br of w.barrels) {
+        if (!br.dead && segCircle(px0, py0, b.x, b.y, br.x + 7, br.y + 9, 9)) {
+          br.hp -= b.dmg; b.dead = 1;
+          if (br.hp <= 0) { br.dead = 1; applyBlast(br.x + 7, br.y + 9, 44, 55, 1); }
+          break;
+        }
+      }
+      if (b.dead) continue;
+      /* Enemies */
+      for (const e of w.enemies) {
+        if (e.dead || (b.hitIds && b.hitIds.has(e))) continue;
+        if (segCircle(px0, py0, b.x, b.y, e.x + e.w / 2, e.y + e.h / 2, e.w * 0.55 + b.r)) {
+          /* Shield Guard frontal block */
+          if (e.t === 'shield' && !b.rad && b.wId !== 5 && ((b.vx > 0 && e.dir < 0) || (b.vx < 0 && e.dir > 0))) {
+            sfxClang(); b.dead = 1; spawnPart(b.x, b.y, -b.vx * 0.3, -40, '#e2e8f0', 2, 0.16, 120);
+            popDmg(e.x + 4, e.y, 'BLOCK', '#94a3b8'); break;
+          }
+          if (b.rad) { applyBlast(b.x, b.y, b.rad, b.dmg, 1); b.dead = 1; break; }
+          damageEnemy(e, b.dmg, 0);
+          if (b.hitIds) b.hitIds.add(e); else { b.dead = 1; break; }
+        }
+      }
+      if (b.dead) continue;
+      /* Boss */
+      if (w.boss && !w.boss.dead) {
+        if (b.rad && segCircle(px0, py0, b.x, b.y, w.boss.x + w.boss.w / 2, w.boss.y + w.boss.h / 2, 34)) {
+          applyBlast(b.x, b.y, b.rad, b.dmg, 1); b.dead = 1;
+        } else if (damageBossAt(b.x, b.y, b.r + 3, b.dmg, 0)) {
+          if (b.hitIds) b.hitIds.add(w.boss); else b.dead = 1;
+        }
+      }
+      /* Destructible boss missiles */
+      for (const eb of w.eb) {
+        if (eb.destr && !eb.dead && segCircle(px0, py0, b.x, b.y, eb.x, eb.y, 8)) {
+          eb.dead = 1; b.dead = 1; spawnBoom(eb.x, eb.y, 12, 0); w.score += 50; break;
+        }
+      }
+    }
+    compactArr(w.pb, b => !b.dead);
+
+    /* Player Grenades */
+    for (const gr of w.grn) {
+      gr.fuse -= DT; gr.vy += CFG.grav * 0.85 * DT;
+      gr.x += gr.vx * DT; gr.y += gr.vy * DT;
+      if (gr.y >= st.groundY - 3 && !isPitAt(w, gr.x)) {
+        gr.y = st.groundY - 3; gr.vy = -M.abs(gr.vy) * 0.48; gr.vx *= 0.72;
+        if (gr.bounces++ < 2) tone(240, 0.04, 'triangle', 0.03, 120);
+      }
+      if (gr.fuse <= 0) { gr.dead = 1; applyBlast(gr.x, gr.y, CFG.grenade.rad, CFG.grenade.dmg, 1); }
+    }
+    compactArr(w.grn, gr => !gr.dead);
+
+    /* Step Enemies, Boss, Enemy Projectiles & Particles */
+    stepEnemies(w);
+    if (w.boss) stepBoss(w, w.boss);
+    stepEnemyProj(w);
+    stepParticles(w);
+  }
+
+  function rectHit(x1, y1, w1, h1, x2, y2, w2, h2) {
+    return x1 < x2 + w2 && x1 + w1 > x2 && y1 < y2 + h2 && y1 + h1 > y2;
+  }
+
+  function stepEnemies(w) {
+    const p = w.p, react = w.dif.reactMul, pSpd = w.dif.projMul;
+    for (const e of w.enemies) {
+      if (e.dead) continue;
+      if (e.hurtT > 0) e.hurtT = M.max(0, e.hurtT - DT);
+      const vis = e.x > w.camX - 24 && e.x < w.camX + MW + 24;
+      if (!vis) continue; /* No offscreen unfair attacks */
+      e.anim += DT * 6;
+      const dx = (p.x + p.w / 2) - (e.x + e.w / 2), dy = (p.y + p.h / 2) - (e.y + e.h / 2);
+      const dist = M.hypot(dx, dy) || 1;
+      if (e.t !== 'turret') e.dir = dx >= 0 ? 1 : -1;
+
+      if (e.t === 'drone') {
+        e.x += M.sin(w.t * 1.8 + e.ox) * 32 * DT;
+        e.y = e.oy + M.sin(w.t * 3.2 + e.ox) * 14;
+      } else if (e.t === 'mine') {
+        if (dist < 155) e.x += e.dir * 52 * react * DT;
+        if (dist < 30 && e.tele <= 0) { e.tele = 0.55; sfxWarn(); }
+        if (e.tele > 0) {
+          e.tele -= DT;
+          if (e.tele <= 0) { e.dead = 1; applyBlast(e.x + 8, e.y + 8, 30, 24, 0); continue; }
+        }
+      } else if (e.t === 'walker') {
+        if (dist < 180 && dist > 62) e.x += e.dir * 22 * DT;
+      } else if (e.t === 'shield' && dist < 150 && dist > 48) {
+        e.x += e.dir * 26 * DT;
+      }
+
+      if (e.t !== 'mine') {
+        e.cd -= DT * react;
+        if (e.cd <= 0.35 && e.cd > 0) e.tele = 1; else e.tele = 0;
+        if (e.cd <= 0 && dist < 210) {
+          e.tele = 0;
+          if (e.t === 'rifle' || e.t === 'shield') {
+            e.cd = 1.65;
+            w.eb.push({ x: e.x + (e.dir > 0 ? e.w : 0), y: e.y + 10, vx: e.dir * 135 * pSpd, vy: 0, dmg: 12, r: 3 });
+          } else if (e.t === 'gren') {
+            e.cd = 2.2;
+            w.eb.push({ x: e.x + e.w / 2, y: e.y + 6, vx: M.max(-130, M.min(130, dx * 0.9)), vy: -145, dmg: 18, r: 4, grav: 290, exp: 26 });
+          } else if (e.t === 'drone') {
+            e.cd = 1.5;
+            w.eb.push({ x: e.x + 8, y: e.y + 12, vx: (dx / dist) * 65 * pSpd, vy: 120 * pSpd, dmg: 12, r: 3 });
+          } else if (e.t === 'turret') {
+            e.cd = 1.45;
+            const a = M.max(0.25, M.min(2.89, M.atan2(dy, dx)));
+            w.eb.push({ x: e.x + 8, y: e.y + 10, vx: M.cos(a) * 140 * pSpd, vy: M.sin(a) * 140 * pSpd, dmg: 14, r: 3 });
+          } else if (e.t === 'rock') {
+            e.cd = 2.4;
+            w.eb.push({ x: e.x + (e.dir > 0 ? e.w : 0), y: e.y + 9, vx: e.dir * 105 * pSpd, vy: 0, dmg: 22, r: 4, exp: 26, destr: 1 });
+          } else if (e.t === 'walker') {
+            e.cd = 1.85;
+            for (const oy of [-4, 4]) w.eb.push({ x: e.x + (e.dir > 0 ? e.w : 0), y: e.y + 12 + oy, vx: e.dir * 145 * pSpd, vy: oy * 4, dmg: 15, r: 3.5 });
+          }
+          tone(280, 0.04, 'square', 0.025, 160);
+        }
+      }
+      /* Contact damage (respects invulnerability frames) */
+      if (rectHit(p.x + 2, p.y + 2, p.w - 4, p.h - 4, e.x + 2, e.y + 2, e.w - 4, e.h - 4)) damagePlayer(14);
+    }
+  }
+
+  /* --- REUSABLE 6-BOSS STATE MACHINE --- */
+  function stepBoss(w, b) {
+    const p = w.p, st = w.st, ps = w.dif.projMul;
+    if (b.hurtT > 0) b.hurtT = M.max(0, b.hurtT - DT);
+    if (b.blockT > 0) b.blockT = M.max(0, b.blockT - DT);
+    if (b.s1.hurtT > 0) b.s1.hurtT = M.max(0, b.s1.hurtT - DT);
+    if (b.s2.hurtT > 0) b.s2.hurtT = M.max(0, b.s2.hurtT - DT);
+
+    if (b.st === 'defeat') {
+      b.defeatT -= DT;
+      if (fr % 8 === 0) spawnBoom(b.x + R() * b.w, b.y + R() * b.h, 22, 0);
+      if (b.defeatT <= 0) {
+        w.camLock = 0;
+        if (w.stId === 5 || w.stId === 9) {
+          /* Stage 6 & Stage 10 Finale: Reactor Escape Sequence */
+          w.escaping = 1; w.escapeT = 22.0; w.boss = null;
+          w.escapeGoalX = st.w - 30;
+          setBanner(w.stId === 9 ? 'CITADEL MELTDOWN — ESCAPE TO POD!' : 'REACTOR CRITICAL — ESCAPE RIGHT!', 2.2);
+          sfxWarn();
+        } else {
+          finishMission(w);
+        }
+      }
+      return;
+    }
+    if (b.st === 'intro' || b.st === 'phase') {
+      b.stT -= DT; if (b.stT <= 0) { b.st = 'idle'; b.stT = 0.8; } return;
+    }
+
+    b.stT -= DT;
+    const minX = st.arenaX + 14, maxX = st.arenaX + MW - b.w - 14;
+
+    if (b.type === 'crab') { /* Stage 1: IRON CRAB */
+      if (b.st === 'idle') {
+        b.vuln = 1; /* Reactor opens between attacks */
+        b.x += M.sin(w.t * 2) * 32 * DT; b.x = M.max(minX + 60, M.min(maxX, b.x));
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.55; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0;
+        if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.25; }
+      } else if (b.st === 'atk') {
+        if (b.atkIdx === 0 && fr % 18 === 0) { /* Cannon bursts */
+          w.eb.push({ x: b.x + 4, y: b.y + 18, vx: -145 * ps, vy: (R() - 0.5) * 30, dmg: 14, r: 3.5 });
+        } else if (b.atkIdx === 1) { /* Telegraphed Ground Slam shockwave */
+          if (b.stT < 0.9 && b.stT > 0.86) {
+            addShake(3.5, 0.18); sfxBoom(0);
+            w.eb.push({ x: b.x, y: st.groundY - 7, vx: -135 * ps, vy: 0, dmg: 18, r: 6 });
+          }
+        } else if (fr % 24 === 0) { /* Slow missile volleys */
+          w.eb.push({ x: b.x + 20, y: b.y + 4, vx: -95 * ps, vy: 40, dmg: 16, r: 4, destr: 1 });
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 1.45; }
+      }
+    } else if (b.type === 'riot') { /* Stage 2: RIOT ENGINE */
+      if (b.st === 'idle') {
+        b.vuln = 1;
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.65; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0;
+        if (b.stT <= 0) { b.st = 'atk'; b.stT = b.atkIdx === 1 ? 1.5 : 1.1; b.dir = p.x < b.x ? -1 : 1; }
+      } else if (b.st === 'atk') {
+        if (b.atkIdx === 0 && fr % 14 === 0) { /* Sweeping turret */
+          const a = 2.6 + M.sin(w.t * 5) * 0.5;
+          w.eb.push({ x: b.x + b.w / 2, y: b.y + 10, vx: M.cos(a) * 145 * ps, vy: M.sin(a) * 145 * ps, dmg: 13, r: 3.5 });
+        } else if (b.atkIdx === 1) { /* Forward charge */
+          b.x = M.max(minX, M.min(maxX, b.x + b.dir * 135 * DT));
+          if (b.x <= minX || b.x >= maxX) b.dir *= -1;
+        } else if (b.stT < 0.9 && b.stT > 0.86) { /* Deploy scout drone */
+          let _ac = 0; for (let _i = 0; _i < w.enemies.length; _i++) if (!w.enemies[_i].dead && w.enemies[_i].x > st.arenaX) _ac++;
+          if (_ac < 2) {
+            w.enemies.push(makeEnemy({ x: b.x + 10, y: b.y - 12, t: 'drone' }, w.dif));
+          }
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 1.55; }
+      }
+    } else if (b.type === 'titan') { /* Stage 3: FURNACE TITAN */
+      if (b.st === 'idle') {
+        b.vuln = 1; /* Chest furnace opens */
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.65; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0; if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.35; }
+      } else if (b.st === 'atk') {
+        if (b.atkIdx === 0 && b.stT < 1.0 && b.stT > 0.96) { /* Hammer strike + jumpable shockwave */
+          addShake(4, 0.2); sfxBoom(1);
+          w.eb.push({ x: b.x, y: st.groundY - 7, vx: -150 * ps, vy: 0, dmg: 20, r: 6 });
+        } else if (b.atkIdx === 1 && fr % 12 === 0) { /* Rotating flame nozzle w/ safe zone */
+          const a = 2.5 + M.sin(w.t * 3.5) * 0.6;
+          w.eb.push({ x: b.x + 8, y: b.y + 24, vx: M.cos(a) * 125 * ps, vy: M.sin(a) * 125 * ps, dmg: 14, r: 4, col: '#f97316' });
+        } else if (b.atkIdx === 2 && fr % 22 === 0) { /* Molten lob */
+          w.eb.push({ x: b.x + 12, y: b.y + 10, vx: -90 - R() * 80, vy: -120, dmg: 16, r: 4, grav: 260, exp: 22 });
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 1.6; }
+      }
+    } else if (b.type === 'gunship') { /* Stage 4: WHITEOUT GUNSHIP */
+      if (b.st === 'idle') {
+        b.vuln = 1; /* Low hovering pass — reachable by all characters! */
+        b.y += (126 - b.y) * 0.08;
+        b.x = st.arenaX + 125 + M.sin(w.t * 1.4) * 70;
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.55; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0; b.y += (64 - b.y) * 0.09;
+        if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.5; }
+      } else if (b.st === 'atk') {
+        b.x = st.arenaX + 125 + M.sin(w.t * 2.2) * 85;
+        if (b.atkIdx === 0 && fr % 22 === 0) { /* Marked bombing run */
+          w.eb.push({ x: b.x + 34, y: b.y + 28, vx: 0, vy: 115 * ps, dmg: 18, r: 4, exp: 26 });
+        } else if (b.atkIdx === 1 && fr % 11 === 0) { /* Sweeping MG */
+          const a = 1.57 + M.sin(w.t * 5) * 0.65;
+          w.eb.push({ x: b.x + 34, y: b.y + 26, vx: M.cos(a) * 150 * ps, vy: M.sin(a) * 150 * ps, dmg: 12, r: 3 });
+        } else if (fr % 36 === 0) { /* Slow destructible tracking missiles */
+          const a = M.atan2(p.y - b.y, p.x - b.x);
+          w.eb.push({ x: b.x + 34, y: b.y + 24, vx: M.cos(a) * 85 * ps, vy: M.sin(a) * 85 * ps, dmg: 16, r: 4.5, destr: 1 });
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 2.0; }
+      }
+    } else if (b.type === 'twins') { /* Stage 5: TWIN SENTINELS */
+      const solo = !b.s1.alive || !b.s2.alive;
+      const cur = (b.activeTwin === 0 && b.s1.alive) || !b.s2.alive ? b.s1 : b.s2;
+      b.s1.vuln = (cur === b.s1) || solo; b.s2.vuln = (cur === b.s2) || solo;
+      b.s1.y = st.groundY - 68 + M.sin(w.t * 2.4) * 20;
+      b.s2.y = st.groundY - 68 + M.cos(w.t * 2.4) * 20;
+      if (b.st === 'idle') {
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = solo ? 0.45 : 0.6; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.25; }
+      } else if (b.st === 'atk') {
+        if (b.atkIdx === 0 && fr % (solo ? 10 : 15) === 0) {
+          const a = M.atan2((p.y + 10) - (cur.y + 22), (p.x + 6) - (cur.x + 20));
+          w.eb.push({ x: cur.x + 20, y: cur.y + 22, vx: M.cos(a) * 155 * ps, vy: M.sin(a) * 155 * ps, dmg: 14, r: 3.5 });
+        } else if (b.atkIdx === 1 && fr % 20 === 0) {
+          for (let i = -1; i <= 1; i++) {
+            const a = M.atan2(p.y - cur.y, p.x - cur.x) + i * 0.26;
+            w.eb.push({ x: cur.x + 20, y: cur.y + 22, vx: M.cos(a) * 125 * ps, vy: M.sin(a) * 125 * ps, dmg: 13, r: 3 });
+          }
+        } else if (b.atkIdx === 2 && fr % 18 === 0) {
+          w.eb.push({ x: cur.x + 20, y: st.groundY - 8, vx: (p.x > cur.x ? 1 : -1) * 140 * ps, vy: 0, dmg: 16, r: 5 });
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = solo ? 0.8 : 1.1; b.activeTwin ^= 1; }
+      }
+      for (const s of [b.s1, b.s2]) if (s.alive && rectHit(p.x, p.y, p.w, p.h, s.x, s.y, 40, 44)) damagePlayer(16);
+      return;
+    } else if (b.type === 'scorpion') { /* Stage 7: DUNE SCORPION */
+      if (b.st === 'idle') {
+        b.vuln = 1;
+        b.x += M.sin(w.t * 2.2) * 38 * DT; b.x = M.max(minX + 45, M.min(maxX, b.x));
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.55; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0; if (b.stT <= 0) { b.st = 'atk'; b.stT = b.atkIdx === 1 ? 1.35 : 1.25; b.dir = p.x < b.x ? -1 : 1; }
+      } else if (b.st === 'atk') {
+        if (b.atkIdx === 0 && fr % 14 === 0) { /* Plasma stinger triple burst */
+          const a = M.atan2((p.y + 8) - (b.y + 8), (p.x + 6) - (b.x + 22));
+          w.eb.push({ x: b.x + 22, y: b.y + 8, vx: M.cos(a) * 160 * ps, vy: M.sin(a) * 160 * ps, dmg: 15, r: 3.5, col: '#fde047' });
+        } else if (b.atkIdx === 1) { /* Desert claw rush */
+          b.x = M.max(minX, M.min(maxX, b.x + b.dir * 148 * DT));
+          if (b.x <= minX || b.x >= maxX) b.dir *= -1;
+        } else if (fr % 20 === 0) { /* High-arc desert cluster mortar */
+          w.eb.push({ x: b.x + 36, y: b.y + 6, vx: -85 - R() * 95, vy: -145, dmg: 18, r: 4, grav: 280, exp: 26 });
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 1.4; }
+      }
+    } else if (b.type === 'wyvern') { /* Stage 8: CANOPY WYVERN */
+      if (b.st === 'idle') {
+        b.vuln = 1; b.y += (124 - b.y) * 0.08;
+        b.x = st.arenaX + 125 + M.sin(w.t * 1.6) * 76;
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.52; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0; b.y += (60 - b.y) * 0.09;
+        if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.45; }
+      } else if (b.st === 'atk') {
+        b.x = st.arenaX + 125 + M.sin(w.t * 2.5) * 90;
+        if (b.atkIdx === 0 && fr % 18 === 0) { /* Sweeping jungle napalm carpet */
+          w.eb.push({ x: b.x + 34, y: b.y + 30, vx: -20, vy: 120 * ps, dmg: 18, r: 4.5, col: '#f97316', exp: 28 });
+        } else if (b.atkIdx === 1 && fr % 22 === 0) { /* Tri-laser spread */
+          const baseA = M.atan2(p.y - b.y, p.x - b.x);
+          for (let i = -1; i <= 1; i++) w.eb.push({ x: b.x + 12, y: b.y + 26, vx: M.cos(baseA + i * 0.24) * 145 * ps, vy: M.sin(baseA + i * 0.24) * 145 * ps, dmg: 14, r: 3.5, col: '#4ade80' });
+        } else if (fr % 30 === 0) { /* Homing bio-missiles (destructible) */
+          const a = M.atan2(p.y - b.y, p.x - b.x);
+          w.eb.push({ x: b.x + 38, y: b.y + 24, vx: M.cos(a) * 92 * ps, vy: M.sin(a) * 92 * ps, dmg: 16, r: 4.5, destr: 1 });
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 1.85; }
+      }
+    } else if (b.type === 'valkyrie') { /* Stage 9: VALKYRIE CORE */
+      if (b.st === 'idle') {
+        b.vuln = 1;
+        b.x = st.arenaX + 195 + M.sin(w.t * 1.5) * 34;
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = 0.52; b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = 0; if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.4; }
+      } else if (b.st === 'atk') {
+        if (b.atkIdx === 0 && fr % 12 === 0) { /* Dual flak cannon sweep */
+          const a = 3.14 + M.sin(w.t * 4.5) * 0.42;
+          w.eb.push({ x: b.x + 4, y: b.y + 20, vx: M.cos(a) * 160 * ps, vy: M.sin(a) * 160 * ps, dmg: 14, r: 3.5, col: '#38bdf8' });
+          w.eb.push({ x: b.x + 4, y: b.y + 30, vx: M.cos(a) * 155 * ps, vy: M.sin(a) * 155 * ps, dmg: 14, r: 3.5, col: '#fb923c' });
+        } else if (b.atkIdx === 1 && fr % 26 === 0) { /* Destructible airship missile salvo */
+          for (const oy of [8, 22]) w.eb.push({ x: b.x + 10, y: b.y + oy, vx: -102 * ps, vy: (p.y - (b.y + oy)) * 0.35, dmg: 16, r: 4.5, destr: 1 });
+        } else if (b.atkIdx === 2 && b.stT < 1.0 && b.stT > 0.96) { /* Shockwave + aerial drone */
+          addShake(3.8, 0.2); sfxBoom(0);
+          w.eb.push({ x: b.x, y: st.groundY - 8, vx: -158 * ps, vy: 0, dmg: 20, r: 6, col: '#38bdf8' });
+          { let _ac = 0; for (let _i = 0; _i < w.enemies.length; _i++) if (!w.enemies[_i].dead && w.enemies[_i].x > st.arenaX) _ac++; if (_ac < 2) w.enemies.push(makeEnemy({ x: st.arenaX + 190, y: 74, t: 'drone' }, w.dif)); }
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = 1.45; }
+      }
+    } else if (b.type === 'omega' || b.type === 'apex') { /* Stage 6: OMEGA DOMINION & Stage 10: APEX OVERLORD (3 Phases) */
+      if (b.st === 'idle') {
+        b.vuln = 1;
+        b.x = st.arenaX + 195 + M.sin(w.t * (0.9 + b.phase * 0.45)) * (24 + b.phase * 14);
+        if (b.stT <= 0) { b.st = 'warn'; b.stT = M.max(0.42, 0.7 - b.phase * 0.1); b.atkIdx = (b.atkIdx + 1) % 3; sfxWarn(); }
+      } else if (b.st === 'warn') {
+        b.vuln = b.phase >= 2 ? 1 : 0;
+        if (b.stT <= 0) { b.st = 'atk'; b.stT = 1.45; }
+      } else if (b.st === 'atk') {
+        b.vuln = b.phase === 2 ? 1 : 0;
+        if (b.atkIdx === 0 && fr % (18 - b.phase * 3) === 0) {
+          const sp = b.phase === 1 && b.subA <= 0 && b.subB <= 0 ? 1 : 2;
+          for (let i = 0; i < sp; i++) w.eb.push({ x: b.x + 8, y: b.y + 18 + i * 16, vx: -150 * ps, vy: (i - 0.5) * 28, dmg: 15, r: 3.5 });
+        } else if (b.atkIdx === 1 && fr % (b.phase === 3 ? 14 : 20) === 0) {
+          /* Rotating ring with clear dodge gaps */
+          const cnt = b.phase === 3 ? 7 : 5;
+          for (let i = 0; i < cnt; i++) {
+            const a = w.t * 1.4 + (i / cnt) * 6.283;
+            w.eb.push({ x: b.x + 28, y: b.y + 34, vx: M.cos(a) * 105 * ps, vy: M.sin(a) * 105 * ps, dmg: 14, r: 3.5 });
+          }
+        } else if (b.atkIdx === 2) {
+          if (b.stT < 1.0 && b.stT > 0.96) {
+            addShake(3.5, 0.18); sfxBoom(0);
+            w.eb.push({ x: b.x, y: st.groundY - 8, vx: -155 * ps, vy: 0, dmg: 20, r: 6 });
+            let _ac3 = 0; if (b.phase === 3) for (let _i = 0; _i < w.enemies.length; _i++) if (!w.enemies[_i].dead && w.enemies[_i].x > st.arenaX) _ac3++;
+            if (b.phase === 3 && _ac3 < 1) {
+              w.enemies.push(makeEnemy({ x: st.arenaX + 180, y: 70, t: 'drone' }, w.dif));
+            }
+          }
+        }
+        if (b.stT <= 0) { b.st = 'idle'; b.stT = M.max(1.1, 1.75 - b.phase * 0.2); }
+      }
+    }
+    if (rectHit(p.x, p.y, p.w, p.h, b.x + 4, b.y + 4, b.w - 8, b.h - 8)) damagePlayer(18);
+  }
+
+  function stepEnemyProj(w) {
+    const p = w.p, st = w.st;
+    for (const b of w.eb) {
+      if (b.grav) b.vy += b.grav * DT;
+      b.x += b.vx * DT; b.y += b.vy * DT;
+      if (b.x < w.camX - 24 || b.x > w.camX + MW + 24 || b.y < -24 || b.y > MH + 24) { b.dead = 1; continue; }
+      if (b.y >= st.groundY && b.vy > 0) {
+        if (b.exp) applyBlast(b.x, st.groundY - 4, b.exp, b.dmg, 0);
+        b.dead = 1; continue;
+      }
+      if (M.hypot(b.x - (p.x + p.w / 2), b.y - (p.y + p.h / 2)) <= b.r + 5) {
+        if (b.exp) applyBlast(b.x, b.y, b.exp, b.dmg, 0); else damagePlayer(b.dmg);
+        b.dead = 1;
+      }
+    }
+    compactArr(w.eb, b => !b.dead);
+  }
+
+  function stepParticles(w) {
+    for (const pt of w.parts) {
+      pt.t -= DT; pt.x += pt.vx * DT; pt.y += pt.vy * DT;
+      if (pt.grav) pt.vy += pt.grav * DT;
+    }
+    compactArr(w.parts, pt => pt.t > 0);
+    for (const dm of w.dmgPop) { dm.t -= DT; dm.y -= 18 * DT; }
+    compactArr(w.dmgPop, dm => dm.t > 0);
+    for (const bm of w.beams) bm.t -= DT;
+    compactArr(w.beams, bm => bm.t > 0);
+  }
+
+  /* --- DETERMINISTIC MISSION RANKING & PROGRESSION --- */
+  function finishMission(w) {
+    if (w.done) return;
+    w.done = 1;
+    const hpBonus = M.round(w.p.hp * 20);
+    const timeBonus = M.max(0, M.round((210 - w.t) * 25));
+    const rescueBonus = w.rescued * 750;
+    const deathPen = w.deaths * 1200;
+    const total = M.max(500, M.round(w.score + hpBonus + timeBonus + rescueBonus - deathPen));
+    const st = w.st;
+    const rank = total >= st.rankS && w.deaths === 0 ? 'S' : total >= st.rankA ? 'A' : total >= st.rankB ? 'B' : total >= st.rankC ? 'C' : 'D';
+    const d = SAV.dif, recKey = `d${d}_s${w.stId}`;
+    const prev = SAV.records[recKey];
+    const isNew = !prev || total > prev.score;
+    if (isNew) SAV.records[recKey] = { score: total, rank, time: w.t };
+    SAV.completed[d] |= (1 << w.stId);
+    const lastSt = STAGES.length - 1;
+    if (w.stId + 1 >= SAV.unlocked[d] && w.stId < lastSt) SAV.unlocked[d] = w.stId + 2;
+    SAV.highScore = M.max(SAV.highScore, total);
+    /* Cosmetic palette achievements */
+    SAV.ach.firstClear = 1;
+    if (rank === 'S') SAV.ach.sRank = 1;
+    if (w.rescued >= 2) SAV.ach.rescuer = 1;
+    if (w.stId === lastSt) SAV.ach.victor = 1;
+    persist();
+    lastResult = {
+      stId: w.stId, stName: st.name, player: SAV.name, charName: w.ch.name, difName: w.dif.name,
+      time: w.t, kills: w.kills, rescued: w.rescued, maxCombo: w.maxCombo, deaths: w.deaths,
+      score: total, rank, prevBest: prev ? prev.score : 0, isNew, isFinal: w.stId === lastSt
+    };
+    resIdx = 0; state = 'results'; sfxVic();
+  }
+
+
+
+  /* --- STENCILED 5x7 PIXEL ARCADE BITMAP FONT & RIVETED MILITARY FRAMES --- */
+  const GLYPH = {
+    A:'01110100011000111111100011000110001', B:'11110100011000111110100011000111110',
+    C:'01111100001000010000100001000001111', D:'11110100011000110001100011000111110',
+    E:'11111100001000011110100001000011111', F:'11111100001000011110100001000010000',
+    G:'01111100001000010111100011000101110', H:'10001100011000111111100011000110001',
+    I:'01110001000010000100001000010001110', J:'00111000100001000010100101001001100',
+    K:'10001100101010011000101001001010001', L:'10000100001000010000100001000011111',
+    M:'10001110111010110101100011000110001', N:'10001110011010110011100011000110001',
+    O:'01110100011000110001100011000101110', P:'11110100011000111110100001000010000',
+    Q:'01110100011000110001101011001001101', R:'11110100011000111110101001001010001',
+    S:'01111100001000001110000010000111110', T:'11111001000010000100001000010000100',
+    U:'10001100011000110001100011000101110', V:'10001100011000110001010100101000100',
+    W:'10001100011000110101101011101110001', X:'10001100010101000100010101000110001',
+    Y:'10001100010101000100001000010000100', Z:'11111000010001000100010001000011111',
+    0:'01110100111010110101110011000101110', 1:'00100011000010000100001000010001110',
+    2:'01110100010000100110010001000011111', 3:'11110000010000101110000010000111110',
+    4:'00010001100101010010111110001000010', 5:'11111100001111000001000011000101110',
+    6:'01110100001111010001100011000101110', 7:'11111000010001000100010000100001000',
+    8:'01110100011000101110100011000101110', 9:'01110100011000101111000010001001100',
+    ':':'00000001000010000000001000010000000', '/':'00001000100001000100010001000010000',
+    '-':'00000000000000011111000000000000000', '_':'00000000000000000000000000000011111',
+    '!':'00100001000010000100001000000000100', '?':'01110100010001000100001000000000100',
+    '+':'00000001000010011111001000010000000', '.':'00000000000000000000000000110001100',
+    ',':'00000000000000000000001000010001000', '%':'11001110100010001000100110001100000',
+    '(':'00010001000100001000010000010000010', ')':'01000001000001000010000100010001000',
+    '[':'01110010000100001000010000100001110', ']':'01110000100001000010000100001001110',
+    '<':'00010001000100010000010000010000010', '>':'01000001000001000001000100010001000',
+    '◀':'00010001100111011110011100011000010', '▶':'01000011000111001111011100110001000',
+    '▲':'00100011101111100000000000000000000', '▼':'00000000001111101110001000000000000',
+    '✓':'00000000010001010100010000000000000', '•':'00000000000111001110011100000000000',
+    '·':'00000000000000000100000000000000000', '&':'01100100100110010101100101001001101',
+    '"':'01010010100000000000000000000000000', "'":'00100001000000000000000000000000000',
+    '—':'00000000000000011111000000000000000', ' ':''
+  };
+
+  const MF_GKEYS = Object.keys(GLYPH), MF_GIDX = Object.create(null);
+  MF_GKEYS.forEach((ch, i) => { MF_GIDX[ch] = i; });
+  const MF_PCOLS = ['#f7bd39','#fde047','#fff','#38bdf8','#4ade80','#ef4444','#fb923c','#cbd5e1','#94a3b8','#64748b','#a39667','#f87171','#e2e8f0','#f97316'];
+  const MF_PMAP = Object.create(null);
+  MF_PCOLS.forEach((c, i) => { MF_PMAP[c] = i; });
+  MF_PMAP['#ffffff'] = 2;
+  let _MF_FATLAS = null;
+  function ensureMFFontAtlas() {
+    if (_MF_FATLAS) return _MF_FATLAS;
+    const cols = MF_GKEYS.length, rows = MF_PCOLS.length, c = cnvGPU(cols * 6, rows * 8), x = c._g;
+    x.imageSmoothingEnabled = false;
+    for (let r = 0; r < rows; r++) {
+      const col = MF_PCOLS[r], isGold = (col === '#fde047' || col === '#f97316' || col === '#f7bd39'), oy = r * 8;
+      for (let gi = 0; gi < cols; gi++) {
+        const bm = GLYPH[MF_GKEYS[gi]]; if (!bm) continue;
+        const ox = gi * 6;
+        x.fillStyle = '#101018';
+        for (let i = 0; i < 35; i++) if (bm[i] === '1') x.fillRect(ox + (i % 5) + 1, oy + ((i / 5) | 0) + 1, 1, 1);
+        for (let pr = 0; pr < 7; pr++) {
+          x.fillStyle = isGold ? (pr < 2 ? '#fff7ad' : pr < 5 ? '#f7bd39' : '#c67318') : col;
+          for (let pc = 0; pc < 5; pc++) if (bm[pr * 5 + pc] === '1') x.fillRect(ox + pc, oy + pr, 1, 1);
+        }
+      }
+    }
+    return _MF_FATLAS = c;
+  }
+  function txt(s, x, y, col = '#f7bd39', al = 'left', sz = 7) {
+    const str = String(s).toUpperCase();
+    if (sz < 6.1 && str.length > 26) {
+      LF = '';
+      g.font = `700 ${M.max(5, sz | 0)}px monospace`;
+      g.textAlign = al;
+      g.fillStyle = '#101018'; g.fillText(str, (x + 1) | 0, (y + 1) | 0);
+      g.fillStyle = col; g.fillText(str, x | 0, y | 0);
+      return;
+    }
+    const sc = sz >= 11 ? 2 : 1, adv = (sz < 6 ? 5 : 6) * sc, totW = str.length * adv;
+    let ox = (al === 'center' ? x - totW * 0.5 : al === 'right' ? x - totW : x) | 0;
+    const oy = (y - 7 * sc) | 0;
+    const prow = MF_PMAP[col];
+    if (prow !== undefined) {
+      const at = ensureMFFontAtlas(), sy = prow * 8, dw = 6 * sc, dh = 8 * sc;
+      for (let i = 0; i < str.length; i++) {
+        const gi = MF_GIDX[str[i]];
+        if (gi !== undefined && str[i] !== ' ') g.drawImage(at, gi * 6, sy, 6, 8, ox, oy, dw, dh);
+        ox += adv;
+      }
+      return;
+    }
+    const isGold = col === '#fde047' || col === '#f97316' || col === '#f7bd39';
+    for (let idx = 0; idx < str.length; idx++) {
+      const bm = GLYPH[str[idx]];
+      if (bm) {
+        g.fillStyle = '#101018';
+        for (let i = 0; i < 35; i++) if (bm[i] === '1') g.fillRect(ox + (i % 5) * sc + sc, oy + ((i / 5) | 0) * sc + sc, sc, sc);
+        for (let r = 0; r < 7; r++) {
+          g.fillStyle = isGold ? (r < 2 ? '#fff7ad' : r < 5 ? '#f7bd39' : '#c67318') : col;
+          for (let c = 0; c < 5; c++) if (bm[r * 5 + c] === '1') g.fillRect(ox + c * sc, oy + r * sc, sc, sc);
+        }
+      }
+      ox += adv;
+    }
+  }
+
+  /* Riveted Steel Military Panel (PS1 Metal Slug Arcade Frame) */
+  function box(x, y, w, h, fill = '#182129', bd = '#8c9cb5') {
+    const ix = x | 0, iy = y | 0, iw = w | 0, ih = h | 0;
+    g.fillStyle = '#101018'; g.fillRect(ix + 1, iy + 1, iw, ih);
+    g.fillStyle = (typeof fill === 'string' && fill.startsWith('rgba')) ? '#182129' : fill;
+    g.fillRect(ix, iy, iw, ih);
+    g.fillStyle = bd;        g.fillRect(ix, iy, iw, 1); g.fillRect(ix, iy, 1, ih);
+    g.fillStyle = '#101821'; g.fillRect(ix, iy + ih - 1, iw, 1); g.fillRect(ix + iw - 1, iy, 1, ih);
+    g.fillStyle = '#dee7ef';
+    g.fillRect(ix + 2, iy + 2, 1, 1); g.fillRect(ix + iw - 3, iy + 2, 1, 1);
+    g.fillRect(ix + 2, iy + ih - 3, 1, 1); g.fillRect(ix + iw - 3, iy + ih - 3, 1, 1);
+  }
+  function fmtTime(sec) {
+    const m = M.floor(sec / 60), s = M.floor(sec % 60), cs = M.floor((sec * 100) % 100);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+  }
+
+  /* --- LAYERED PARALLAX PS1 BACKGROUNDS (3-DEPTH SEAMLESS LAYERS + LIVING ANIMATION) --- */
+  function drawBg(st, camX, t) {
+    const L = getStageLayers(st), LW = L.w, hi = SAV.set.bgDetail, mv = SAV.set.redMotion ? 0 : t;
+    const blitWrap = (img, spd) => {
+      const p = -(((camX * spd) % LW + LW) % LW) | 0;
+      g.drawImage(img, p, 0);
+      if (p + LW < MW) g.drawImage(img, p + LW, 0);
+    };
+
+    /* 1. Far Sky & Distant Horizon (0.12x Parallax) */
+    blitWrap(L.far, 0.12);
+
+    /* Animated Far Accents (Storm Sheet Lightning, Harbor Ocean Glints, Sweeping Searchlights) */
+    if (hi) {
+      if (st.theme === 'storm' && !SAV.set.redFlash && ((t * 10 | 0) % 43 === 0)) {
+        g.fillStyle = 'rgba(215,240,255,0.24)'; g.fillRect(0, 0, MW, MH);
+        g.strokeStyle = '#e0f2fe'; g.lineWidth = 1.5; g.beginPath();
+        const lx = 54 + ((t * 97 | 0) % 210);
+        g.moveTo(lx, 0); g.lineTo(lx - 14, 42); g.lineTo(lx + 9, 86); g.lineTo(lx - 7, 148); g.stroke();
+      } else if (st.theme === 'harbor') {
+        /* Sparkling animated harbor water glints & circling distant seabirds */
+        const p0 = -(((camX * 0.12) % LW + LW) % LW);
+        g.fillStyle = '#ffe9b0';
+        for (let i = 0; i < 8; i++) {
+          const gx = ((p0 + 318 + i * 13 + M.sin(mv * 2.4 + i) * 4) % LW + LW) % LW;
+          if (gx < MW) g.fillRect(gx | 0, 158 + (i % 5) * 6, 4 + ((fr + i) & 3), 1);
+        }
+        g.fillStyle = '#243540';
+        for (let b = 0; b < 3; b++) {
+          const bx = (((mv * 16 + b * 112 - camX * 0.1) % (MW + 40)) + (MW + 40)) % (MW + 40) - 20;
+          const by = 42 + b * 14 + M.sin(mv * 4 + b) * 3;
+          const fl = ((fr >> 3) + b) & 1;
+          g.fillRect(bx | 0, by | 0, 2, 1);
+          g.fillRect((bx - 2) | 0, (by + (fl ? -1 : 1)) | 0, 2, 1);
+          g.fillRect((bx + 2) | 0, (by + (fl ? -1 : 1)) | 0, 2, 1);
+        }
+      } else if (st.theme === 'neon') {
+        /* Sweeping volumetric searchlights behind skyscrapers */
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let s = 0; s < 2; s++) {
+          const bx = 90 + s * 150, ang = M.sin(mv * (0.7 + s * 0.35) + s * 2.1) * 48;
+          poly(g, [[bx, st.groundY - 24], [bx + ang - 22, 0], [bx + ang + 22, 0]], 'rgba(96,175,235,0.09)');
+        }
+        g.restore();
+      } else if (st.theme === 'foundry') {
+        /* Giant slowly rotating interlocking factory gears behind smelter columns */
+        const pM = -(((camX * 0.22) % 240 + 240) % 240);
+        for (let gx = pM + 86; gx < MW + 40; gx += 240) {
+          g.save(); g.translate(gx | 0, 74); g.rotate(mv * 0.45);
+          g.strokeStyle = '#3d221c'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.stroke();
+          g.fillStyle = '#3d221c';
+          for (let t0 = 0; t0 < 8; t0++) { g.rotate(0.7854); g.fillRect(-3, -28, 6, 8); g.fillRect(-2, -22, 4, 22); }
+          g.restore();
+        }
+      }
+    }
+
+    /* 2. Mid-Far Biome Landmarks & Architecture (0.28x Parallax) */
+    blitWrap(L.mid, 0.28);
+
+    /* Animated Mid-Layer Life (Swaying Crane Hooks, Monorail Train, Lava Splash, Radar, Tesla Arcs, Reactor Pulses) */
+    if (hi) {
+      const p1 = -(((camX * 0.28) % LW + LW) % LW);
+      if (st.theme === 'harbor') {
+        /* Blinking crane aviation beacons & gently swaying crane hooks */
+        for (let rep = 0; rep < 2; rep++) {
+          for (const crX of [158, 326]) {
+            const x0 = (p1 + rep * LW + crX) | 0;
+            if (x0 < -70 || x0 > MW + 70) continue;
+            if ((fr >> 4) & 1) { g.fillStyle = '#ff5238'; g.fillRect(x0 + 16, 32, 3, 3); }
+            const sw = M.sin(mv * 1.4 + crX) * 4;
+            g.strokeStyle = '#1b2830'; g.lineWidth = 1;
+            g.beginPath(); g.moveTo(x0 + 54, 54); g.lineTo(x0 + 54 + sw, 98); g.stroke();
+            g.fillStyle = '#587482'; g.fillRect((x0 + 51 + sw) | 0, 96, 6, 5);
+          }
+        }
+      } else if (st.theme === 'neon') {
+        /* Passing illuminated elevated monorail train on viaduct (y=126..134) */
+        const trX = (((mv * 56) % 520) + 520) % 520 - 110;
+        g.fillStyle = '#0f172a'; g.fillRect(trX | 0, 127, 94, 8);
+        g.fillStyle = '#475569'; g.fillRect((trX + 1) | 0, 128, 92, 6);
+        g.fillStyle = '#7dd3fc';
+        for (let wx = 4; wx < 88; wx += 9) g.fillRect((trX + wx) | 0, 129, 6, 3);
+        g.fillStyle = '#ff3ca6'; g.fillRect((trX + 91) | 0, 130, 3, 2);
+        /* Blinking red aviation strobes on rooftop antennas */
+        if ((fr >> 4) & 1) {
+          g.fillStyle = '#ef4444';
+          for (let rep = 0; rep < 2; rep++) {
+            for (let i = 1; i < 14; i += 3) {
+              const ax = (p1 + rep * LW + i * 35 + 14) | 0;
+              if (ax >= 0 && ax < MW) g.fillRect(ax, (st.groundY - (68 + (i * 41) % 86) - 21) | 0, 2, 2);
+            }
+          }
+        }
+      } else if (st.theme === 'foundry') {
+        /* Animated molten lava shimmer & rising crucible glow */
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let rep = 0; rep < 2; rep++) {
+          for (let i = 0; i < 4; i++) {
+            const lx = (p1 + rep * LW + i * 120 + 69) | 0;
+            if (lx < -24 || lx > MW + 24) continue;
+            const sy = 76 + (((mv * 44 + i * 27) % 116) | 0);
+            g.fillStyle = 'rgba(255,247,173,0.75)'; g.fillRect(lx + 2, sy, 4, 10);
+            g.fillStyle = 'rgba(249,115,22,0.28)'; g.fillRect(lx - 8, st.groundY - 14, 24, 14);
+          }
+        }
+        g.restore();
+      } else if (st.theme === 'frost') {
+        /* Animated mountain supply gondola sliding along the cable + blinking comms beacon */
+        const gx0 = (((mv * 18) % LW) + LW) % LW;
+        const gx = (p1 + gx0) % LW;
+        const gxDraw = gx < -20 ? gx + LW : gx;
+        if (gxDraw >= -16 && gxDraw < MW + 16) {
+          g.fillStyle = '#243544'; g.fillRect((gxDraw + 4) | 0, 92, 2, 5);
+          g.fillStyle = '#b91c1c'; g.fillRect(gxDraw | 0, 97, 10, 7);
+          g.fillStyle = '#fde047'; g.fillRect((gxDraw + 2) | 0, 98, 6, 3);
+        }
+        if ((fr >> 4) & 1) {
+          g.fillStyle = '#ef4444';
+          for (let rep = 0; rep < 2; rep++) {
+            const bx = (p1 + rep * LW + 307) | 0;
+            if (bx >= 0 && bx < MW) g.fillRect(bx, 78, 3, 3);
+          }
+        }
+      } else if (st.theme === 'storm') {
+        /* Crackling cyan Tesla lightning arcs leaping between citadel spires */
+        if ((fr % 16) < 6) {
+          g.save(); g.strokeStyle = (fr & 1) ? '#ffffff' : '#38bdf8'; g.lineWidth = 1.4;
+          for (let rep = 0; rep < 2; rep++) {
+            const x1 = (p1 + rep * LW + 68) | 0, x2 = (p1 + rep * LW + 228) | 0;
+            if (x2 < 0 || x1 > MW) continue;
+            g.beginPath(); g.moveTo(x1, 40);
+            for (let s = 1; s <= 5; s++) g.lineTo(x1 + (x2 - x1) * (s / 6), 40 + M.sin(fr * 1.9 + s * 2.3) * 8);
+            g.lineTo(x2, 40); g.stroke();
+          }
+          g.restore();
+        }
+      } else if (st.theme === 'desert') {
+        /* Pumping desert oil-derrick beams */
+        for (let rep = 0; rep < 2; rep++) {
+          for (const dx of [72, 232, 388]) {
+            const x0 = (p1 + rep * LW + dx) | 0;
+            if (x0 < -30 || x0 > MW + 30) continue;
+            const dy = M.sin(mv * 2.4 + dx) * 5;
+            g.strokeStyle = '#241201'; g.lineWidth = 3;
+            g.beginPath(); g.moveTo(x0 - 20, 82 - dy); g.lineTo(x0 + 20, 82 + dy); g.stroke();
+          }
+        }
+      } else if (st.theme === 'jungle') {
+        /* Sparkling waterfall mist spray */
+        const p0 = -(((camX * 0.12) % LW + LW) % LW);
+        g.fillStyle = 'rgba(224,242,254,0.65)';
+        for (const wx of [62, 346]) {
+          const x0 = (p0 + wx) % LW;
+          if (x0 > -20 && x0 < MW) g.fillRect((x0 + ((fr >> 1) & 3)) | 0, 96 + (((mv * 52) % 90) | 0), 5, 8);
+        }
+      } else if (st.theme === 'skyship') {
+        /* Flashing red flight-deck warning strobes */
+        if ((fr >> 4) & 1) {
+          g.fillStyle = '#ff4a4a';
+          for (let rep = 0; rep < 2; rep++) for (const tx of [34, 212, 376]) {
+            const bx = (p1 + rep * LW + tx + 35) | 0;
+            if (bx >= 0 && bx < MW) g.fillRect(bx, 24, 3, 3);
+          }
+        }
+      } else if (st.theme === 'orbital') {
+        /* Rising cyan-violet plasma pulses inside orbital reactor cores */
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let rep = 0; rep < 2; rep++) for (let i = 0; i < 4; i++) {
+          const rx = (p1 + rep * LW + i * 120 + 62) | 0;
+          if (rx < -24 || rx > MW + 24) continue;
+          const py = st.groundY - 12 - (((mv * 46 + i * 38) % 120) | 0);
+          g.fillStyle = 'rgba(125,211,252,0.75)'; g.fillRect(rx, py, 20, 3);
+        }
+        g.restore();
+      } else {
+        /* Iron Heart: Pulsing crimson energy rings rising up reactor plasma columns */
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let rep = 0; rep < 2; rep++) {
+          for (let i = 0; i < 4; i++) {
+            const rx = (p1 + rep * LW + i * 120 + 56) | 0;
+            if (rx < -30 || rx > MW + 30) continue;
+            const py = st.groundY - 12 - (((mv * 42 + i * 44) % 164) | 0);
+            g.fillStyle = 'rgba(255,190,110,0.65)'; g.fillRect(rx, py, 22, 4);
+            g.fillStyle = 'rgba(239,68,68,0.28)'; g.fillRect(rx - 4, py - 2, 30, 8);
+          }
+        }
+        g.restore();
+      }
+    }
+
+    /* 3. Mid-Near Scenery & Environmental Storytelling (0.56x Parallax) */
+    if (hi) {
+      blitWrap(L.near, 0.56);
+      const p2 = -(((camX * 0.56) % LW + LW) % LW);
+      if (st.theme === 'harbor') {
+        /* Puffing smoke from derelict gunboat smokestack */
+        for (let rep = 0; rep < 2; rep++) {
+          const sx = (p2 + rep * LW + 174) | 0;
+          if (sx < -20 || sx > MW + 20) continue;
+          const smkY = ((mv * 14) % 16) | 0;
+          g.fillStyle = 'rgba(195,200,190,0.62)';
+          g.fillRect(sx, st.groundY - 26 - smkY, 5, 4);
+          g.fillRect(sx + 3, st.groundY - 32 - (smkY >> 1), 6, 4);
+        }
+      } else if (st.theme === 'neon') {
+        /* Warm streetlamp halo glow pools & flickering storefront sign */
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let rep = 0; rep < 2; rep++) {
+          for (const lx of [169, 325]) {
+            const x0 = (p2 + rep * LW + lx) | 0;
+            if (x0 < -20 || x0 > MW + 20) continue;
+            g.fillStyle = 'rgba(253,224,71,0.16)';
+            g.fillRect(x0 - 10, st.groundY - 40, 20, 40);
+          }
+        }
+        g.restore();
+      } else if (st.theme === 'heart') {
+        /* Emergency alert strobe pulse on near server monoliths */
+        if ((fr >> 3) & 1) {
+          g.save(); g.globalCompositeOperation = 'lighter';
+          g.fillStyle = 'rgba(239,68,68,0.14)';
+          for (let rep = 0; rep < 2; rep++) {
+            for (const sx of [16, 176, 336]) {
+              const x0 = (p2 + rep * LW + sx) | 0;
+              if (x0 > -60 && x0 < MW) g.fillRect(x0, st.groundY - 46, 60, 46);
+            }
+          }
+          g.restore();
+        }
+      }
+    }
+
+    /* 4. Weather Particles (Rain / Snow / Embers / Sandstorm / Jungle Spores / Sky Wind / Star Motes) */
+    if (hi && !SAV.set.redMotion && st.theme !== 'harbor') {
+      for (const wp of wxParts) {
+        const th = st.theme;
+        const isEmber = th === 'foundry' || th === 'heart' || th === 'jungle' || th === 'orbital';
+        const isWind = th === 'desert' || th === 'skyship';
+        wp.y = (wp.y + (isEmber ? -0.75 : isWind ? 0.35 : th === 'frost' ? 1.05 : 5.2) * wp.s + MH) % MH;
+        wp.x = (wp.x + (isEmber ? M.sin(t * 2 + wp.y * 0.05) * 0.65 : isWind ? -4.2 * wp.s : th === 'frost' ? -0.55 : -1.9) + MW) % MW;
+        if (th === 'frost') {
+          g.fillStyle = 'rgba(248,250,252,0.82)'; g.fillRect(wp.x | 0, wp.y | 0, 2, 2);
+        } else if (isWind) {
+          g.fillStyle = th === 'desert' ? 'rgba(247,197,107,0.52)' : 'rgba(226,232,240,0.36)';
+          g.fillRect(wp.x | 0, wp.y | 0, th === 'skyship' ? 9 : 5, 1);
+        } else if (isEmber) {
+          g.fillStyle = th === 'heart' ? 'rgba(255,110,90,0.75)' : th === 'jungle' ? 'rgba(134,239,172,0.78)' : th === 'orbital' ? 'rgba(125,211,252,0.72)' : 'rgba(253,224,71,0.78)';
+          g.fillRect(wp.x | 0, wp.y | 0, 2, 2);
+        } else {
+          g.strokeStyle = 'rgba(186,230,253,0.42)'; g.lineWidth = 0.8;
+          g.beginPath(); g.moveTo(wp.x, wp.y); g.lineTo(wp.x - 2.5, wp.y + 8); g.stroke();
+        }
+      }
+    }
+  }
+
+  /* --- ARTICULATED DIRECTIONAL WEAPON RENDERER --- */
+  function drawPlayerWeapon(px, py, p) {
+    const dx = p.aimX || p.dir, dy = p.aimY;
+    const ang = M.atan2(dy, dx);
+    const ox = px + p.w / 2 + p.dir * 2, oy = py + (p.crouch ? 6 : 11);
+    g.save();
+    g.translate(ox, oy);
+    g.rotate(ang);
+    const wId = p.wpn;
+    if (wId === 3) { /* Rocket Launcher */
+      g.fillStyle = '#334155'; g.fillRect(-5, -3, 16, 5.5);
+      g.fillStyle = '#94a3b8'; g.fillRect(-4, -2.5, 14, 1.5);
+      g.fillStyle = '#ef4444'; g.fillRect(9, -3.5, 3, 6.5);
+    } else if (wId === 2) { /* Spread Cannon */
+      g.fillStyle = '#1e293b'; g.fillRect(-3, -2.5, 13, 5);
+      g.fillStyle = '#fb923c'; g.fillRect(6, -3, 5, 6);
+      g.fillStyle = '#e2e8f0'; g.fillRect(-2, -2, 8, 1.3);
+    } else if (wId === 4) { /* Arc Beam Emitter */
+      g.fillStyle = '#1e293b'; g.fillRect(-3, -2.2, 13, 4.4);
+      g.fillStyle = '#38bdf8'; g.fillRect(5, -2.6, 6, 5.2);
+      g.fillStyle = '#e0f2fe'; g.fillRect(7, -1, 4, 2);
+    } else if (wId === 5) { /* Flame Projector */
+      g.fillStyle = '#475569'; g.fillRect(-3, -2.5, 13, 5);
+      g.fillStyle = '#f97316'; g.fillRect(4, -1.5, 8, 3);
+      g.fillStyle = '#fde047'; g.fillRect(10, -2, 2.5, 4);
+    } else { /* Pulse / Assault Rifle */
+      g.fillStyle = '#1e293b'; g.fillRect(-3, -2, 14, 3.6);
+      g.fillStyle = wId === 1 ? '#38bdf8' : '#94a3b8'; g.fillRect(-1, -1.8, 11, 1.2);
+      g.fillStyle = '#0f172a'; g.fillRect(2, 1.5, 2.5, 3);
+    }
+    if (p.muzT > 0) {
+      drawGlow(CFG.wpns[wId].col, 13, 0, 9);
+    }
+    g.restore();
+  }
+
+  const _MF_GLOW = {};
+  function drawGlow(col, cx0, cy0, r) {
+    let sp = _MF_GLOW[col];
+    if (!sp) {
+      sp = cnvGPU(32, 32); const x = sp._g, q = x.createRadialGradient(16, 16, 1, 16, 16, 16);
+      q.addColorStop(0, '#ffffff'); q.addColorStop(0.45, col); q.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = q; x.fillRect(0, 0, 32, 32); _MF_GLOW[col] = sp;
+    }
+    g.drawImage(sp, (cx0 - r) | 0, (cy0 - r) | 0, (r * 2) | 0, (r * 2) | 0);
+  }
+  let _MF_VIG = null, _MF_HPG_OK = null, _MF_HPG_LO = null, _MF_BHG = null, _MF_LAVAG = null, _MF_LAVAGL = null;
+  function getMFVig() {
+    if (_MF_VIG) return _MF_VIG;
+    const c = cnvGPU(MW, MH), x = c._g, q = x.createRadialGradient(MW / 2, MH / 2, MH * 0.42, MW / 2, MH / 2, MW * 0.72);
+    q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, 'rgba(2,5,14,0.34)');
+    x.fillStyle = q; x.fillRect(0, 0, MW, MH); return _MF_VIG = c;
+  }
+
+  /* --- MONUMENTAL PS1 BOSS RENDERER --- */
+  function drawBoss(b, cx) {
+    if (b.type === 'twins') {
+      const sp = getBossSp('twins', 1);
+      if (b.s1.alive && b.s2.alive) {
+        /* Crackling Electric Tether Between Twin Sentinels */
+        g.save();
+        g.strokeStyle = (fr & 2) ? '#e0f2fe' : '#38bdf8'; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(b.s1.x - cx + 20, b.s1.y + 22);
+        for (let k = 1; k <= 5; k++) {
+          const t = k / 6;
+          const lx = (b.s1.x + (b.s2.x - b.s1.x) * t) - cx + 20;
+          const ly = (b.s1.y + (b.s2.y - b.s1.y) * t) + 22 + M.sin(fr * 1.4 + k * 2.1) * 6;
+          g.lineTo(lx, ly);
+        }
+        g.lineTo(b.s2.x - cx + 20, b.s2.y + 22); g.stroke(); g.restore();
+      }
+      for (const s of [b.s1, b.s2]) {
+        if (!s.alive) continue;
+        const sx = s.x - cx, sy = s.y;
+        g.fillStyle = 'rgba(0,0,0,0.38)'; g.beginPath(); g.ellipse(sx + 20, WLD.st.groundY, 18, 4, 0, 0, 7); g.fill();
+        drPS1(s.hurtT > 0 ? sp.hit : sp, sx - 4, sy - 4, 48, 52);
+        if (s.hp < s.maxHp * 0.5 && (fr % 12 === 0)) spawnPart(s.x + 12 + R() * 16, s.y + 8, (R() - 0.5) * 14, -22, '#423942', 4, 0.45, -8);
+        drawGlow(s.vuln ? '#ef4444' : '#38bdf8', sx + 20, sy + 22, s.vuln ? 12 : 7);
+      }
+      return;
+    }
+
+    const bx = b.x - cx, by = b.y;
+    const sp = getBossSp(b.type, b.phase || 1);
+    const bob = (b.type === 'gunship' || b.type === 'wyvern') ? M.sin(WLD.t * 4.4) * 2.8 : (b.st === 'atk' ? M.sin(WLD.t * 16) * 1.2 : 0);
+
+    /* Ground Drop Shadow */
+    g.fillStyle = 'rgba(0,0,0,0.45)';
+    g.beginPath(); g.ellipse(bx + b.w / 2, WLD.st.groundY + 1, b.w * 0.52, 5, 0, 0, 7); g.fill();
+
+    /* Animated Boss Sub-Components Behind Chassis */
+    if (b.type === 'titan') {
+      const armY = b.st === 'warn' ? by - 12 : by + 16;
+      g.fillStyle = '#1c1917'; g.fillRect(bx - 15, armY, 16, 26);
+      g.fillStyle = '#5c2414'; g.fillRect(bx - 15, armY, 16, 17);
+      g.fillStyle = '#9a3412'; g.fillRect(bx - 15, armY, 16, 9);
+      g.strokeStyle = '#fb923c'; g.lineWidth = 1; g.strokeRect(bx - 15, armY, 16, 26);
+    }
+
+    /* Draw Pre-Rendered PS1 Boss Sprite with Solid Hit-Flash & Battle Damage Smoke */
+    drPS1(b.hurtT > 0 ? sp.hit : sp, bx - 7, by - 5 + bob, b.w + 14, b.h + 10);
+    if (b.hp < b.maxHp * 0.5 && (fr % 10 === 0)) {
+      spawnPart(b.x + 10 + R() * (b.w - 20), b.y + 8 + R() * 18, (R() - 0.5) * 16, -24, '#423942', 4, 0.5, -10);
+      if (fr % 20 === 0) spawnPart(b.x + 12 + R() * (b.w - 24), b.y + 12, (R() - 0.5) * 35, -30, '#f7ad29', 2, 0.28, 90);
+    }
+
+    /* Animated Overlays (Gunship Rotors, Omega Shoulder Pods, Pulsing Weak-Point Reactor) */
+    if (b.type === 'gunship' || b.type === 'wyvern') {
+      const rw = 26 + ((fr & 2) ? 14 : 0);
+      g.fillStyle = b.type === 'wyvern' ? 'rgba(134,239,172,0.58)' : 'rgba(226,232,240,0.55)';
+      g.fillRect(bx + b.w / 2 - rw, by - 4 + bob, rw * 2, 2.5);
+      g.fillStyle = '#fff'; g.fillRect(bx + b.w / 2 - 4, by - 6 + bob, 8, 4);
+    }
+    if (b.type === 'omega' || b.type === 'apex') {
+      const pc = b.type === 'apex' ? '#1d4ed8' : '#991b1b', bd = b.type === 'apex' ? '#38bdf8' : '#fde047';
+      if (b.subA > 0) { box(bx - 10, by + 4 + bob, 14, 18, pc, bd); }
+      if (b.subB > 0) { box(bx + b.w - 4, by + 4 + bob, 14, 18, pc, bd); }
+    }
+
+    /* Pulsing Weak-Point Core Glow */
+    const coreX = b.type === 'riot' ? bx + b.w - 10 : bx + b.w / 2;
+    const coreY = (b.type === 'gunship' || b.type === 'wyvern') ? by + b.h - 4 + bob : by + b.h * 0.48 + bob;
+    const rPulse = (b.vuln ? 10 : 5) + M.sin(WLD.t * 10) * 2;
+    drawGlow(b.vuln ? '#ef4444' : '#64748b', coreX, coreY, rPulse);
+    if (b.vuln) {
+      g.strokeStyle = 'rgba(253,224,71,0.75)'; g.lineWidth = 1;
+      g.beginPath(); g.arc(coreX, coreY, rPulse * 0.85, 0, 7); g.stroke();
+    }
+    if (b.st === 'warn' && SAV.set.visWarn) txt('! DANGER !', bx + b.w / 2, by - 8, '#fde047', 'center', 7.5, 1, 1);
+  }
+
+  /* --- MAIN PS1 GAMEPLAY & BEVELED HUD RENDERER --- */
+  function drawPlay() {
+    const w = WLD, st = w.st, p = w.p;
+    const sx = shakeT > 0 ? (R() - 0.5) * 2 * shakeAmt : 0;
+    const sy = shakeT > 0 ? (R() - 0.5) * 2 * shakeAmt : 0;
+    const cx = w.camX;
+
+    g.save(); g.translate(sx, sy);
+    drawBg(st, cx, w.t);
+    drawAtmos(st, cx, w.t);
+
+    /* 4-Variant 16x16 Seamless Weathered Industrial Ground Tileset */
+    drawGrit(st, cx);
+
+    /* Glowing Lava / Chasm Pits */
+    for (const pt of st.pits) {
+      const px = pt.x - cx;
+      g.fillStyle = '#020617'; g.fillRect(px, st.groundY, pt.w, MH - st.groundY);
+      if (pt.k === 'lava') {
+        if (!_MF_LAVAG) { _MF_LAVAG = g.createLinearGradient(0, st.groundY + 4, 0, MH); _MF_LAVAG.addColorStop(0, '#fef08a'); _MF_LAVAG.addColorStop(0.25, '#f97316'); _MF_LAVAG.addColorStop(1, '#7f1d1d'); }
+        if (!_MF_LAVAGL) { _MF_LAVAGL = g.createLinearGradient(0, st.groundY - 18, 0, st.groundY + 6); _MF_LAVAGL.addColorStop(0, 'rgba(249,115,22,0)'); _MF_LAVAGL.addColorStop(1, 'rgba(249,115,22,0.45)'); }
+        g.fillStyle = _MF_LAVAG; g.fillRect(px, st.groundY + 5, pt.w, MH - st.groundY);
+        g.fillStyle = _MF_LAVAGL; g.fillRect(px - 6, st.groundY - 18, pt.w + 12, 24);
+      }
+      /* Caution edge posts */
+      g.fillStyle = '#f59e0b'; g.fillRect(px - 3, st.groundY, 3, 8); g.fillRect(px + pt.w, st.groundY, 3, 8);
+    }
+
+    /* Checkpoint Hologram Beacon */
+    const cpx = st.cpX - cx;
+    if (cpx > -24 && cpx < MW + 24) {
+      g.fillStyle = '#475569'; g.fillRect(cpx, st.groundY - 30, 4, 30);
+      g.fillStyle = '#94a3b8'; g.fillRect(cpx + 1, st.groundY - 30, 1, 30);
+      const col = w.cpReached ? '#22c55e' : '#ef4444';
+      drawGlow(col, cpx + 2, st.groundY - 30, 11);
+      txt('CP', cpx + 2, st.groundY - 34, col, 'center', 5.5, 1, 1);
+    }
+
+    /* Chunky Crumbling Stone Bridge Slabs, Rusted Arch Girders & Bent Streetlamps (1000041933.png Style!) */
+    const lampSp = getLampSp();
+    for (let pi = 0; pi < w.plats.length; pi++) {
+      const pl = w.plats[pi], px = (pl.x - cx) | 0, py = pl.y | 0, pw = pl.w | 0;
+      if (px + pw < -18 || px > MW + 18) continue;
+      if (pl.conv) {
+        /* Weathered Industrial Conveyor with Chain Rollers */
+        g.fillStyle = '#241201'; g.fillRect(px - 1, py, pw + 2, 10);
+        g.fillStyle = '#843b1e'; g.fillRect(px, py + 1, pw, 8);
+        g.fillStyle = '#e7a65c'; g.fillRect(px, py + 1, pw, 2);
+        const off = (((w.t * pl.conv) % 12) + 12) % 12;
+        g.fillStyle = '#241201';
+        for (let i = off | 0; i < pw - 3; i += 12) g.fillRect(px + i, py + 3, 4, 4);
+      } else if (pl.ice) {
+        /* Cracked Snow-Draped Stone Ledge + Pixel Icicles */
+        g.fillStyle = '#241201'; g.fillRect(px - 1, py, pw + 2, 11);
+        g.fillStyle = '#e7f0f5'; g.fillRect(px, py + 1, pw, 3);
+        g.fillStyle = '#8a9899'; g.fillRect(px, py + 4, pw, 4);
+        g.fillStyle = '#4a6473'; g.fillRect(px, py + 8, pw, 2);
+        for (let i = 6; i < pw - 6; i += 12) {
+          g.fillStyle = '#241201'; g.fillRect(px + i - 1, py + 10, 5, 5);
+          g.fillStyle = '#e7f0f5'; g.fillRect(px + i, py + 10, 3, 4);
+          g.fillStyle = '#7dd3fc'; g.fillRect(px + i + 1, py + 14, 1, 3);
+        }
+      } else {
+        /* Thick Crumbling Ruined Stone Bridge Slab with Jagged Underside & Rusted Support Arch */
+        const sh = 17;
+        /* Optional Bent Rusted Streetlamp rising off left/right bridge end */
+        if (pi % 2 === 0 && (st.theme === 'harbor' || st.theme === 'neon' || st.theme === 'storm')) {
+          drPS1(lampSp, px + (pi % 4 === 0 ? 4 : pw - 16), py - 41);
+        }
+        /* Warm Rusted Curved Iron Truss Rib Beneath Bridge */
+        if (pw >= 62) {
+          g.fillStyle = '#241201'; g.fillRect(px + 8, py + sh - 2, pw - 16, 7);
+          g.fillStyle = '#6b4924'; g.fillRect(px + 10, py + sh - 1, pw - 20, 4);
+          g.fillStyle = '#a39667'; g.fillRect(px + 12, py + sh, pw - 24, 1);
+          for (let rx = 14; rx < pw - 14; rx += 8) {
+            g.fillStyle = '#241201'; g.fillRect(px + rx, py + sh - 1, 2, 5);
+          }
+        }
+        /* Main Stone Slab with Espresso Ink Outline & Cracked Masonry Courses */
+        g.fillStyle = '#241201'; g.fillRect(px - 1, py, pw + 2, sh);
+        g.fillStyle = '#a39667'; g.fillRect(px, py + 1, pw, 2);      /* sunlit stone top lip */
+        g.fillStyle = '#616b64'; g.fillRect(px, py + 3, pw, 4);      /* weathered concrete face */
+        g.fillStyle = '#49473a'; g.fillRect(px, py + 7, pw, 5);      /* mid shaded stone */
+        g.fillStyle = '#312d21'; g.fillRect(px, py + 12, pw, 4);     /* dark crumbled underside */
+        /* Individual Broken Stone Blocks, Vertical Cracks & Creeping Olive Moss */
+        for (let bx = 0; bx < pw; bx += 12) {
+          const jx = px + bx;
+          g.fillStyle = '#241201';
+          g.fillRect(jx, py + 1, 1, 6);
+          g.fillRect(jx + 6, py + 7, 1, 9);
+          /* Jagged crumbling teeth along bottom edge */
+          const tooth = ((pi * 7 + bx * 3) & 3);
+          g.fillStyle = '#241201'; g.fillRect(jx + 2, py + sh, 6, 2 + tooth);
+          g.fillStyle = '#312d21'; g.fillRect(jx + 3, py + sh - 1, 4, 1 + tooth);
+          if (((pi + bx) & 7) === 0) {
+            g.fillStyle = '#566451'; g.fillRect(jx + 2, py + 5, 5, 4);
+            g.fillStyle = '#7f994a'; g.fillRect(jx + 3, py + 5, 3, 2);
+          }
+        }
+        /* Weathered Stencil Marking (e.g., BAR / 10 / 04) on Larger Bridge Faces */
+        if (pw >= 70 && pi % 2 === 1) {
+          txt(['BAR', '10', '04', 'DOCK'][pi % 4], px + (pw >> 1), py + 13, '#a39667', 'center', 5.2);
+        }
+      }
+    }
+
+    /* Moving Hydraulic Platforms */
+    for (const m of w.moving) {
+      const px = (m.x - cx) | 0, py = m.y | 0;
+      g.fillStyle = '#fde047'; g.fillRect(px, py, m.w, 2);
+      g.fillStyle = '#ca8a04'; g.fillRect(px, py + 2, m.w, 4);
+      g.fillStyle = '#422006'; g.fillRect(px, py + 6, m.w, 2);
+      g.fillStyle = '#0f172a';
+      for (let i = 4; i < m.w - 4; i += 8) g.fillRect(px + i, py + 2, 3, 4);
+      drawGlow('#38bdf8', px + m.w * 0.5, py + 10, 7);
+    }
+
+    /* Timed Industrial Hazards (Volumetric Steam / Crackling Electric Coils) */
+    for (const hz of st.hazards) {
+      const hx = hz.x - cx; if (hx + hz.w < -12 || hx > MW + 12) continue;
+      const cyc = w.t % hz.per, on = cyc < hz.on, warn = cyc > hz.per - 0.5;
+      g.fillStyle = '#334155'; g.fillRect(hx - 1, st.groundY - 5, hz.w + 2, 5);
+      g.fillStyle = on ? '#ef4444' : warn ? '#fde047' : '#22c55e';
+      g.fillRect(hx + hz.w / 2 - 2, st.groundY - 3, 4, 2);
+      if (on) {
+        if (hz.k === 'elec') {
+          g.save();
+          g.fillStyle = 'rgba(56,189,248,0.28)'; g.fillRect(hx, hz.y, hz.w, hz.h);
+          g.strokeStyle = (fr & 2) ? '#fff' : '#38bdf8'; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(hx + hz.w / 2, st.groundY - 4);
+          g.lineTo(hx + 4 + R() * (hz.w - 8), hz.y + hz.h * 0.5);
+          g.lineTo(hx + hz.w / 2, hz.y); g.stroke(); g.restore();
+        } else {
+          const sh3 = (hz.h / 3) | 0;
+          g.fillStyle = 'rgba(241,245,249,0.28)'; g.fillRect(hx + 2, hz.y, hz.w - 4, sh3);
+          g.fillStyle = 'rgba(241,245,249,0.78)'; g.fillRect(hx + 2, hz.y + sh3, hz.w - 4, sh3);
+          g.fillStyle = '#ffffff'; g.fillRect(hx + 2, hz.y + sh3 * 2, hz.w - 4, hz.h - sh3 * 2);
+        }
+      } else if (warn) {
+        txt('!', hx + hz.w / 2, st.groundY - 9, '#fde047', 'center', 7.5, 1, 1);
+      }
+    }
+
+    /* Weathered Red Explosive Fuel Drums */
+    const brlSp = getBarrelSp();
+    for (const br of w.barrels) {
+      if (br.dead) continue;
+      const bx = (br.x - cx) | 0; if (bx < -20 || bx > MW + 20) continue;
+      g.fillStyle = 'rgba(10,12,20,0.45)'; g.fillRect(bx, br.y + 16, 16, 3);
+      drPS1(brlSp, bx - 2, br.y - 3);
+    }
+
+    /* Expressive Captive Maintenance Workers (POWs) */
+    for (const wk of w.workers) {
+      if (wk.gone) continue;
+      const wx = ((wk.freed ? wk.x2 : wk.x) - cx) | 0;
+      if (wx < -28 || wx > MW + 28) continue;
+      const pose = !wk.freed ? 'bound' : (M.abs(wk.x2 - wk.x) < 10 ? 'salute' : ((fr >> 3) & 1 ? 'r1' : 'r2'));
+      g.fillStyle = 'rgba(10,12,20,0.45)'; g.fillRect(wx - 2, wk.y + 15, 12, 3);
+      drPS1(getWorkerSp(pose), wx - 6, wk.y - 7);
+      if (!wk.freed) {
+        txt('HELP!', wx + 4, wk.y - 9, (fr >> 4) & 1 ? '#fff7ad' : '#4ade80', 'center', 5.5);
+      }
+    }
+
+    /* Stenciled Military Pickup Crates & Medkits */
+    for (const pk of w.pickups) {
+      if (pk.taken) continue;
+      const px = (pk.x - cx) | 0; if (px < -18 || px > MW + 18) continue;
+      const bob = SAV.set.redMotion ? 0 : M.round(M.sin(w.t * 5 + pk.id) * 1.5);
+      const col = pk.k === 'hp' ? '#4ade80' : pk.k === 'gren' ? '#f7ad29' : pk.k === 'wpn' ? '#7dd3fc' : pk.k === 'shd' ? '#c084fc' : '#fff7ad';

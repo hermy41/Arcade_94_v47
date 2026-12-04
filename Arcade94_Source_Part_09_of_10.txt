@@ -1,0 +1,2132 @@
+===== ARCADE94 COMPLETE SOURCE PART 09 OF 10 =====
+ORIGINAL FILE: Arcade_94_v47_Super_Lolo_HD.html
+SOURCE SHA-256: 17f8c708a25f9d1fb2500e3ffc81808e5f0e6f2aae631a46bc080080683347f2
+SOURCE LINES: 13962 TO 16087
+IMPORTANT: KEEP THIS FILE UNCHANGED
+===== SOURCE STARTS ON THE NEXT LINE =====
+        px(13, 20 + b, 15, 2, core_1.P.red2);
+        px(13, 23 + b, 15, 2, core_1.P.gld3);
+        px(11, 20 + b, 11, 11, core_1.P.hat0);
+        px(12, 21 + b, 9, 9, core_1.P.hat2);
+        px(13, 21 + b, 7, 4, core_1.P.hat3);
+        for (let wy = 23; wy < 30; wy += 3)
+            px(12, wy + b, 9, 1, core_1.P.hat1);
+        for (let wx = 14; wx < 20; wx += 3)
+            px(wx, 21 + b, 1, 9, core_1.P.hat1);
+        px(31, 20 + b, 8, 9, core_1.P.red1);
+        px(32, 21 + b, 6, 6, core_1.P.red2);
+        px(34, 27 + b, 4, 4, core_1.P.red0);
+        const hx = chg ? 39 : 36, hy = chg ? 19 : 14 + b;
+        ell(hx, hy, 9, 8, core_1.P.car0);
+        ell(hx, hy - 1, 8, 7, core_1.P.car1);
+        ell(hx - 1, hy - 2, 6, 4.5, core_1.P.car2);
+        px(hx - 10, hy - 2, 5, 4, core_1.P.car0);
+        px(hx - 9, hy - 1, 3, 2, core_1.P.car2);
+        ell(hx + 6, hy + 4, 7, 5, core_1.P.car3);
+        ell(hx + 6, hy + 3, 6, 4, core_1.P.snout);
+        px(hx + 4, hy + 3, 2, 2, core_1.P.ink);
+        px(hx + 8, hy + 3, 2, 2, core_1.P.ink);
+        px(hx + 1, hy - 3, 4, 5, core_1.P.ink);
+        px(hx + 1, hy - 3, 2, 2, core_1.P.sil3);
+        px(hx - 6, hy - 8, 4, 3, core_1.P.bar2);
+        px(hx - 8, hy - 10, 3, 3, core_1.P.bar3);
+        px(hx - 9, hy - 13, 2, 4, core_1.P.bar3);
+        px(hx - 6, hy - 8, 4, 1, core_1.P.hat1);
+        px(hx + 3, hy - 8, 4, 3, core_1.P.bar2);
+        px(hx + 6, hy - 10, 3, 3, core_1.P.bar3);
+        px(hx + 8, hy - 13, 2, 4, core_1.P.bar3);
+        px(hx + 3, hy - 8, 4, 1, core_1.P.hat1);
+    });
+}
+/* ---------- 3. ENEMIES (6 types) ---------- */
+function getEnemySp(type, f) {
+    const b = f & 1;
+    if (type === 'golem') {
+        return (0, core_1.bakeHiBit)(`en2_golem_${b}`, 40, 40, (x, px, ell, w, h, H) => {
+            /* legs */
+            px(8 + b, 30, 10, 10, core_1.P.car1);
+            px(9 + b, 30, 8, 8, core_1.P.car2);
+            px(8 + b, 37, 10, 3, core_1.P.car0);
+            px(22 - b, 30, 10, 10, core_1.P.car1);
+            px(23 - b, 30, 8, 8, core_1.P.car2);
+            px(22 - b, 37, 10, 3, core_1.P.car0);
+            /* boulder fists */
+            ell(5, 24 + b * 2, 5, 6, core_1.P.car1);
+            ell(5, 23 + b * 2, 4, 4.5, core_1.P.car2);
+            px(3, 21 + b * 2, 2, 2, core_1.P.car3);
+            ell(35, 24 - b * 2, 5, 6, core_1.P.car1);
+            ell(35, 23 - b * 2, 4, 4.5, core_1.P.car2);
+            px(33, 21 - b * 2, 2, 2, core_1.P.car3);
+            /* arms */
+            px(7, 14 + b, 6, 10, core_1.P.car1);
+            px(27, 14 + b, 6, 10, core_1.P.car1);
+            /* torso blocks */
+            px(9, 12 + b, 22, 20, core_1.P.car0);
+            px(10, 13 + b, 20, 17, core_1.P.car1);
+            px(11, 14 + b, 18, 14, core_1.P.car2);
+            px(11, 14 + b, 18, 3, core_1.P.car3);
+            H.dith(11, 24 + b, 18, 6, core_1.P.car2, core_1.P.car1, 6);
+            /* head */
+            px(12, 2 + b, 16, 12, core_1.P.car1);
+            px(13, 3 + b, 14, 10, core_1.P.car2);
+            px(13, 3 + b, 14, 3, core_1.P.car3);
+            /* brow + glowing eyes */
+            px(13, 6 + b, 14, 2, core_1.P.car0);
+            px(15, 8 + b, 4, 3, core_1.P.gld2);
+            px(16, 8 + b, 2, 2, core_1.P.gld3);
+            px(21, 8 + b, 4, 3, core_1.P.gld2);
+            px(22, 8 + b, 2, 2, core_1.P.gld3);
+            px(16, 12 + b, 8, 1, core_1.P.car0);
+            /* glowing rune */
+            px(18, 18 + b, 4, 7, core_1.P.org1);
+            px(16, 20 + b, 8, 3, core_1.P.org1);
+            px(19, 19 + b, 2, 5, core_1.P.gld3);
+            px(17, 21 + b, 6, 1, core_1.P.gld3);
+            /* cracks */
+            px(12, 16 + b, 1, 5, core_1.P.car0);
+            px(13, 20 + b, 3, 1, core_1.P.car0);
+            px(26, 25 + b, 1, 5, core_1.P.car0);
+            px(24, 25 + b, 2, 1, core_1.P.car0);
+            /* moss + vines */
+            ell(20, 2 + b, 9, 3, core_1.P.grn1);
+            ell(19, 1 + b, 7, 2, core_1.P.grn2);
+            px(15, 0 + b, 3, 1, core_1.P.grn3);
+            px(10, 12 + b, 6, 3, core_1.P.grn1);
+            px(11, 12 + b, 4, 1, core_1.P.grn2);
+            px(26, 28 + b, 4, 3, core_1.P.grn1);
+            px(27, 28 + b, 2, 1, core_1.P.grn3);
+            px(8, 20 + b, 1, 7, core_1.P.grn1);
+            px(31, 16 + b, 1, 9, core_1.P.grn1);
+            /* tiny flower */
+            px(23, 0 + b, 2, 2, core_1.P.pnk);
+        });
+    }
+    if (type === 'bat') {
+        return (0, core_1.bakeHiBit)(`en2_bat_${b}`, 34, 30, (x, px, ell, w, h, H) => {
+            const up = b === 0;
+            /* wings */
+            for (const s of [-1, 1]) {
+                const cx = 17;
+                for (let i = 3; i <= 16; i++) {
+                    const top = up ? 12 - i * 0.7 : 12 + (i - 3) * 0.2;
+                    const th = up ? 8 + i * 0.1 : 8 + i * 0.5;
+                    const xx = cx + s * i;
+                    const T = Math.floor(top), TH = Math.floor(th);
+                    x.fillStyle = core_1.P.pur1;
+                    x.fillRect(xx, T, 1, TH);
+                    x.fillStyle = core_1.P.pur2;
+                    x.fillRect(xx, T, 1, 2);
+                    if ((i & 3) === 0) {
+                        x.fillStyle = core_1.P.pur0;
+                        x.fillRect(xx, T + 2, 1, TH - 2);
+                    }
+                }
+                /* scalloped trailing edge */
+                for (let i = 4; i <= 16; i += 4) {
+                    x.fillStyle = core_1.P.ink;
+                    x.fillRect(cx + s * i, Math.floor((up ? 12 - i * 0.7 : 12 + (i - 3) * 0.2) + (up ? 8 + i * 0.1 : 8 + i * 0.5)), 1, 1);
+                }
+            }
+            /* body */
+            ell(17, 16, 6, 7, core_1.P.pur0);
+            ell(17, 15, 5, 6, core_1.P.pur1);
+            ell(16, 13, 3, 3, core_1.P.pur2);
+            /* ears */
+            H.tri(11, 9, 13, 2, 15, 9, core_1.P.pur1);
+            H.tri(23, 9, 21, 2, 19, 9, core_1.P.pur1);
+            px(13, 5, 1, 3, core_1.P.pnk);
+            px(20, 5, 1, 3, core_1.P.pnk);
+            /* face */
+            px(13, 12, 3, 3, core_1.P.red2);
+            px(14, 12, 1, 3, core_1.P.gld3);
+            px(19, 12, 3, 3, core_1.P.red2);
+            px(20, 12, 1, 3, core_1.P.gld3);
+            px(15, 17, 5, 2, core_1.P.pur0);
+            px(15, 17, 1, 3, core_1.P.sil3);
+            px(19, 17, 1, 3, core_1.P.sil3);
+            px(13, 11, 4, 1, core_1.P.ink);
+            px(19, 11, 4, 1, core_1.P.ink);
+            /* feet */
+            px(14, 22, 2, 3, core_1.P.pur0);
+            px(19, 22, 2, 3, core_1.P.pur0);
+        });
+    }
+    if (type === 'shell') {
+        return (0, core_1.bakeHiBit)(`en2_shell_${b}`, 32, 32, (x, px, ell, w, h, H) => {
+            ell(16, 22, 14, 9, core_1.P.gld1);
+            px(2, 22, 28, 5, core_1.P.bar2);
+            px(2, 26, 28, 2, core_1.P.bar1);
+            ell(16, 19, 12, 9, core_1.P.grn0);
+            ell(16, 19, 11, 8, core_1.P.grn1);
+            ell(16, 17, 9, 6, core_1.P.grn2);
+            ell(12, 14, 5, 3, core_1.P.grn3);
+            /* hex plates */
+            const o = b * 3;
+            px(8 + o, 12, 1, 12, core_1.P.grn0);
+            px(15 + o, 10, 1, 14, core_1.P.grn0);
+            px(22 + o - 6 * (o > 2 ? 0 : 0), 12, 1, 12, core_1.P.grn0);
+            px(6, 17, 20, 1, core_1.P.grn0);
+            px(9, 20, 3, 2, core_1.P.gld2);
+            px(17, 20, 3, 2, core_1.P.gld2);
+            px(14, 11, 4, 2, core_1.P.gld3);
+            /* spikes along rim */
+            for (let i = 0; i < 4; i++)
+                H.tri(6 + i * 6, 12 + (i & 1) * 0, 8 + i * 6, 6, 10 + i * 6, 12, core_1.P.gld2);
+        });
+    }
+    if (type === 'imp') {
+        return (0, core_1.bakeHiBit)(`en2_imp_${b}`, 32, 32, (x, px, ell, w, h, H) => {
+            /* feet + body */
+            px(9 + b * 2, 27, 5, 4, core_1.P.skn1);
+            px(18 - b * 2, 27, 5, 4, core_1.P.skn1);
+            px(9 + b * 2, 30, 6, 1, core_1.P.ink);
+            px(17 - b * 2, 30, 6, 1, core_1.P.ink);
+            ell(16, 23 + b, 7, 6, core_1.P.skn1);
+            ell(16, 22 + b, 6, 5, core_1.P.skn2);
+            ell(15, 20 + b, 3, 2, core_1.P.skn3);
+            /* leaf wrap */
+            H.tri(9, 24 + b, 23, 24 + b, 16, 31, core_1.P.grn2);
+            px(9, 24 + b, 14, 2, core_1.P.grn3);
+            px(15, 26 + b, 1, 4, core_1.P.grn1);
+            /* arms + claws */
+            px(6, 19 + b, 4, 3, core_1.P.skn2);
+            px(4, 21 + b, 3, 3, core_1.P.skn2);
+            px(3, 23 + b, 1, 2, core_1.P.sil3);
+            px(5, 24 + b, 1, 2, core_1.P.sil3);
+            px(22, 19 + b, 4, 3, core_1.P.skn2);
+            px(25, 21 + b, 3, 3, core_1.P.skn2);
+            px(28, 23 + b, 1, 2, core_1.P.sil3);
+            px(26, 24 + b, 1, 2, core_1.P.sil3);
+            /* big baby head */
+            ell(16, 12 + b, 10, 9, core_1.P.skn1);
+            ell(16, 11 + b, 9, 8, core_1.P.skn2);
+            ell(14, 8 + b, 5, 3, core_1.P.skn3);
+            /* pointed ears */
+            H.tri(5, 9 + b, 0, 3 + b, 8, 6 + b, core_1.P.skn2);
+            H.tri(27, 9 + b, 31, 3 + b, 24, 6 + b, core_1.P.skn2);
+            px(3, 5 + b, 2, 2, core_1.P.pnk);
+            px(27, 5 + b, 2, 2, core_1.P.pnk);
+            /* hair tuft */
+            px(14, 1 + b, 2, 3, core_1.P.car0);
+            px(17, 0 + b, 2, 4, core_1.P.car0);
+            px(11, 2 + b, 2, 2, core_1.P.car1);
+            /* angry glowing eyes */
+            px(9, 9 + b, 5, 2, core_1.P.ink);
+            px(18, 9 + b, 5, 2, core_1.P.ink);
+            px(10, 11 + b, 4, 4, core_1.P.red1);
+            px(18, 11 + b, 4, 4, core_1.P.red1);
+            px(11, 11 + b, 2, 3, core_1.P.gld3);
+            px(19, 11 + b, 2, 3, core_1.P.gld3);
+            px(12, 12 + b, 1, 2, core_1.P.ink);
+            px(20, 12 + b, 1, 2, core_1.P.ink);
+            /* wicked grin */
+            px(10, 17 + b, 12, 4, core_1.P.ink);
+            px(11, 17 + b, 2, 2, core_1.P.sil3);
+            px(15, 17 + b, 2, 3, core_1.P.sil3);
+            px(19, 17 + b, 2, 2, core_1.P.sil3);
+            px(13, 20 + b, 6, 1, core_1.P.red2);
+            px(6, 14 + b, 3, 2, core_1.P.rosy);
+            px(23, 14 + b, 3, 2, core_1.P.rosy);
+        });
+    }
+    if (type === 'frog') {
+        return (0, core_1.bakeHiBit)(`en2_frog_${b}`, 32, 32, (x, px, ell, w, h, H) => {
+            /* hind legs */
+            ell(8, 24 + b * 2, 6, 5, core_1.P.grn1);
+            ell(8, 23 + b * 2, 5, 4, core_1.P.grn2);
+            px(2, 28 + b * 2, 9, 3, core_1.P.grn1);
+            px(2, 30 + b * 2, 9, 1, core_1.P.grn0);
+            px(2, 28 + b * 2, 2, 1, core_1.P.grn3);
+            px(22, 26, 6, 5, core_1.P.grn1);
+            px(24, 30, 7, 2, core_1.P.grn1);
+            /* body */
+            ell(16, 20 + b, 12, 9, core_1.P.grn0);
+            ell(16, 19 + b, 11, 8, core_1.P.grn2);
+            ell(15, 16 + b, 8, 4, core_1.P.grn3);
+            ell(19, 24 + b, 8, 4, core_1.P.bar2);
+            ell(19, 23 + b, 6, 3, core_1.P.bar3);
+            /* spots */
+            px(7, 17 + b, 3, 2, core_1.P.grn1);
+            px(12, 14 + b, 3, 2, core_1.P.grn1);
+            px(18, 12 + b, 2, 2, core_1.P.grn1);
+            px(10, 21 + b, 2, 2, core_1.P.grn1);
+            /* throat sac */
+            ell(25, 23 + b, 4 + b * 2, 3 + b, core_1.P.rosy);
+            ell(25, 22 + b, 3 + b, 2 + b, core_1.P.pnk);
+            /* bulging eyes */
+            ell(14, 9 + b, 4.5, 4.5, core_1.P.grn1);
+            ell(14, 9 + b, 3.5, 3.5, core_1.P.gld3);
+            px(14, 7 + b, 2, 5, core_1.P.ink);
+            px(13, 8 + b, 1, 1, core_1.P.sil3);
+            ell(22, 9 + b, 4.5, 4.5, core_1.P.grn1);
+            ell(22, 9 + b, 3.5, 3.5, core_1.P.gld3);
+            px(22, 7 + b, 2, 5, core_1.P.ink);
+            px(21, 8 + b, 1, 1, core_1.P.sil3);
+            /* mouth + tongue flick */
+            px(18, 18 + b, 13, 1, core_1.P.grn0);
+            if (b) {
+                px(29, 17, 3, 2, core_1.P.red2);
+            }
+            px(16, 24 + b, 2, 2, core_1.P.grn1);
+        });
+    }
+    /* chomper: Rafflesia flower on a thorny vine */
+    return (0, core_1.bakeHiBit)(`en2_chomper_${b}`, 34, 36, (x, px, ell, w, h, H) => {
+        px(15, 20, 5, 16, core_1.P.grn1);
+        px(16, 20, 2, 16, core_1.P.grn3);
+        px(19, 20, 1, 16, core_1.P.grn0);
+        ell(8, 29, 7, 3, core_1.P.grn2);
+        ell(8, 28, 5, 2, core_1.P.grn3);
+        ell(27, 26, 7, 3, core_1.P.grn2);
+        ell(27, 25, 5, 2, core_1.P.grn3);
+        /* thorns */
+        px(13, 24, 2, 1, core_1.P.sil2);
+        px(20, 28, 2, 1, core_1.P.sil2);
+        px(13, 31, 2, 1, core_1.P.sil2);
+        /* petals */
+        const mh = 3 + b * 4;
+        for (const [ax, ay, rr] of [[6, 13, 6], [28, 13, 6], [10, 5, 6], [24, 5, 6], [17, 3, 6]]) {
+            ell(ax, ay + b * (ay < 8 ? -1 : 0), rr, rr - 1, core_1.P.red0);
+            ell(ax, ay - 1 + b * (ay < 8 ? -1 : 0), rr - 1, rr - 2, core_1.P.red1);
+        }
+        ell(17, 13, 12, 9, core_1.P.red1);
+        ell(17, 12, 10, 7, core_1.P.red2);
+        /* pale blotches */
+        for (const [sx, sy] of [[7, 9], [12, 4], [22, 4], [27, 9], [6, 15], [28, 15], [17, 2]]) {
+            px(sx, sy, 3, 3, core_1.P.bar3);
+            px(sx, sy, 1, 1, core_1.P.sil1);
+        }
+        /* maw */
+        ell(17, 13, 9, mh + 2, core_1.P.ink);
+        ell(17, 14, 7, mh, core_1.P.red0);
+        px(14, 13 + mh - 2, 6, 2, core_1.P.pnk);
+        for (let i = 0; i < 4; i++) {
+            H.tri(10 + i * 4, 13 - mh, 12 + i * 4, 13 - mh, 11 + i * 4, 13 - mh + 3, core_1.P.sil3);
+            H.tri(10 + i * 4, 15 + mh, 12 + i * 4, 15 + mh, 11 + i * 4, 15 + mh - 3, core_1.P.sil3);
+        }
+        /* angry eyes above */
+        px(10, 7, 4, 2, core_1.P.ink);
+        px(21, 7, 4, 2, core_1.P.ink);
+        px(12, 9, 2, 2, core_1.P.gld3);
+        px(21, 9, 2, 2, core_1.P.gld3);
+    });
+}
+/* ---------- 4. BOSSES (84x78) ---------- */
+function getBossSegSp(ph) {
+    return (0, core_1.bakeHiBit)('bseg_' + ph, 22, 22, (x, px, ell) => {
+        const a = ph >= 2;
+        ell(11, 11, 10, 10, a ? core_1.P.gld1 : core_1.P.blu1);
+        ell(11, 10, 9, 9, a ? core_1.P.gld2 : core_1.P.blu2);
+        ell(8, 7, 4, 3, a ? core_1.P.gld3 : core_1.P.blu3);
+        px(10, 0, 3, 3, core_1.P.gld3);
+        px(5, 17, 12, 3, core_1.P.bar2);
+        px(6, 18, 10, 1, core_1.P.bar3);
+    });
+}
+function getBossSp(id, f, ph) {
+    const b = (f & 1) * 3, r2 = ph >= 2;
+    return (0, core_1.bakeHiBit)(`bs2_${id}_${f & 1}_${ph}`, 84, 78, (x, px, ell, w, h, H) => {
+        if (id === 0) {
+            /* ===== KAPITAN BUWAYA : crocodile pirate captain ===== */
+            /* tail with spikes */
+            ell(76, 56, 8, 5, core_1.P.grn1);
+            ell(80, 52 - b, 4, 3, core_1.P.grn2);
+            H.tri(70, 50, 74, 42, 78, 50, core_1.P.grn0);
+            H.tri(74, 49, 78, 42, 82, 50, core_1.P.grn0);
+            /* boots */
+            px(22, 62, 17, 14, core_1.P.ink);
+            px(23, 62, 15, 12, core_1.P.wd1);
+            px(23, 62, 15, 3, core_1.P.gld2);
+            px(18, 72, 21, 5, core_1.P.wd0);
+            px(19, 72, 5, 2, core_1.P.wd2);
+            px(48, 62, 17, 14, core_1.P.ink);
+            px(49, 62, 15, 12, core_1.P.wd1);
+            px(49, 62, 15, 3, core_1.P.gld2);
+            px(46, 72, 21, 5, core_1.P.wd0);
+            px(47, 72, 5, 2, core_1.P.wd2);
+            /* scaly belly body */
+            ell(44, 46 + b, 26, 21, core_1.P.grn0);
+            ell(44, 46 + b, 25, 20, r2 ? core_1.P.grn2 : core_1.P.grn1);
+            ell(44, 44 + b, 21, 16, core_1.P.grn2);
+            H.dith(26, 40 + b, 36, 20, core_1.P.grn2, core_1.P.grn1, 5);
+            for (let i = 0; i < 5; i++)
+                for (let j = 0; j < 3; j++)
+                    px(30 + i * 7 + (j & 1) * 3, 36 + j * 6 + b, 3, 2, core_1.P.grn3);
+            /* red captain's coat with gold trim */
+            px(26, 38 + b, 36, 22, core_1.P.red0);
+            px(27, 38 + b, 34, 21, core_1.P.red1);
+            px(28, 38 + b, 12, 20, core_1.P.red2);
+            px(40, 38 + b, 8, 22, core_1.P.bar3);
+            px(41, 40 + b, 6, 18, core_1.P.bar2);
+            px(26, 38 + b, 3, 22, core_1.P.gld2);
+            px(59, 38 + b, 3, 22, core_1.P.gld2);
+            for (let i = 0; i < 4; i++) {
+                ell(44, 42 + i * 5 + b, 1.5, 1.5, core_1.P.gld3);
+            }
+            px(26, 52 + b, 36, 5, core_1.P.ink);
+            px(27, 53 + b, 34, 3, core_1.P.car1);
+            px(40, 51 + b, 8, 7, core_1.P.gld2);
+            px(42, 53 + b, 4, 3, core_1.P.gld3);
+            /* epaulettes */
+            px(24, 34 + b, 10, 5, core_1.P.gld2);
+            px(24, 34 + b, 10, 1, core_1.P.gld3);
+            px(54, 34 + b, 10, 5, core_1.P.gld2);
+            /* hook arm (left) */
+            px(14, 38 + b, 10, 14, core_1.P.red1);
+            px(14, 38 + b, 10, 3, core_1.P.gld2);
+            px(14, 50 + b, 9, 6, core_1.P.grn2);
+            H.ln(15, 56 + b, 9, 62 + b, core_1.P.sil2, 2);
+            H.ln(9, 62 + b, 12, 66 + b, core_1.P.sil3, 2);
+            /* sword arm (right) */
+            px(62, 36 + b, 10, 13, core_1.P.red1);
+            px(62, 36 + b, 10, 3, core_1.P.gld2);
+            ell(70, 46 + b, 5, 5, core_1.P.grn2);
+            px(69, 14 + b, 3, 32, core_1.P.sil2);
+            px(70, 14 + b, 1, 32, core_1.P.sil3);
+            H.tri(69, 14 + b, 72, 14 + b, 70, 6 + b, core_1.P.sil3);
+            px(65, 44 + b, 12, 3, core_1.P.gld2);
+            px(66, 44 + b, 10, 1, core_1.P.gld3);
+            /* croc head: snout */
+            ell(26, 22 + b, 19, 13, core_1.P.grn0);
+            ell(26, 22 + b, 18, 12, core_1.P.grn2);
+            ell(28, 18 + b, 13, 6, core_1.P.grn3);
+            px(2, 20 + b, 22, 9, core_1.P.grn2);
+            px(2, 20 + b, 22, 3, core_1.P.grn3);
+            px(2, 20 + b, 3, 9, core_1.P.grn1);
+            px(5, 22 + b, 2, 2, core_1.P.ink);
+            for (let i = 0; i < 4; i++)
+                px(8 + i * 5, 14 + b, 3, 2, core_1.P.grn1);
+            /* lower jaw, opens as boss attacks */
+            const jw = f & 1 ? 4 : 0;
+            px(2, 30 + b + jw, 24, 7, core_1.P.grn1);
+            px(2, 30 + b + jw, 24, 2, core_1.P.grn2);
+            px(4, 36 + b + jw, 20, 2, core_1.P.bar2);
+            /* teeth */
+            for (let i = 0; i < 5; i++) {
+                H.tri(3 + i * 5, 29 + b, 6 + i * 5, 29 + b, 4 + i * 5, 34 + b + jw / 2, core_1.P.sil3);
+                H.tri(5 + i * 5, 30 + b + jw, 8 + i * 5, 30 + b + jw, 6 + i * 5, 26 + b + jw / 2, core_1.P.bar3);
+            }
+            px(6, 30 + b, 16, 1, core_1.P.red0);
+            /* eye + brow + eyepatch strap */
+            ell(30, 15 + b, 5, 4, r2 ? core_1.P.red2 : core_1.P.gld3);
+            px(30, 12 + b, 2, 7, core_1.P.ink);
+            px(27, 13 + b, 2, 2, core_1.P.sil3);
+            px(24, 10 + b, 14, 3, core_1.P.grn0);
+            H.ln(40, 8 + b, 20, 20 + b, core_1.P.ink, 2);
+            /* tricorn hat w/ skull + feather */
+            H.tri(8, 12 + b, 56, 12 + b, 32, 0 + b, core_1.P.ink);
+            px(6, 11 + b, 52, 4, core_1.P.car0);
+            px(7, 11 + b, 50, 1, core_1.P.car2);
+            px(6, 14 + b, 52, 1, core_1.P.gld2);
+            H.tri(14, 11 + b, 50, 11 + b, 32, 2 + b, core_1.P.car1);
+            H.tri(18, 10 + b, 46, 10 + b, 32, 3 + b, core_1.P.car0);
+            ell(32, 8 + b, 4, 3.5, core_1.P.sil3);
+            px(30, 7 + b, 2, 2, core_1.P.ink);
+            px(33, 7 + b, 2, 2, core_1.P.ink);
+            px(31, 10 + b, 3, 1, core_1.P.ink);
+            H.ln(52, 12 + b, 58, 2 + b, core_1.P.red2, 2);
+            H.ln(54, 10 + b, 62, 4 + b, core_1.P.red1, 1);
+        }
+        else if (id === 1) {
+            /* ===== HARING TIKBALANG : horse-headed giant with flame mane ===== */
+            /* legs + hooves */
+            px(26, 52, 13, 22, core_1.P.wd0);
+            px(27, 52, 11, 20, core_1.P.wd1);
+            px(29, 52, 3, 18, core_1.P.wd2);
+            px(49, 52, 13, 22, core_1.P.wd0);
+            px(50, 52, 11, 20, core_1.P.wd1);
+            px(52, 52, 3, 18, core_1.P.wd2);
+            px(23, 70, 19, 7, core_1.P.ink);
+            px(24, 70, 17, 4, core_1.P.car1);
+            px(24, 70, 17, 1, core_1.P.car3);
+            px(47, 70, 19, 7, core_1.P.ink);
+            px(48, 70, 17, 4, core_1.P.car1);
+            px(48, 70, 17, 1, core_1.P.car3);
+            /* torso */
+            ell(46, 42 + b, 24, 19, core_1.P.wd0);
+            ell(46, 42 + b, 23, 18, core_1.P.wd1);
+            ell(45, 38 + b, 18, 12, core_1.P.wd2);
+            ell(40, 34 + b, 9, 5, core_1.P.hat1);
+            px(30, 40 + b, 32, 1, core_1.P.wd0);
+            px(46, 30 + b, 1, 22, core_1.P.wd0);
+            H.dith(32, 44 + b, 28, 8, core_1.P.wd1, core_1.P.wd0, 5);
+            /* gold sash & loincloth */
+            H.ln(30, 28 + b, 62, 52 + b, core_1.P.gld1, 5);
+            H.ln(30, 28 + b, 62, 52 + b, core_1.P.gld2, 3);
+            px(32, 54 + b, 28, 10, core_1.P.red1);
+            px(33, 54 + b, 26, 9, core_1.P.red2);
+            px(32, 54 + b, 28, 2, core_1.P.gld2);
+            for (let i = 0; i < 5; i++) {
+                px(34 + i * 5, 60 + b, 3, 6, core_1.P.gld2);
+            }
+            /* arms */
+            px(12, 36 + b, 12, 20, core_1.P.wd1);
+            px(13, 36 + b, 4, 18, core_1.P.wd2);
+            px(12, 36 + b, 12, 3, core_1.P.gld2);
+            ell(18, 58 + b, 8, 7, core_1.P.wd1);
+            ell(17, 57 + b, 6, 5, core_1.P.wd2);
+            px(12, 60 + b, 3, 4, core_1.P.sil2);
+            px(16, 62 + b, 3, 4, core_1.P.sil2);
+            px(20, 61 + b, 3, 4, core_1.P.sil2);
+            px(66, 36 + b, 12, 20, core_1.P.wd1);
+            px(72, 36 + b, 4, 18, core_1.P.wd0);
+            px(66, 36 + b, 12, 3, core_1.P.gld2);
+            ell(72, 58 + b, 8, 7, core_1.P.wd1);
+            ell(71, 57 + b, 6, 5, core_1.P.wd2);
+            /* neck */
+            px(30, 18 + b, 20, 24, core_1.P.wd1);
+            px(31, 18 + b, 8, 22, core_1.P.wd2);
+            /* flame mane (flickers with frame) */
+            const fl = f & 1 ? 3 : 0;
+            for (let i = 0; i < 8; i++) {
+                const fx = 44 + (i % 4) * 5 + (i > 3 ? 2 : 0), fy = 22 + Math.floor(i / 4) * 12 + b;
+                H.tri(fx, fy + 10, fx + 8, fy + 10, fx + 4 + (i & 1) * 2, fy - 8 - fl - (i % 3) * 2, r2 ? core_1.P.org2 : core_1.P.red2);
+                H.tri(fx + 1, fy + 10, fx + 7, fy + 10, fx + 4 + (i & 1) * 2, fy - 4 - fl, r2 ? core_1.P.gld2 : core_1.P.org2);
+                H.tri(fx + 2, fy + 9, fx + 6, fy + 9, fx + 4 + (i & 1) * 2, fy + 1, core_1.P.gld3);
+            }
+            /* horse head */
+            ell(32, 14 + b, 14, 11, core_1.P.wd0);
+            ell(32, 14 + b, 13, 10, core_1.P.wd1);
+            ell(31, 11 + b, 9, 5, core_1.P.wd2);
+            px(8, 14 + b, 20, 10, core_1.P.wd1);
+            ell(12, 20 + b, 10, 6, core_1.P.wd2);
+            ell(12, 19 + b, 8, 4, core_1.P.hat1);
+            px(6, 17 + b, 3, 4, core_1.P.ink);
+            px(10, 17 + b, 2, 3, core_1.P.ink);
+            px(8, 24 + b, 18, 2, core_1.P.ink);
+            px(10, 24 + b, 2, 3, core_1.P.sil3);
+            px(15, 24 + b, 2, 3, core_1.P.sil3);
+            px(20, 24 + b, 2, 3, core_1.P.sil3);
+            /* ears */
+            H.tri(34, 6 + b, 38, -2 + b, 42, 8 + b, core_1.P.wd1);
+            H.tri(37, 6 + b, 39, 1 + b, 41, 8 + b, core_1.P.wd2);
+            H.tri(26, 6 + b, 24, -1 + b, 31, 6 + b, core_1.P.wd1);
+            /* eye */
+            px(24, 9 + b, 8, 5, core_1.P.ink);
+            ell(28, 11 + b, 3.5, 2.5, r2 ? core_1.P.red2 : core_1.P.gld3);
+            px(28, 10 + b, 2, 3, core_1.P.ink);
+            px(22, 7 + b, 12, 2, core_1.P.wd0);
+            /* crown */
+            px(22, 3 + b, 20, 5, core_1.P.gld1);
+            px(22, 3 + b, 20, 2, core_1.P.gld2);
+            for (let i = 0; i < 4; i++) {
+                H.tri(22 + i * 6, 4 + b, 26 + i * 6, 4 + b, 24 + i * 6, -3 + b, core_1.P.gld2);
+                px(24 + i * 6, -2 + b, 1, 1, core_1.P.gld3);
+            }
+            px(30, 4 + b, 4, 3, core_1.P.red2);
+            px(31, 5 + b, 2, 1, core_1.P.pnk);
+        }
+        else if (id === 2) {
+            /* ===== GINTONG BAKUNAWA : golden moon-eating sea dragon ===== */
+            const c0 = r2 ? core_1.P.gld1 : core_1.P.blu0, c1 = r2 ? core_1.P.gld2 : core_1.P.blu1, c2 = r2 ? core_1.P.gld3 : core_1.P.blu2, c3 = r2 ? core_1.P.bar3 : core_1.P.blu3;
+            /* tail fin */
+            H.tri(66, 62, 84, 50, 80, 72, core_1.P.gld1);
+            H.tri(68, 62, 82, 54, 78, 68, core_1.P.gld2);
+            /* coils */
+            ell(66, 56 - b, 14, 11, c0);
+            ell(66, 56 - b, 13, 10, c1);
+            ell(65, 52 - b, 9, 5, c2);
+            ell(56, 46 + b, 15, 13, c0);
+            ell(56, 46 + b, 14, 12, c1);
+            ell(54, 42 + b, 10, 6, c2);
+            for (let i = 0; i < 6; i++)
+                H.tri(46 + i * 5, 36 + b + (i > 2 ? i : 0), 49 + i * 5, 29 + b + (i > 2 ? i : 0), 52 + i * 5, 36 + b + (i > 2 ? i : 0), core_1.P.gld2);
+            /* belly plates */
+            for (let i = 0; i < 6; i++) {
+                px(46 + i * 4, 52 + b, 3, 8, core_1.P.bar2);
+                px(47 + i * 4, 52 + b, 1, 8, core_1.P.bar3);
+            }
+            /* body main */
+            ell(40, 40 + b, 20, 17, c0);
+            ell(40, 40 + b, 19, 16, c1);
+            ell(38, 35 + b, 14, 8, c2);
+            ell(35, 33 + b, 6, 3, c3);
+            for (let i = 0; i < 7; i++)
+                for (let j = 0; j < 4; j++) {
+                    px(30 + i * 5 + (j & 1) * 2, 42 + j * 4 + b, 3, 2, c0);
+                }
+            /* dorsal flame fin */
+            H.tri(34, 24 + b, 52, 24 + b, 44, 6 + b, core_1.P.gld1);
+            H.tri(37, 24 + b, 49, 24 + b, 44, 10 + b, core_1.P.gld2);
+            H.tri(40, 24 + b, 46, 24 + b, 44, 15 + b, core_1.P.gld3);
+            /* head */
+            ell(24, 32 + b, 18, 13, c0);
+            ell(24, 32 + b, 17, 12, c1);
+            ell(24, 28 + b, 12, 6, c2);
+            /* open jaw */
+            const jw = f & 1 ? 5 : 2;
+            px(2, 36 + b, 26, 3 + jw, c1);
+            px(2, 36 + b + jw, 26, 3, c0);
+            px(3, 38 + b, 24, jw, core_1.P.red0);
+            for (let i = 0; i < 5; i++) {
+                H.tri(4 + i * 5, 37 + b, 7 + i * 5, 37 + b, 5 + i * 5, 43 + b, core_1.P.sil3);
+                H.tri(5 + i * 5, 38 + b + jw, 8 + i * 5, 38 + b + jw, 6 + i * 5, 34 + b + jw, core_1.P.sil3);
+            }
+            /* moon clutched in jaws */
+            ell(12, 35 + b + jw / 2, 8, 8, core_1.P.gld2);
+            ell(12, 35 + b + jw / 2, 7, 7, core_1.P.gld3);
+            ell(15, 33 + b + jw / 2, 6, 6, r2 ? core_1.P.gld1 : core_1.P.blu1);
+            /* eye + horns */
+            ell(28, 25 + b, 5, 4, core_1.P.gld3);
+            px(27, 23 + b, 3, 6, core_1.P.red2);
+            px(28, 24 + b, 1, 4, core_1.P.ink);
+            px(25, 22 + b, 10, 2, c0);
+            H.ln(26, 20 + b, 22, 8 + b, core_1.P.gld2, 3);
+            H.ln(22, 12 + b, 14, 4 + b, core_1.P.gld2, 2);
+            H.ln(22, 12 + b, 24, 2 + b, core_1.P.gld3, 2);
+            H.ln(32, 20 + b, 34, 10 + b, core_1.P.gld2, 3);
+            H.ln(34, 12 + b, 40, 4 + b, core_1.P.gld3, 2);
+            /* whiskers */
+            H.ln(6, 28 + b, 0, 36 + b, core_1.P.gld3, 1);
+            H.ln(8, 30 + b, 2, 24 + b, core_1.P.gld3, 1);
+            /* fin */
+            H.tri(36, 28 + b, 44, 20 + b, 44, 34 + b, core_1.P.gld1);
+            H.tri(37, 29 + b, 42, 24 + b, 42, 33 + b, core_1.P.gld2);
+        }
+        else {
+            /* ===== EMPERADOR KAPRE : ancient tree giant ===== */
+            const bk0 = r2 ? core_1.P.red0 : core_1.P.wd0, bk1 = r2 ? core_1.P.red1 : core_1.P.wd1, bk2 = r2 ? core_1.P.red2 : core_1.P.wd2;
+            /* legs: roots */
+            px(18, 58, 18, 18, core_1.P.wd0);
+            px(19, 58, 16, 16, bk1);
+            px(21, 58, 4, 16, bk2);
+            px(48, 58, 18, 18, core_1.P.wd0);
+            px(49, 58, 16, 16, bk1);
+            px(51, 58, 4, 16, bk2);
+            for (let i = 0; i < 3; i++) {
+                H.tri(14 + i * 7, 76, 20 + i * 7, 68, 22 + i * 7, 76, core_1.P.wd0);
+                H.tri(46 + i * 8, 76, 52 + i * 8, 68, 56 + i * 8, 76, core_1.P.wd0);
+            }
+            /* huge torso */
+            ell(42, 42 + b, 27, 23, core_1.P.wd0);
+            ell(42, 42 + b, 26, 22, bk1);
+            ell(40, 36 + b, 20, 14, bk2);
+            for (let i = 0; i < 7; i++)
+                px(22 + i * 7, 26 + b + (i & 1) * 3, 1, 22 - (i & 1) * 3, core_1.P.wd0);
+            H.dith(18, 52 + b, 48, 10, bk1, core_1.P.wd0, 6);
+            /* moss patches */
+            ell(26, 54 + b, 7, 3, core_1.P.grn1);
+            ell(26, 53 + b, 5, 2, core_1.P.grn3);
+            ell(60, 50 + b, 6, 3, core_1.P.grn1);
+            ell(60, 49 + b, 4, 2, core_1.P.grn2);
+            /* magma fissures */
+            H.ln(24, 38 + b, 34, 44 + b, core_1.P.org2, 2);
+            H.ln(34, 44 + b, 32, 52 + b, core_1.P.org2, 2);
+            H.ln(60, 38 + b, 52, 46 + b, core_1.P.org2, 2);
+            H.ln(24, 38 + b, 34, 44 + b, core_1.P.gld3, 1);
+            /* glowing core */
+            ell(42, 46 + b, 8, 8, core_1.P.red0);
+            ell(42, 46 + b, 6, 6, core_1.P.red2);
+            ell(42, 46 + b, 3.5, 3.5, core_1.P.gld3);
+            /* arms + giant fists */
+            px(10, 28 + b, 12, 18, bk1);
+            px(11, 28 + b, 4, 16, bk2);
+            ell(12, 52 - b, 11, 14, core_1.P.wd0);
+            ell(12, 52 - b, 10, 13, bk1);
+            ell(10, 47 - b, 6, 6, bk2);
+            px(5, 60 - b, 4, 5, core_1.P.wd0);
+            px(10, 63 - b, 4, 4, core_1.P.wd0);
+            px(15, 62 - b, 4, 4, core_1.P.wd0);
+            px(62, 28 + b, 12, 18, bk1);
+            px(68, 28 + b, 4, 16, core_1.P.wd0);
+            ell(72, 52 + b, 11, 14, core_1.P.wd0);
+            ell(72, 52 + b, 10, 13, bk1);
+            ell(70, 47 + b, 6, 6, bk2);
+            px(66, 62 + b, 4, 4, core_1.P.wd0);
+            px(72, 64 + b, 4, 4, core_1.P.wd0);
+            px(78, 62 + b, 4, 4, core_1.P.wd0);
+            /* head */
+            ell(42, 16 + b, 17, 14, core_1.P.wd0);
+            ell(42, 16 + b, 16, 13, bk1);
+            ell(40, 11 + b, 11, 6, bk2);
+            px(26, 14 + b, 3, 8, core_1.P.wd0);
+            px(56, 14 + b, 3, 8, core_1.P.wd0);
+            /* brow + glowing eyes */
+            px(29, 11 + b, 26, 4, core_1.P.wd0);
+            px(31, 15 + b, 7, 5, core_1.P.ink);
+            px(46, 15 + b, 7, 5, core_1.P.ink);
+            px(32, 15 + b, 5, 4, r2 ? core_1.P.gld3 : core_1.P.org2);
+            px(47, 15 + b, 5, 4, r2 ? core_1.P.gld3 : core_1.P.org2);
+            px(34, 16 + b, 2, 3, core_1.P.red1);
+            px(49, 16 + b, 2, 3, core_1.P.red1);
+            /* nose + mouth */
+            ell(42, 22 + b, 4, 3, core_1.P.wd0);
+            px(30, 28 + b, 24, 3, core_1.P.ink);
+            for (let i = 0; i < 5; i++)
+                px(32 + i * 5, 28 + b, 2, 3, core_1.P.bar2);
+            /* leaf crown */
+            ell(42, 3 + b, 20, 6, core_1.P.grn1);
+            ell(42, 2 + b, 17, 4, core_1.P.grn2);
+            ell(36, 1 + b, 8, 2, core_1.P.grn3);
+            H.tri(26, 4 + b, 30, -4 + b, 34, 4 + b, core_1.P.grn2);
+            H.tri(50, 4 + b, 55, -4 + b, 58, 4 + b, core_1.P.grn2);
+            /* big tabako cigar w/ glowing ember */
+            px(48, 24 + b, 22, 6, core_1.P.hat0);
+            px(49, 24 + b, 20, 2, core_1.P.hat1);
+            px(48, 24 + b, 3, 6, core_1.P.sil2);
+            ell(72, 27 + b, 4, 4, core_1.P.red1);
+            ell(72, 27 + b, 3, 3, core_1.P.org2);
+            ell(72, 27 + b, 1.5, 1.5, core_1.P.gld3);
+        }
+    });
+}
+/* ---------- 5. COLLECTIBLES & UI ICONS ---------- */
+function getItemSp(t) {
+    return (0, core_1.bakeHiBit)('it45_' + t, 18, 18, (x, px, ell) => {
+        if (t === 'coin') {
+            ell(9, 9, 7, 7.5, core_1.P.gld1);
+            ell(9, 9, 5.5, 6, core_1.P.gld2);
+            ell(8, 8, 3, 4, core_1.P.gld3);
+            px(8, 5, 2, 7, core_1.P.gld1);
+        }
+        else if (t === 'sili') {
+            px(8, 2, 3, 3, core_1.P.grn2);
+            ell(9, 11, 5.5, 6.5, core_1.P.red1);
+            ell(8, 10, 3.5, 5, core_1.P.red2);
+            px(6, 7, 2, 4, core_1.P.gld3);
+        }
+        else if (t === 'cape') {
+            ell(9, 10, 7, 6, core_1.P.blu1);
+            ell(9, 9, 6, 4.5, core_1.P.gld2);
+            px(6, 7, 5, 2, core_1.P.gld3);
+        }
+        else if (t === 'buddy') {
+            ell(9, 10, 7, 6, core_1.P.car1);
+            ell(9, 9, 5, 4, core_1.P.car3);
+            px(4, 4, 3, 3, core_1.P.sil2);
+            px(11, 4, 3, 3, core_1.P.sil2);
+            px(6, 13, 6, 2, core_1.P.red2);
+        }
+        else {
+            px(5, 2, 2, 3, core_1.P.bar3);
+            px(10, 2, 2, 3, core_1.P.bar3);
+            px(3, 6, 10, 10, core_1.P.bar2);
+            px(4, 7, 8, 8, core_1.P.bar3);
+            px(13, 8, 3, 6, core_1.P.bar1);
+            px(4, 6, 8, 3, core_1.P.wd1);
+        }
+    });
+}
+function getHeart(full) {
+    return (0, core_1.bakeHiBit)('heart_' + (full ? 1 : 0), 11, 10, (x, px) => {
+        const c = full ? core_1.P.red2 : core_1.P.car1, c2 = full ? core_1.P.red1 : core_1.P.car0;
+        px(1, 0, 3, 1, c);
+        px(7, 0, 3, 1, c);
+        px(0, 1, 5, 3, c);
+        px(6, 1, 5, 3, c);
+        px(1, 4, 9, 2, c);
+        px(2, 6, 7, 1, c2);
+        px(3, 7, 5, 1, c2);
+        px(4, 8, 3, 1, c2);
+        px(5, 9, 1, 1, c2);
+        px(1, 1, 2, 2, full ? core_1.P.pnk : core_1.P.car2);
+    });
+}
+
+  };
+  __D['world'] = function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DECOR = void 0;
+exports.getDecor = getDecor;
+exports.buildDecor = buildDecor;
+exports.getTiles = getTiles;
+exports.getCavTiles = getCavTiles;
+exports.getPar = getPar;
+exports.getCav = getCav;
+// @ts-nocheck
+const core_1 = require("./core");
+const M = Math;
+const TAU = M.PI * 2;
+/* =====================================================================
+   DECOR LIBRARY — every prop is drawn into a ctx at (cx, by = baseline)
+   ===================================================================== */
+const rc = (x, a, b, w, h, c) => { x.fillStyle = c; x.fillRect(a | 0, b | 0, w | 0, h | 0); };
+function palmDraw(x, cx, by, h = 84, lean = 1) {
+    for (let i = 0; i < h; i += 4) {
+        const ox = M.round(M.sin(i / h * 1.6) * 7 * lean), w = 7 - ((i / h * 2) | 0);
+        rc(x, cx + ox - (w >> 1) - 1, by - i - 4, w + 2, 4, core_1.P.ink);
+        rc(x, cx + ox - (w >> 1), by - i - 4, w, 4, (i / 4) & 1 ? core_1.P.wd1 : core_1.P.wd2);
+        rc(x, cx + ox - (w >> 1), by - i - 4, 2, 4, core_1.P.hat2);
+    }
+    const tx = cx + M.round(M.sin(1.6) * 7 * lean), ty = by - h;
+    const fronds = [[-1, -0.5, 27], [1, -0.5, 27], [-1, -0.1, 24], [1, -0.1, 24], [-0.6, -0.95, 18], [0.6, -0.95, 18], [0, -1, 12]];
+    for (let pass = 0; pass < 2; pass++) {
+        for (const [vx, vy, L] of fronds) {
+            for (let i = 0; i <= L; i++) {
+                const t = i / L, fx = tx + vx * i, fy = ty + vy * i + t * t * L * 0.75, th = M.max(1, M.round(4 - 3 * t));
+                if (pass === 0)
+                    rc(x, fx - 1, fy - 1, th + 2, th + 2, core_1.P.ink);
+                else {
+                    rc(x, fx, fy, th, th, t < 0.45 ? core_1.P.grn3 : core_1.P.grn2);
+                    if (i % 2 === 0)
+                        rc(x, fx, fy + th, 1, 2 + ((i >> 1) & 1), core_1.P.grn1);
+                }
+            }
+        }
+    }
+    (0, core_1.pixEll)(x, tx - 3, ty + 5, 3.5, 3.5, core_1.P.ink);
+    (0, core_1.pixEll)(x, tx + 3, ty + 5, 3.5, 3.5, core_1.P.ink);
+    (0, core_1.pixEll)(x, tx - 3, ty + 5, 2.5, 2.5, core_1.P.wd1);
+    (0, core_1.pixEll)(x, tx + 3, ty + 5, 2.5, 2.5, core_1.P.wd1);
+    rc(x, tx - 4, ty + 4, 1, 1, core_1.P.hat3);
+}
+function bananaDraw(x, cx, by) {
+    const ty = by - 30;
+    rc(x, cx - 5, ty, 10, 31, core_1.P.ink);
+    rc(x, cx - 4, ty, 8, 30, core_1.P.grn2);
+    rc(x, cx - 4, ty, 3, 30, core_1.P.grn3);
+    rc(x, cx + 2, ty, 2, 30, core_1.P.grn1);
+    for (let i = 4; i < 30; i += 6)
+        rc(x, cx - 4, ty + i, 8, 1, core_1.P.grn1);
+    const leaves = [[-1, -0.35, 26], [1, -0.35, 26], [-1, 0.1, 22], [1, 0.1, 22], [-0.5, -0.9, 18], [0.5, -0.9, 18]];
+    for (let pass = 0; pass < 2; pass++) {
+        for (const [vx, vy, L] of leaves) {
+            for (let i = 0; i <= L; i++) {
+                const t = i / L, fx = cx + vx * i, fy = ty + vy * i + t * t * L * 0.6, th = M.max(2, M.round(8 * M.sin(t * M.PI * 0.85 + 0.2)));
+                if (pass === 0)
+                    rc(x, fx - 1, fy - 1, 3, th + 2, core_1.P.ink);
+                else {
+                    rc(x, fx, fy, 1, th, t < 0.5 ? core_1.P.grn3 : core_1.P.grn2);
+                    rc(x, fx, fy + (th >> 1), 1, 1, core_1.P.grn1);
+                    if (i % 5 === 3)
+                        rc(x, fx, fy + 2, 1, th - 2, core_1.P.grn0);
+                }
+            }
+        }
+    }
+    rc(x, cx + 3, ty + 10, 3, 8, core_1.P.pur1);
+    for (let i = 0; i < 4; i++) {
+        (0, core_1.pixEll)(x, cx + 8 + (i & 1) * 2, ty + 12 + i * 2, 3, 1.6, core_1.P.ink);
+        (0, core_1.pixEll)(x, cx + 8 + (i & 1) * 2, ty + 12 + i * 2, 2.2, 1, core_1.P.gld2);
+    }
+}
+function mangoDraw(x, cx, by, tone = 0) {
+    rc(x, cx - 4, by - 30, 9, 31, core_1.P.ink);
+    rc(x, cx - 3, by - 30, 7, 30, core_1.P.wd1);
+    rc(x, cx - 3, by - 30, 2, 30, core_1.P.wd2);
+    rc(x, cx + 3, by - 30, 1, 30, core_1.P.wd0);
+    rc(x, cx - 7, by - 36, 5, 3, core_1.P.wd1);
+    rc(x, cx + 3, by - 38, 6, 3, core_1.P.wd1);
+    const cl = [[0, -52, 26, 17], [-20, -42, 18, 13], [20, -42, 18, 13], [-10, -62, 16, 11], [12, -60, 16, 11], [0, -40, 22, 12]];
+    const [d, m, l] = tone ? [core_1.P.grn0, core_1.P.grn1, core_1.P.grn2] : [core_1.P.grn1, core_1.P.grn2, core_1.P.grn3];
+    for (const [ox, oy, rx, ry] of cl)
+        (0, core_1.pixEll)(x, cx + ox, by + oy + 2, rx + 1, ry + 1, core_1.P.ink);
+    for (const [ox, oy, rx, ry] of cl)
+        (0, core_1.pixEll)(x, cx + ox, by + oy + 2, rx, ry, d);
+    for (const [ox, oy, rx, ry] of cl)
+        (0, core_1.pixEll)(x, cx + ox - 1, by + oy, rx - 2, ry - 2, m);
+    for (const [ox, oy, rx, ry] of cl)
+        (0, core_1.pixEll)(x, cx + ox - 3, by + oy - 3, rx * 0.55, ry * 0.5, l);
+    for (const [fx, fy] of [[-14, -44], [8, -34], [18, -50], [-24, -36], [2, -58], [-6, -48]]) {
+        (0, core_1.pixEll)(x, cx + fx, by + fy, 2.5, 3, core_1.P.ink);
+        (0, core_1.pixEll)(x, cx + fx, by + fy, 1.6, 2.2, core_1.P.gld2);
+        rc(x, cx + fx - 1, by + fy - 2, 1, 1, core_1.P.org3);
+    }
+}
+function pineDraw(x, cx, by, h = 78) {
+    rc(x, cx - 3, by - 16, 7, 17, core_1.P.ink);
+    rc(x, cx - 2, by - 16, 5, 16, core_1.P.wd1);
+    rc(x, cx - 2, by - 16, 2, 16, core_1.P.wd2);
+    const tiers = 6;
+    for (let t = tiers - 1; t >= 0; t--) {
+        const top = by - h + t * 10, w = 6 + t * 3.4, bot = top + 17;
+        (0, core_1.pixTri)(x, cx, top - 1, cx - w - 1, bot + 1, cx + w + 1, bot + 1, core_1.P.ink);
+        (0, core_1.pixTri)(x, cx, top, cx - w, bot, cx + w, bot, core_1.P.grn0);
+        (0, core_1.pixTri)(x, cx, top + 1, cx - w + 2, bot - 1, cx + w - 1, bot - 1, core_1.P.grn1);
+        (0, core_1.pixTri)(x, cx, top + 1, cx + w - 1, bot - 1, cx + 1, bot - 1, core_1.P.grn2);
+        for (let k = -w + 3; k < w - 2; k += 5)
+            rc(x, cx + k, bot - 3 - ((k & 1) ? 0 : 1), 3, 2, core_1.P.grn0);
+        rc(x, cx + 1, top + 3, 2, 3, core_1.P.grn3);
+    }
+}
+function bambooDraw(x, cx, by) {
+    const st = [[-14, 70], [-6, 88], [3, 78], [11, 92], [18, 64]];
+    for (const [ox, hh] of st) {
+        rc(x, cx + ox - 3, by - hh, 6, hh + 1, core_1.P.ink);
+        for (let y = 0; y < hh; y += 12) {
+            rc(x, cx + ox - 2, by - hh + y, 4, 11, core_1.P.grn2);
+            rc(x, cx + ox - 2, by - hh + y, 1, 11, core_1.P.grn3);
+            rc(x, cx + ox + 1, by - hh + y, 1, 11, core_1.P.grn1);
+            rc(x, cx + ox - 3, by - hh + y + 11, 6, 1, core_1.P.grn0);
+        }
+        for (const [lx, ly, dir] of [[ox, hh - 6, -1], [ox, hh - 30, 1], [ox, hh - 52, -1]]) {
+            if (ly < 8)
+                continue;
+            for (let i = 0; i < 3; i++)
+                (0, core_1.pixTri)(x, cx + lx, by - ly, cx + lx + dir * (16 + i * 2), by - ly - 3 + i * 4, cx + lx + dir * 5, by - ly + 3, i === 0 ? core_1.P.grn3 : core_1.P.grn2);
+        }
+    }
+}
+function bushDraw(x, cx, by, flowers = core_1.P.red2, tone = 0) {
+    const d = tone ? core_1.P.grn0 : core_1.P.grn1, m = tone ? core_1.P.grn1 : core_1.P.grn2, l = tone ? core_1.P.grn2 : core_1.P.grn3;
+    (0, core_1.pixEll)(x, cx, by - 8, 20, 10, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx - 10, by - 8, 12, 9, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx + 11, by - 7, 11, 8, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx - 10, by - 8, 11, 8, d);
+    (0, core_1.pixEll)(x, cx + 11, by - 7, 10, 7, d);
+    (0, core_1.pixEll)(x, cx, by - 9, 19, 9, d);
+    (0, core_1.pixEll)(x, cx - 2, by - 11, 12, 6, m);
+    (0, core_1.pixEll)(x, cx - 6, by - 13, 6, 3, l);
+    if (flowers)
+        for (const [fx, fy] of [[-12, -10], [-3, -15], [8, -12], [14, -7], [-16, -6]]) {
+            rc(x, cx + fx, by + fy, 3, 3, flowers);
+            rc(x, cx + fx + 1, by + fy + 1, 1, 1, core_1.P.gld3);
+        }
+}
+function gumamelaDraw(x, cx, by) {
+    bushDraw(x, cx, by, 0);
+    for (const [fx, fy, s] of [[-12, -12, 4], [4, -16, 5], [14, -9, 4], [-4, -8, 3]]) {
+        for (const [dx, dy] of [[-s, 0], [s, 0], [0, -s], [0, s]])
+            (0, core_1.pixEll)(x, cx + fx + dx * 0.6, by + fy + dy * 0.6, s * 0.7 + 0.5, s * 0.7 + 0.5, core_1.P.red1);
+        (0, core_1.pixEll)(x, cx + fx, by + fy, s * 0.8, s * 0.8, core_1.P.red2);
+        rc(x, cx + fx - 1, by + fy - 1, 2, 2, core_1.P.gld3);
+        rc(x, cx + fx + 1, by + fy - s, 1, s, core_1.P.gld2);
+    }
+}
+function flowersDraw(x, cx, by) {
+    const cols = [core_1.P.red2, core_1.P.gld2, core_1.P.pnk, core_1.P.sil3, core_1.P.blu3];
+    for (let i = 0; i < 6; i++) {
+        const fx = cx - 12 + i * 4, hh = 5 + ((i * 5) % 6);
+        rc(x, fx, by - hh, 1, hh, core_1.P.grn1);
+        rc(x, fx - 1, by - hh - 2, 3, 3, core_1.P.ink);
+        rc(x, fx - 1, by - hh - 2, 3, 3, cols[i % 5]);
+        rc(x, fx, by - hh - 1, 1, 1, core_1.P.gld3);
+        rc(x, fx - 2, by - 2, 2, 1, core_1.P.grn2);
+    }
+}
+function kuboDraw(x, cx, by, lit = 0) {
+    const hx = cx - 48;
+    /* stilts + shadow */
+    rc(x, hx + 12, by - 26, 5, 26, core_1.P.wd0);
+    rc(x, hx + 44, by - 26, 5, 26, core_1.P.wd0);
+    rc(x, hx + 76, by - 26, 5, 26, core_1.P.wd0);
+    rc(x, hx + 13, by - 26, 2, 26, core_1.P.wd1);
+    rc(x, hx + 45, by - 26, 2, 26, core_1.P.wd1);
+    rc(x, hx + 77, by - 26, 2, 26, core_1.P.wd1);
+    rc(x, hx + 16, by - 24, 62, 24, 'rgba(30,16,8,0.45)');
+    rc(x, hx + 6, by - 28, 82, 4, core_1.P.ink);
+    rc(x, hx + 7, by - 27, 80, 2, core_1.P.wd2);
+    /* porch rail */
+    rc(x, hx + 6, by - 36, 2, 9, core_1.P.wd1);
+    rc(x, hx + 86, by - 36, 2, 9, core_1.P.wd1);
+    /* woven sawali wall */
+    rc(x, hx + 8, by - 52, 76, 25, core_1.P.ink);
+    rc(x, hx + 9, by - 51, 74, 23, core_1.P.hat2);
+    for (let xx = hx + 10; xx < hx + 83; xx += 4)
+        rc(x, xx, by - 51, 1, 23, core_1.P.hat1);
+    for (let y = by - 47; y < by - 28; y += 6)
+        rc(x, hx + 9, y, 74, 1, core_1.P.hat1);
+    for (let xx = hx + 12; xx < hx + 83; xx += 8)
+        rc(x, xx, by - 49, 2, 2, core_1.P.hat3);
+    /* window with shutter */
+    rc(x, hx + 17, by - 46, 18, 15, core_1.P.ink);
+    rc(x, hx + 18, by - 45, 16, 13, lit ? core_1.P.gld2 : core_1.P.wd0);
+    if (lit) {
+        rc(x, hx + 20, by - 43, 12, 9, core_1.P.gld3);
+        rc(x, hx + 25, by - 45, 2, 13, core_1.P.ink);
+        rc(x, hx + 18, by - 39, 16, 1, core_1.P.ink);
+    }
+    else {
+        rc(x, hx + 18, by - 45, 16, 3, core_1.P.hat1);
+        rc(x, hx + 20, by - 41, 5, 5, core_1.P.sil1);
+    }
+    rc(x, hx + 15, by - 31, 20, 3, core_1.P.wd1);
+    (0, core_1.pixEll)(x, hx + 18, by - 33, 2.5, 2.5, core_1.P.red2);
+    (0, core_1.pixEll)(x, hx + 28, by - 33, 2.5, 2.5, core_1.P.gld2);
+    rc(x, hx + 18, by - 34, 1, 1, core_1.P.pnk);
+    /* door */
+    rc(x, hx + 45, by - 46, 16, 21, core_1.P.ink);
+    rc(x, hx + 46, by - 45, 14, 19, core_1.P.wd0);
+    rc(x, hx + 47, by - 44, 5, 18, core_1.P.wd1);
+    /* bamboo ladder */
+    rc(x, hx + 47, by - 26, 2, 26, core_1.P.hat3);
+    rc(x, hx + 57, by - 26, 2, 26, core_1.P.hat3);
+    rc(x, hx + 47, by - 26, 1, 26, core_1.P.grn3);
+    for (let ly = by - 22; ly < by - 2; ly += 5)
+        rc(x, hx + 47, ly, 12, 2, core_1.P.hat2);
+    /* hanging lantern */
+    rc(x, hx + 64, by - 44, 1, 8, core_1.P.ink);
+    rc(x, hx + 62, by - 36, 5, 7, core_1.P.ink);
+    rc(x, hx + 63, by - 35, 3, 5, lit ? core_1.P.gld3 : core_1.P.gld2);
+    /* clay banga jar */
+    (0, core_1.pixEll)(x, hx + 74, by - 7, 5, 6, core_1.P.ink);
+    (0, core_1.pixEll)(x, hx + 74, by - 7, 4, 5, core_1.P.red1);
+    rc(x, hx + 72, by - 12, 5, 2, core_1.P.red0);
+    rc(x, hx + 72, by - 9, 1, 3, core_1.P.org2);
+    /* layered nipa roof */
+    for (let i = 0; i < 24; i++) {
+        const rw = 44 + i * 2;
+        rc(x, hx + 46 - (rw >> 1) - 1, by - 76 + i, rw + 2, 1, core_1.P.ink);
+        rc(x, hx + 46 - (rw >> 1), by - 76 + i, rw, 1, (i & 3) === 0 ? core_1.P.hat1 : i < 8 ? core_1.P.hat3 : core_1.P.hat2);
+        if ((i & 3) === 2)
+            for (let k = 0; k < rw; k += 6)
+                rc(x, hx + 46 - (rw >> 1) + k + (i & 4), by - 76 + i, 2, 1, core_1.P.hat0);
+    }
+    rc(x, hx + 44, by - 80, 4, 5, core_1.P.hat0);
+    rc(x, hx + 45, by - 82, 2, 3, core_1.P.hat1);
+}
+function fenceDraw(x, cx, by) {
+    for (let fx = cx - 28; fx <= cx + 24; fx += 10) {
+        rc(x, fx - 1, by - 24, 6, 25, core_1.P.ink);
+        rc(x, fx, by - 23, 4, 23, core_1.P.wd1);
+        rc(x, fx, by - 23, 1, 23, core_1.P.wd2);
+        rc(x, fx, by - 24, 4, 2, core_1.P.hat3);
+    }
+    rc(x, cx - 30, by - 17, 62, 5, core_1.P.ink);
+    rc(x, cx - 29, by - 16, 60, 3, core_1.P.wd2);
+    rc(x, cx - 29, by - 16, 60, 1, core_1.P.hat2);
+    rc(x, cx - 30, by - 8, 62, 4, core_1.P.ink);
+    rc(x, cx - 29, by - 7, 60, 2, core_1.P.wd2);
+}
+function signDraw(x, cx, by) {
+    rc(x, cx - 2, by - 28, 5, 29, core_1.P.ink);
+    rc(x, cx - 1, by - 28, 3, 28, core_1.P.wd1);
+    rc(x, cx - 12, by - 34, 25, 11, core_1.P.ink);
+    rc(x, cx - 11, by - 33, 23, 9, core_1.P.hat2);
+    rc(x, cx - 11, by - 33, 23, 2, core_1.P.hat3);
+    (0, core_1.pixTri)(x, cx + 12, by - 36, cx + 12, by - 22, cx + 19, by - 29, core_1.P.ink);
+    (0, core_1.pixTri)(x, cx + 12, by - 34, cx + 12, by - 24, cx + 17, by - 29, core_1.P.hat2);
+    rc(x, cx - 8, by - 29, 14, 2, core_1.P.hat0);
+    rc(x, cx + 2, by - 31, 2, 6, core_1.P.hat0);
+}
+function sampayanDraw(x, cx, by) {
+    rc(x, cx - 32, by - 34, 4, 35, core_1.P.ink);
+    rc(x, cx - 31, by - 34, 2, 34, core_1.P.wd1);
+    rc(x, cx + 28, by - 34, 4, 35, core_1.P.ink);
+    rc(x, cx + 29, by - 34, 2, 34, core_1.P.wd1);
+    for (let i = -28; i < 28; i++)
+        rc(x, cx + i, by - 32 + ((i * i) >> 9), 1, 1, core_1.P.ink);
+    const cl = [[-24, core_1.P.red2], [-12, core_1.P.blu2], [0, core_1.P.bar3], [12, core_1.P.gld2], [22, core_1.P.pnk]];
+    for (const [ox, c] of cl) {
+        rc(x, cx + ox - 1, by - 32, 12, 14, core_1.P.ink);
+        rc(x, cx + ox, by - 31, 10, 12, c);
+        rc(x, cx + ox, by - 31, 10, 2, core_1.P.sil3);
+        rc(x, cx + ox + 2, by - 24, 2, 5, core_1.P.ink);
+    }
+    rc(x, cx - 8, by - 26, 2, 10, core_1.P.blu1);
+}
+function rockDraw(x, cx, by) {
+    (0, core_1.pixEll)(x, cx, by - 8, 15, 9, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx - 5, by - 7, 9, 7, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx, by - 8, 14, 8, core_1.P.car1);
+    (0, core_1.pixEll)(x, cx - 4, by - 9, 9, 6, core_1.P.car2);
+    (0, core_1.pixEll)(x, cx - 6, by - 12, 4, 2.5, core_1.P.car3);
+    rc(x, cx + 3, by - 8, 1, 6, core_1.P.car0);
+    rc(x, cx + 4, by - 3, 4, 1, core_1.P.car0);
+    rc(x, cx - 2, by - 3, 6, 2, core_1.P.grn2);
+}
+function lavaRockDraw(x, cx, by) {
+    (0, core_1.pixEll)(x, cx, by - 9, 18, 10, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx, by - 9, 17, 9, core_1.P.car0);
+    (0, core_1.pixEll)(x, cx - 4, by - 11, 11, 6, core_1.P.car1);
+    (0, core_1.pixLine)(x, cx - 12, by - 6, cx - 3, by - 10, core_1.P.org2, 1);
+    (0, core_1.pixLine)(x, cx - 3, by - 10, cx + 5, by - 4, core_1.P.org2, 1);
+    (0, core_1.pixLine)(x, cx + 5, by - 4, cx + 12, by - 9, core_1.P.gld2, 1);
+    rc(x, cx - 6, by - 14, 3, 1, core_1.P.car3);
+}
+function parolDraw(x, cx, by) {
+    rc(x, cx - 2, by - 78, 5, 79, core_1.P.ink);
+    rc(x, cx - 1, by - 78, 3, 78, core_1.P.hat2);
+    rc(x, cx - 1, by - 78, 1, 78, core_1.P.grn3);
+    for (let y = by - 70; y < by; y += 14)
+        rc(x, cx - 2, y, 5, 1, core_1.P.hat0);
+    /* 8-point star lantern */
+    const sy = by - 92, c1 = core_1.P.red1, c2 = core_1.P.red2;
+    (0, core_1.pixTri)(x, cx, sy - 17, cx - 5, sy, cx + 5, sy, core_1.P.ink);
+    (0, core_1.pixTri)(x, cx, sy + 17, cx - 5, sy, cx + 5, sy, core_1.P.ink);
+    (0, core_1.pixTri)(x, cx - 17, sy, cx, sy - 5, cx, sy + 5, core_1.P.ink);
+    (0, core_1.pixTri)(x, cx + 17, sy, cx, sy - 5, cx, sy + 5, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx, sy, 9, 9, core_1.P.ink);
+    (0, core_1.pixTri)(x, cx, sy - 15, cx - 4, sy, cx + 4, sy, c1);
+    (0, core_1.pixTri)(x, cx, sy + 15, cx - 4, sy, cx + 4, sy, c1);
+    (0, core_1.pixTri)(x, cx - 15, sy, cx, sy - 4, cx, sy + 4, c1);
+    (0, core_1.pixTri)(x, cx + 15, sy, cx, sy - 4, cx, sy + 4, c1);
+    (0, core_1.pixTri)(x, cx - 10, sy - 10, cx - 3, sy - 1, cx - 1, sy - 3, core_1.P.gld2);
+    (0, core_1.pixTri)(x, cx + 10, sy - 10, cx + 3, sy - 1, cx + 1, sy - 3, core_1.P.gld2);
+    (0, core_1.pixTri)(x, cx - 10, sy + 10, cx - 3, sy + 1, cx - 1, sy + 3, core_1.P.gld2);
+    (0, core_1.pixTri)(x, cx + 10, sy + 10, cx + 3, sy + 1, cx + 1, sy + 3, core_1.P.gld2);
+    (0, core_1.pixEll)(x, cx, sy, 7, 7, c2);
+    (0, core_1.pixEll)(x, cx, sy, 5, 5, core_1.P.gld2);
+    (0, core_1.pixEll)(x, cx, sy, 3, 3, core_1.P.gld3);
+    rc(x, cx - 1, sy + 17, 3, 5, core_1.P.gld2);
+    rc(x, cx - 7, sy + 14, 2, 8, core_1.P.blu2);
+    rc(x, cx + 6, sy + 14, 2, 8, core_1.P.grn2);
+}
+function banderitasDraw(x, cx, by) {
+    rc(x, cx - 58, by - 56, 4, 57, core_1.P.ink);
+    rc(x, cx - 57, by - 56, 2, 56, core_1.P.hat2);
+    rc(x, cx + 54, by - 56, 4, 57, core_1.P.ink);
+    rc(x, cx + 55, by - 56, 2, 56, core_1.P.hat2);
+    const cols = [core_1.P.red2, core_1.P.gld2, core_1.P.blu2, core_1.P.grn3, core_1.P.pnk, core_1.P.org2];
+    for (let i = -54; i < 54; i++)
+        rc(x, cx + i, by - 54 + ((i * i) >> 8), 1, 1, core_1.P.ink);
+    for (let k = 0; k < 13; k++) {
+        const fx = cx - 50 + k * 8, fy = by - 54 + (((fx - cx) * (fx - cx)) >> 8);
+        (0, core_1.pixTri)(x, fx - 1, fy, fx + 8, fy, fx + 4, fy + 13, core_1.P.ink);
+        (0, core_1.pixTri)(x, fx, fy + 1, fx + 7, fy + 1, fx + 4, fy + 11, cols[k % 6]);
+        rc(x, fx + 1, fy + 1, 5, 1, core_1.P.sil3);
+    }
+}
+function braDraw(x, cx, by) {
+    rc(x, cx - 7, by - 11, 14, 12, core_1.P.ink);
+    rc(x, cx - 6, by - 10, 12, 10, core_1.P.car1);
+    rc(x, cx - 6, by - 10, 12, 2, core_1.P.car3);
+    rc(x, cx - 3, by - 14, 6, 4, core_1.P.ink);
+    rc(x, cx - 8, by - 6, 3, 2, core_1.P.car0);
+    rc(x, cx - 9, by - 28, 18, 18, 'rgba(0,0,0,0)');
+    rc(x, cx - 2, by - 22, 4, 10, core_1.P.ink);
+    rc(x, cx - 10, by - 26, 21, 14, core_1.P.ink);
+    rc(x, cx - 9, by - 25, 19, 12, core_1.P.car1);
+    rc(x, cx - 9, by - 25, 19, 3, core_1.P.car3);
+    rc(x, cx - 8, by - 13, 17, 2, core_1.P.car0);
+    rc(x, cx - 7, by - 30, 15, 6, core_1.P.ink);
+    rc(x, cx - 6, by - 29, 13, 4, core_1.P.org1);
+    rc(x, cx - 4, by - 29, 4, 3, core_1.P.org2);
+    rc(x, cx - 6, by, 12, 1, core_1.P.ink);
+    rc(x, cx - 8, by - 12, 3, 12, core_1.P.car1);
+    rc(x, cx + 5, by - 12, 3, 12, core_1.P.car1);
+}
+function deadTreeDraw(x, cx, by) {
+    rc(x, cx - 5, by - 30, 11, 31, core_1.P.ink);
+    rc(x, cx - 4, by - 30, 9, 30, core_1.P.car0);
+    rc(x, cx - 4, by - 30, 3, 30, core_1.P.car1);
+    const br = [[0, -30, -20, -56, 4], [0, -34, 18, -62, 4], [-12, -48, -26, -62, 2], [10, -50, 24, -52, 2], [-4, -38, -14, -76, 2], [6, -56, 6, -76, 2]];
+    for (const [a, b, c, d, th] of br) {
+        (0, core_1.pixLine)(x, cx + a, by + b, cx + c, by + d, core_1.P.ink, th + 2);
+    }
+    for (const [a, b, c, d, th] of br) {
+        (0, core_1.pixLine)(x, cx + a, by + b, cx + c, by + d, core_1.P.car0, th);
+        (0, core_1.pixLine)(x, cx + a - 1, by + b, cx + c - 1, by + d, core_1.P.car1, 1);
+    }
+    rc(x, cx - 2, by - 14, 3, 4, core_1.P.org1);
+}
+function pillarDraw(x, cx, by) {
+    rc(x, cx - 14, by - 6, 28, 7, core_1.P.ink);
+    rc(x, cx - 13, by - 5, 26, 5, core_1.P.car1);
+    rc(x, cx - 11, by - 68, 22, 63, core_1.P.ink);
+    rc(x, cx - 10, by - 67, 20, 61, core_1.P.car1);
+    rc(x, cx - 10, by - 67, 7, 61, core_1.P.car2);
+    rc(x, cx + 5, by - 67, 5, 61, core_1.P.car0);
+    rc(x, cx - 14, by - 74, 28, 8, core_1.P.ink);
+    rc(x, cx - 13, by - 73, 26, 6, core_1.P.car2);
+    rc(x, cx - 13, by - 73, 26, 2, core_1.P.car3);
+    /* carved face */
+    rc(x, cx - 7, by - 56, 5, 4, core_1.P.ink);
+    rc(x, cx + 3, by - 56, 5, 4, core_1.P.ink);
+    rc(x, cx - 6, by - 55, 3, 2, core_1.P.org2);
+    rc(x, cx + 4, by - 55, 3, 2, core_1.P.org2);
+    rc(x, cx - 6, by - 44, 13, 3, core_1.P.ink);
+    for (let i = 0; i < 4; i++)
+        rc(x, cx - 5 + i * 3, by - 44, 1, 2, core_1.P.bar3);
+    rc(x, cx - 2, by - 51, 3, 4, core_1.P.car0);
+    rc(x, cx - 9, by - 32, 18, 1, core_1.P.car0);
+    rc(x, cx - 9, by - 22, 18, 1, core_1.P.car0);
+    rc(x, cx - 6, by - 30, 12, 6, core_1.P.red0);
+    rc(x, cx - 4, by - 29, 8, 1, core_1.P.org2);
+}
+function crystalDraw(x, cx, by, a = core_1.P.red2, b = core_1.P.org3, d = core_1.P.red0) {
+    const sh = [[-9, 22, 6], [-3, 34, 7], [5, 26, 6], [11, 16, 5]];
+    for (const [ox, hh, w] of sh)
+        (0, core_1.pixTri)(x, cx + ox, by - hh - 1, cx + ox - w - 1, by + 1, cx + ox + w + 1, by + 1, core_1.P.ink);
+    for (const [ox, hh, w] of sh) {
+        (0, core_1.pixTri)(x, cx + ox, by - hh, cx + ox - w, by, cx + ox + w, by, d);
+        (0, core_1.pixTri)(x, cx + ox, by - hh, cx + ox - w + 2, by, cx + ox + 1, by, a);
+        (0, core_1.pixTri)(x, cx + ox, by - hh + 2, cx + ox - 2, by - hh * 0.5, cx + ox + 1, by - hh * 0.4, b);
+    }
+}
+function mushDraw(x, cx, by, col = core_1.P.tel2) {
+    rc(x, cx - 2, by - 8, 4, 9, core_1.P.ink);
+    rc(x, cx - 1, by - 8, 2, 8, core_1.P.bar2);
+    (0, core_1.pixEll)(x, cx, by - 10, 8, 5, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx, by - 10, 7, 4, col);
+    (0, core_1.pixEll)(x, cx - 2, by - 12, 3, 1.5, core_1.P.sil3);
+    rc(x, cx + 2, by - 11, 2, 2, core_1.P.sil3);
+    rc(x, cx - 5, by - 9, 2, 1, core_1.P.sil3);
+    (0, core_1.pixEll)(x, cx + 10, by - 4, 4, 3, core_1.P.ink);
+    (0, core_1.pixEll)(x, cx + 10, by - 4, 3, 2, core_1.P.pnk);
+    rc(x, cx + 9, by - 3, 2, 3, core_1.P.bar2);
+}
+function wallTorchDraw(x, cx, by) {
+    rc(x, cx - 2, by - 14, 5, 15, core_1.P.ink);
+    rc(x, cx - 1, by - 14, 3, 14, core_1.P.wd1);
+    rc(x, cx - 5, by - 18, 11, 6, core_1.P.ink);
+    rc(x, cx - 4, by - 17, 9, 4, core_1.P.car2);
+    rc(x, cx - 4, by - 17, 9, 1, core_1.P.car3);
+}
+/* kind → {w, h, draw(ctx,cx,by)} ; glow: [dx,dy,scale] ; flame:[dx,dy] */
+exports.DECOR = {
+    palm: { w: 76, h: 112, draw: (x, cx, by) => palmDraw(x, cx, by, 84, 1) },
+    palm2: { w: 76, h: 96, draw: (x, cx, by) => palmDraw(x, cx, by, 66, -1) },
+    banana: { w: 64, h: 66, draw: bananaDraw },
+    mango: { w: 76, h: 84, draw: (x, cx, by) => mangoDraw(x, cx, by, 0) },
+    mango2: { w: 76, h: 84, draw: (x, cx, by) => mangoDraw(x, cx, by, 1) },
+    pine: { w: 52, h: 80, draw: pineDraw },
+    bamboo: { w: 52, h: 96, draw: bambooDraw },
+    bush: { w: 48, h: 26, draw: (x, cx, by) => bushDraw(x, cx, by, core_1.P.red2, 0) },
+    bush3: { w: 48, h: 26, draw: (x, cx, by) => bushDraw(x, cx, by, core_1.P.org2, 1) },
+    gumamela: { w: 48, h: 30, draw: gumamelaDraw },
+    flowers: { w: 30, h: 20, draw: flowersDraw },
+    kubo: { w: 100, h: 86, draw: (x, cx, by) => kuboDraw(x, cx, by, 0) },
+    kubo2: { w: 100, h: 86, draw: (x, cx, by) => kuboDraw(x, cx, by, 1), glow: [-26, -39, 1.1] },
+    fence: { w: 66, h: 28, draw: fenceDraw },
+    sign: { w: 44, h: 40, draw: signDraw },
+    sampayan: { w: 70, h: 40, draw: sampayanDraw },
+    rock: { w: 36, h: 22, draw: rockDraw },
+    lavarock: { w: 40, h: 24, draw: lavaRockDraw, glow: [0, -9, 0.8] },
+    parol: { w: 44, h: 116, draw: parolDraw, glow: [0, -92, 1.5] },
+    banderitas: { w: 120, h: 62, draw: banderitasDraw },
+    brazier: { w: 28, h: 36, draw: braDraw, glow: [0, -30, 1.4], flame: [0, -31] },
+    deadtree: { w: 64, h: 82, draw: deadTreeDraw },
+    pillar: { w: 32, h: 80, draw: pillarDraw, glow: [0, -54, 0.7] },
+    crystal: { w: 36, h: 40, draw: (x, cx, by) => crystalDraw(x, cx, by), glow: [0, -18, 0.9] },
+    ccrystal: { w: 36, h: 40, draw: (x, cx, by) => crystalDraw(x, cx, by, core_1.P.blu2, core_1.P.blu3, core_1.P.blu0), glow: [0, -18, 1.0], gc: 'cool' },
+    pcrystal: { w: 36, h: 40, draw: (x, cx, by) => crystalDraw(x, cx, by, core_1.P.pur2, core_1.P.pur3, core_1.P.pur0), glow: [0, -18, 1.0], gc: 'pink' },
+    mush: { w: 28, h: 18, draw: (x, cx, by) => mushDraw(x, cx, by, core_1.P.tel2), glow: [0, -10, 0.6], gc: 'cool' },
+    mush2: { w: 28, h: 18, draw: (x, cx, by) => mushDraw(x, cx, by, core_1.P.pnk), glow: [0, -10, 0.6], gc: 'pink' },
+    wtorch: { w: 16, h: 20, draw: wallTorchDraw, glow: [0, -20, 1.6], flame: [0, -18] }
+};
+const DSPR = {};
+function getDecor(k) {
+    if (DSPR[k])
+        return DSPR[k];
+    const d = exports.DECOR[k], c = (0, core_1.mkCnv)(d.w, d.h);
+    d.draw(c._g, d.w >> 1, d.h - 1);
+    c.def = d;
+    return DSPR[k] = c;
+}
+/* world-space decor placement */
+const BIO_MIX = [
+    ['palm', 'mango', 'banana', 'bush', 'bamboo', 'kubo', 'fence', 'flowers', 'gumamela', 'sign', 'sampayan', 'palm2', 'bush'],
+    ['pine', 'pine', 'pine', 'bush', 'bamboo', 'rock', 'kubo', 'fence', 'flowers', 'sampayan', 'sign', 'pine', 'rock'],
+    ['palm', 'parol', 'parol', 'banderitas', 'mango2', 'bush', 'kubo2', 'flowers', 'gumamela', 'parol', 'palm2', 'fence'],
+    ['deadtree', 'rock', 'lavarock', 'crystal', 'brazier', 'pillar', 'deadtree', 'bush3', 'crystal', 'brazier', 'lavarock', 'deadtree']
+];
+function buildDecor(id) {
+    const rnd = (0, core_1.rng)(1000 + id * 77), out = [];
+    const zones = [[17, 23], [47, 53], [22, 27], [60, 65], [74, 79], [96, 101]];
+    const bad = (c0, c1) => zones.some(([a, b]) => c1 >= a - 1 && c0 <= b + 1);
+    let c = 3;
+    while (c < 102) {
+        const k = BIO_MIX[id][(rnd() * BIO_MIX[id].length) | 0], d = exports.DECOR[k], cw = M.ceil(d.w / core_1.TS);
+        const cc = c + cw / 2;
+        if (!bad(c, c + cw))
+            out.push({ k, x: ((cc) * core_1.TS) | 0 });
+        c += cw + ((rnd() * 2.5) | 0) + 1;
+        if (bad(c, c + 1))
+            c += 2;
+    }
+    for (const bc of [106, 112, 118])
+        out.push({ k: id === 3 ? 'pillar' : 'brazier', x: bc * core_1.TS });
+    for (const bc of [109, 115])
+        out.push({ k: 'brazier', x: bc * core_1.TS });
+    return out;
+}
+/* =====================================================================
+   TILES
+   ===================================================================== */
+const BIO_T = [
+    { soil: [core_1.P.wd0, core_1.P.wd1, core_1.P.wd2], gr: [core_1.P.grn0, core_1.P.grn1, core_1.P.grn2, core_1.P.grn3], fl: core_1.P.gld3 },
+    { soil: ['#3a2e26', '#584638', '#7c6650'], gr: [core_1.P.grn0, '#2c8a30', '#58b838', '#a8e860'], fl: core_1.P.sil3 },
+    { soil: [core_1.P.pur0, '#3c2468', '#5a3a8c'], gr: ['#0c4c4c', core_1.P.tel1, core_1.P.tel2, core_1.P.tel3], fl: core_1.P.pnk },
+    { soil: [core_1.P.car0, core_1.P.car1, core_1.P.car2], gr: [core_1.P.red0, core_1.P.red1, core_1.P.org1, core_1.P.org3], fl: core_1.P.gld3 }
+];
+const TILES = {};
+function getTiles(bId) {
+    if (TILES[bId])
+        return TILES[bId];
+    const B = BIO_T[bId];
+    const mk = fn => { const c = (0, core_1.mkCnv)(core_1.TS, core_1.TS); fn(c._g, (a, b, w, h, col) => rc(c._g, a, b, w, h, col)); return c; };
+    const soil = (seed, top) => mk((x, px) => {
+        const rn = (0, core_1.rng)(seed * 31 + 7), [c0, c1, c2] = B.soil;
+        px(0, 0, core_1.TS, core_1.TS, c1);
+        (0, core_1.dithRect)(x, 0, 0, core_1.TS, core_1.TS, c1, c0, 4);
+        for (let i = 0; i < 4; i++) {
+            const sx = ((rn() * 16) | 0) + 1, sy = 8 + ((rn() * 12) | 0), w = 4 + ((rn() * 5) | 0);
+            px(sx, sy, w, 4, c0);
+            px(sx + 1, sy + 1, w - 2, 2, c2);
+            px(sx + 1, sy + 1, 2, 1, c2);
+        }
+        for (let i = 0; i < 3; i++)
+            px((rn() * 22) | 0, 9 + ((rn() * 14) | 0), 1, 1, c2);
+        if (top) {
+            const [g0, g1, g2, g3] = B.gr;
+            px(0, 0, core_1.TS, 7, g2);
+            px(0, 0, core_1.TS, 2, g3);
+            for (let i = 0; i < core_1.TS; i++) {
+                const l = 2 + (((i * 7 + seed * 3) % 5) >> 1);
+                px(i, 7, 1, l + 1, (i & 1) ? g1 : g2);
+                px(i, 2, 1, 1, g3);
+                if (i % 3 === seed % 3)
+                    px(i, 5, 1, 2, g1);
+            }
+            for (let i = 0; i < core_1.TS; i += 4)
+                px(i + (seed & 1), 6, 2, 1, g0);
+            if (seed === 1) {
+                px(5, 1, 2, 2, B.fl);
+                px(6, 0, 1, 1, core_1.P.gld2);
+                px(17, 2, 2, 2, bId === 0 ? core_1.P.red2 : B.fl);
+            }
+            if (seed === 2) {
+                px(12, 1, 2, 2, B.fl);
+            }
+            px(0, 0, core_1.TS, 1, core_1.P.ink);
+        }
+    });
+    const qBlk = shine => mk((x, px) => {
+        px(0, 0, core_1.TS, core_1.TS, core_1.P.ink);
+        px(1, 1, core_1.TS - 2, core_1.TS - 2, core_1.P.gld1);
+        px(2, 2, core_1.TS - 4, core_1.TS - 4, core_1.P.gld2);
+        px(2, 2, core_1.TS - 4, 3, core_1.P.gld3);
+        px(2, core_1.TS - 5, core_1.TS - 4, 3, core_1.P.gld1);
+        for (const [a, b] of [[3, 3], [core_1.TS - 5, 3], [3, core_1.TS - 5], [core_1.TS - 5, core_1.TS - 5]])
+            px(a, b, 2, 2, core_1.P.ink);
+        px(8, 6, 8, 3, core_1.P.ink);
+        px(13, 9, 3, 3, core_1.P.ink);
+        px(10, 12, 3, 3, core_1.P.ink);
+        px(10, 17, 3, 3, core_1.P.ink);
+        px(9, 5, 7, 1, shine ? core_1.P.bar3 : core_1.P.gld3);
+        px(8, 6, 1, 3, shine ? core_1.P.bar3 : core_1.P.gld3);
+    });
+    const brick = mk((x, px) => {
+        px(0, 0, core_1.TS, core_1.TS, core_1.P.ink);
+        px(1, 1, 10, 10, core_1.P.wd2);
+        px(12, 1, 11, 10, core_1.P.wd2);
+        px(1, 1, 10, 2, core_1.P.hat3);
+        px(12, 1, 11, 2, core_1.P.hat3);
+        px(1, 12, 5, 11, core_1.P.wd1);
+        px(7, 12, 16, 11, core_1.P.wd1);
+        px(1, 12, 5, 2, core_1.P.wd2);
+        px(7, 12, 16, 2, core_1.P.wd2);
+        px(1, 9, 10, 2, core_1.P.wd1);
+        px(12, 9, 11, 2, core_1.P.wd1);
+        px(1, 21, 5, 2, core_1.P.wd0);
+        px(7, 21, 16, 2, core_1.P.wd0);
+        px(4, 5, 2, 2, core_1.P.wd1);
+        px(16, 5, 2, 2, core_1.P.wd1);
+    });
+    const used = mk((x, px) => { px(0, 0, core_1.TS, core_1.TS, core_1.P.ink); px(1, 1, core_1.TS - 2, core_1.TS - 2, core_1.P.car1); px(2, 2, core_1.TS - 4, core_1.TS - 4, core_1.P.car2); px(2, 2, core_1.TS - 4, 2, core_1.P.car3); for (const [a, b] of [[3, 3], [core_1.TS - 5, 3], [3, core_1.TS - 5], [core_1.TS - 5, core_1.TS - 5]])
+        px(a, b, 2, 2, core_1.P.car0); });
+    const bam = mk((x, px) => {
+        px(0, 0, core_1.TS, 11, core_1.P.ink);
+        px(1, 1, core_1.TS - 2, 9, core_1.P.grn2);
+        px(1, 1, core_1.TS - 2, 2, core_1.P.grn3);
+        px(1, 8, core_1.TS - 2, 2, core_1.P.grn1);
+        for (const nx of [0, 8, 16]) {
+            px(nx + 5, 1, 2, 9, core_1.P.grn0);
+            px(nx + 5, 1, 1, 9, core_1.P.grn1);
+        }
+        px(0, 11, 2, 3, core_1.P.wd1);
+        px(core_1.TS - 2, 11, 2, 3, core_1.P.wd1);
+    });
+    const crack = mk((x, px) => {
+        px(0, 0, core_1.TS, core_1.TS, core_1.P.ink);
+        px(1, 1, core_1.TS - 2, core_1.TS - 2, core_1.P.car2);
+        px(2, 2, core_1.TS - 4, core_1.TS - 4, core_1.P.car3);
+        px(2, 2, core_1.TS - 4, 2, core_1.P.sil2);
+        px(9, 2, 3, 6, core_1.P.ink);
+        px(12, 8, 3, 6, core_1.P.ink);
+        px(9, 14, 3, 8, core_1.P.ink);
+        px(5, 12, 4, 2, core_1.P.ink);
+        px(15, 16, 5, 2, core_1.P.ink);
+    });
+    return TILES[bId] = {
+        top: [soil(0, 1), soil(1, 1), soil(2, 1)], mid: [soil(3, 0), soil(4, 0), soil(5, 0)],
+        qBlk: qBlk(0), qBlk2: qBlk(1), brick, used, bam, crack
+    };
+}
+const CTILES = {};
+function getCavTiles(v) {
+    if (CTILES[v])
+        return CTILES[v];
+    const pal = v ? ['#0a2440', '#164468', '#2c6e98', '#5cb0d8'] : ['#1c1426', '#34283e', '#54445e', '#7e6a88'];
+    const mk = fn => { const c = (0, core_1.mkCnv)(core_1.TS, core_1.TS); fn(c._g, (a, b, w, h, col) => rc(c._g, a, b, w, h, col)); return c; };
+    const base = (seed, top) => mk((x, px) => {
+        const rn = (0, core_1.rng)(seed * 17 + 3 + v * 100);
+        px(0, 0, core_1.TS, core_1.TS, pal[1]);
+        (0, core_1.dithRect)(x, 0, 0, core_1.TS, core_1.TS, pal[1], pal[0], 5);
+        px(0, 11, core_1.TS, 1, pal[0]);
+        px(11, 0, 1, 11, pal[0]);
+        px(5, 12, 1, 12, pal[0]);
+        for (let i = 0; i < 5; i++) {
+            const sx = (rn() * 20) | 0, sy = (rn() * 20) | 0;
+            px(sx, sy, 3, 2, pal[2]);
+            px(sx, sy, 2, 1, pal[3]);
+        }
+        if (top) {
+            px(0, 0, core_1.TS, 4, pal[2]);
+            px(0, 0, core_1.TS, 2, pal[3]);
+            const gc = v ? core_1.P.tel2 : core_1.P.grn1;
+            for (let i = 0; i < core_1.TS; i += 2)
+                px(i, 4, 1, 1 + ((i * 5 + seed) % 3), gc);
+            if (seed === 1) {
+                px(14, 0, 3, 1, v ? core_1.P.sil3 : core_1.P.grn3);
+            }
+            px(0, 0, core_1.TS, 1, core_1.P.ink);
+        }
+    });
+    return CTILES[v] = { top: [base(0, 1), base(1, 1)], mid: [base(2, 0), base(3, 0), base(4, 0)], ceil: [mk((x, px) => { px(0, 0, core_1.TS, core_1.TS, pal[0]); (0, core_1.dithRect)(x, 0, 0, core_1.TS, core_1.TS, pal[0], pal[1], 6); px(0, core_1.TS - 3, core_1.TS, 3, pal[2]); px(0, core_1.TS - 1, core_1.TS, 1, core_1.P.ink); })] };
+}
+/* =====================================================================
+   PARALLAX BACKGROUNDS (4 biomes)
+   ===================================================================== */
+function drawHiCloud(x, cx, cy, r, c0, c1, c2) {
+    const pts = [[-r, 4, r * 0.62], [r, 4, r * 0.62], [-r * 0.42, -2, r * 0.8], [r * 0.42, -1, r * 0.76], [0, 3, r * 0.86], [-r * 0.8, -1, r * 0.5], [r * 0.75, 0, r * 0.52]];
+    for (const [ox, oy, pr] of pts)
+        (0, core_1.pixEll)(x, cx + ox, cy + oy + 3, pr, pr * 0.85, c2);
+    for (const [ox, oy, pr] of pts)
+        (0, core_1.pixEll)(x, cx + ox, cy + oy, pr * 0.94, pr * 0.8, c1);
+    for (const [ox, oy, pr] of pts)
+        (0, core_1.pixEll)(x, cx + ox - 2, cy + oy - 3, pr * 0.72, pr * 0.62, c0);
+    x.fillStyle = c1;
+    x.fillRect((cx - r * 1.6) | 0, (cy + 8) | 0, (r * 3.2) | 0, 3);
+}
+const ridge = (W, base, comps) => xx => { let v = base; for (const [a, k, ph] of comps)
+    v += a * M.sin(TAU * k * xx / W + ph); return v; };
+const SKY = [
+    ['#2a5cc0', '#4a90e0', '#9cd4f0', '#ffe0b0', '#ffc080'],
+    ['#1a50b0', '#3a84dc', '#74b8ec', '#bce4fa', '#eaf8ff'],
+    ['#0a0a36', '#281a64', '#7a2c8c', '#e0506c', '#ffa050'],
+    ['#1a0606', '#561410', '#a02a14', '#e0601c', '#ffb040']
+];
+const CLC = [
+    ['#fffaf0', '#ffd8c4', '#e8a0a4'], ['#ffffff', '#dcecff', '#98b8e0'], ['#ffb890', '#d0508c', '#5a2c78'], ['#f08040', '#a02c20', '#481010']
+];
+const PAR = {};
+function getPar(bId) {
+    if (PAR[bId])
+        return PAR[bId];
+    const rnd = (0, core_1.rng)(90 + bId * 13);
+    const sky = (0, core_1.mkCnv)(480, 300), xs = sky._g, st = SKY[bId], segs = st.length - 1;
+    for (let y = 0; y < 300; y++) {
+        const t = (y / 300) * segs, idx = M.min(segs - 1, t | 0), f = t - idx;
+        (0, core_1.dithRect)(xs, 0, y, 480, 1, st[idx], st[idx + 1], M.floor(f * 16));
+    }
+    const stars = [];
+    /* celestial body + light shafts */
+    if (bId === 2) {
+        for (let i = 0; i < 46; i++) {
+            const sx = (rnd() * 480) | 0, sy = (rnd() * 150) | 0;
+            xs.fillStyle = i % 5 === 0 ? core_1.P.gld3 : core_1.P.bar3;
+            xs.fillRect(sx, sy, 1 + (i % 7 === 0 ? 1 : 0), 1 + (i % 7 === 0 ? 1 : 0));
+            if (i < 16)
+                stars.push([sx, sy]);
+        }
+        (0, core_1.pixEll)(xs, 386, 66, 34, 34, 'rgba(255,240,170,0.10)');
+        (0, core_1.pixEll)(xs, 386, 66, 26, 26, 'rgba(255,240,170,0.16)');
+        (0, core_1.pixEll)(xs, 386, 66, 20, 20, core_1.P.gld3);
+        (0, core_1.pixEll)(xs, 386, 66, 17, 17, core_1.P.bar3);
+        for (const [cx, cy, r] of [[380, 60, 4], [393, 72, 3], [386, 76, 2]])
+            (0, core_1.pixEll)(xs, cx, cy, r, r, '#e8d890');
+    }
+    else if (bId === 3) {
+        (0, core_1.pixEll)(xs, 400, 96, 44, 44, 'rgba(255,120,40,0.18)');
+        (0, core_1.pixEll)(xs, 400, 96, 30, 30, 'rgba(255,150,50,0.28)');
+        (0, core_1.pixEll)(xs, 400, 96, 18, 18, core_1.P.org3);
+        (0, core_1.pixEll)(xs, 400, 96, 13, 13, core_1.P.gld3);
+    }
+    else {
+        const sx = bId === 0 ? 372 : 392, sy = bId === 0 ? 150 : 56;
+        for (let k = 0; k < 9; k++) {
+            const a = -0.6 + k * 0.32 + (bId ? 0.3 : 1.0);
+            xs.fillStyle = bId === 0 ? 'rgba(255,230,170,0.09)' : 'rgba(255,255,255,0.07)';
+            xs.beginPath();
+            xs.moveTo(sx, sy);
+            xs.lineTo(sx + M.cos(a) * 420, sy + M.sin(a) * 420);
+            xs.lineTo(sx + M.cos(a + 0.09) * 420, sy + M.sin(a + 0.09) * 420);
+            xs.closePath();
+            xs.fill();
+        }
+        (0, core_1.pixEll)(xs, sx, sy, 40, 40, 'rgba(255,240,190,0.12)');
+        (0, core_1.pixEll)(xs, sx, sy, 30, 30, 'rgba(255,240,190,0.2)');
+        (0, core_1.pixEll)(xs, sx, sy, 21, 21, core_1.P.gld3);
+        (0, core_1.pixEll)(xs, sx, sy, 15, 15, core_1.P.bar3);
+    }
+    /* clouds */
+    const [c0, c1, c2] = CLC[bId];
+    const clFar = (0, core_1.mkCnv)(480, 110), clNear = (0, core_1.mkCnv)(480, 120);
+    const wrapCloud = (cv, cx, cy, r) => { for (const o of [-480, 0, 480])
+        drawHiCloud(cv._g, cx + o, cy, r, c0, c1, c2); };
+    for (const [cx, cy, r] of [[54, 32, 13], [168, 22, 15], [270, 40, 12], [340, 30, 14], [444, 26, 13]])
+        wrapCloud(clFar, cx, cy, r);
+    for (const [cx, cy, r] of [[100, 60, 24], [300, 50, 26], [440, 70, 20], [210, 84, 17]])
+        wrapCloud(clNear, cx, cy, r);
+    /* far mountains */
+    const mnt1 = (0, core_1.mkCnv)(480, 150), x1 = mnt1._g;
+    const m1c = ['#8abcdc', '#a0b8e0', '#5a3c8c', '#4a1a1a'][bId], m1l = ['#aad0ec', '#c8dcf4', '#7a52a8', '#6a2420'][bId];
+    if (bId === 3) {
+        /* Mayon volcano: perfect cone + glowing crater + lava + smoke */
+        for (let xx = 0; xx < 480; xx += 1) {
+            const dx = M.abs(xx - 240), cone = dx < 205 ? 132 * M.pow(1 - dx / 205, 1.55) + 8 : 0, base = 14 + M.sin(xx * TAU / 480 * 3) * 6;
+            const h = M.max(cone, base), top = 150 - h;
+            x1.fillStyle = m1c;
+            x1.fillRect(xx, top, 1, h);
+            if (cone > 40) {
+                if (xx < 240) {
+                    x1.fillStyle = m1l;
+                    x1.fillRect(xx, top, 1, 3);
+                }
+                else {
+                    x1.fillStyle = '#2a0c0c';
+                    x1.fillRect(xx, top + 2, 1, h - 2);
+                }
+            }
+        }
+        rc(x1, 226, 150 - 140, 28, 5, core_1.P.org1);
+        rc(x1, 230, 150 - 142, 20, 4, core_1.P.org2);
+        rc(x1, 234, 150 - 143, 12, 2, core_1.P.gld3);
+        for (const [lx, ll] of [[236, 60], [242, 80], [248, 50], [230, 40], [256, 70]]) {
+            for (let i = 0; i < ll; i++) {
+                x1.fillStyle = i % 4 ? core_1.P.org1 : core_1.P.org2;
+                x1.fillRect(lx + M.round(M.sin(i * 0.2 + lx) * 3 + (lx - 240) * i * 0.012), 12 + i, 2, 1);
+            }
+        }
+        for (let i = 0; i < 9; i++)
+            (0, core_1.pixEll)(x1, 244 + M.sin(i) * 12, 4 - i * 0, 14 - i, 8 - i * 0.4, 'rgba(60,30,30,0.5)');
+    }
+    else {
+        const f1 = ridge(480, 72, [[30, 2, 0.5], [18, 3, 2.2], [9, 6, 1]]);
+        for (let xx = 0; xx < 480; xx++) {
+            const h = f1(xx), top = 150 - h, sl = f1(xx + 3) - f1(xx - 3);
+            x1.fillStyle = m1c;
+            x1.fillRect(xx, top, 1, h);
+            if (sl > 0) {
+                x1.fillStyle = m1l;
+                x1.fillRect(xx, top, 1, 4 + (xx & 1));
+            }
+            if (bId === 1 && h > 84) {
+                const sn = h - 84;
+                x1.fillStyle = core_1.P.sil3;
+                x1.fillRect(xx, top, 1, M.min(sn, 8 + (xx % 3)));
+                if (sl < 0) {
+                    x1.fillStyle = core_1.P.sil1;
+                    x1.fillRect(xx, top + 3, 1, M.min(sn, 6));
+                }
+            }
+        }
+    }
+    /* near mountains */
+    const mnt2 = (0, core_1.mkCnv)(480, 120), x2 = mnt2._g;
+    const m2c = ['#3e8a78', '#4a7a96', '#2c2058', '#2a0e12'][bId], m2l = ['#58a890', '#6a9cb8', '#4a3a84', '#5a1c1c'][bId];
+    const f2 = ridge(480, 52, [[20, 3, 1.3], [11, 5, 0.2], [6, 9, 2]]);
+    for (let xx = 0; xx < 480; xx++) {
+        const h = f2(xx), top = 120 - h, sl = f2(xx + 3) - f2(xx - 3);
+        x2.fillStyle = m2c;
+        x2.fillRect(xx, top, 1, h);
+        if (sl > 0) {
+            x2.fillStyle = m2l;
+            x2.fillRect(xx, top, 1, 3);
+        }
+        if (bId === 3 && h < 40) {
+            x2.fillStyle = (xx & 3) ? core_1.P.org1 : core_1.P.org2;
+            x2.fillRect(xx, 112, 1, 2);
+        }
+    }
+    if (bId !== 3)
+        for (let i = 0; i < 60; i++) {
+            const tx = (rnd() * 480) | 0, ty = 120 - f2(tx);
+            if (bId === 2)
+                continue;
+            (0, core_1.pixTri)(x2, tx, ty + 4, tx - 3, ty + 12, tx + 3, ty + 12, bId === 1 ? '#2a5a4a' : '#2e7a58');
+        }
+    /* hills / terraces */
+    const hl = (0, core_1.mkCnv)(480, 124), xh = hl._g;
+    const hf = ridge(480, 56, [[14, 2, 0.5], [9, 4, 2], [5, 7, 1]]);
+    const hc = [[core_1.P.grn3, core_1.P.grn2, core_1.P.grn1], [core_1.P.grn3, core_1.P.grn2, core_1.P.grn1], ['#2c6a7c', '#1c4a68', '#142c58'], ['#5a1c1c', '#3c1214', '#2a0c10']][bId];
+    for (let xx = 0; xx < 480; xx++) {
+        const h = hf(xx), top = 124 - h;
+        if (bId === 1) {
+            for (let y = top; y < 124; y++) {
+                const band = ((y - top) / 9) | 0, k = (y - top) % 9;
+                xh.fillStyle = k < 2 ? (band & 1 ? '#8cd8f0' : '#a8e868') : k === 8 ? core_1.P.wd1 : (band & 1 ? core_1.P.grn2 : core_1.P.grn1);
+                xh.fillRect(xx, y, 1, 1);
+                if (k === 2 && (xx & 3) === 0) {
+                    xh.fillStyle = core_1.P.grn3;
+                    xh.fillRect(xx, y, 1, 1);
+                }
+            }
+        }
+        else {
+            xh.fillStyle = hc[1];
+            xh.fillRect(xx, top, 1, h);
+            xh.fillStyle = hc[0];
+            xh.fillRect(xx, top, 1, 4);
+            xh.fillStyle = hc[2];
+            xh.fillRect(xx, top + 14 + ((xx >> 3) & 3), 1, h - 14);
+            if (bId === 3 && ((xx + 7) % 53) < 3) {
+                xh.fillStyle = core_1.P.org2;
+                xh.fillRect(xx, top + 6, 1, h - 10);
+            }
+        }
+    }
+    for (let i = 0; i < 26; i++) {
+        const tx = (rnd() * 470 + 5) | 0, ty = 124 - hf(tx);
+        if (bId === 3)
+            continue;
+        (0, core_1.pixEll)(xh, tx, ty + 2, 6, 4, bId === 2 ? '#10204c' : core_1.P.grn0);
+        (0, core_1.pixEll)(xh, tx - 1, ty + 1, 4, 3, bId === 2 ? '#1c3a68' : core_1.P.grn1);
+        if (bId === 2 && i % 3 === 0) {
+            xh.fillStyle = core_1.P.gld3;
+            xh.fillRect(tx, ty + 2, 2, 2);
+        }
+    }
+    /* mid-ground props */
+    const mid = (0, core_1.mkCnv)(640, 150), xd = mid._g;
+    const mf = ridge(640, 30, [[8, 2, 0.2], [5, 5, 1.3]]);
+    const mc = [[core_1.P.grn2, core_1.P.grn1, core_1.P.grn0], ['#58b838', '#2c8a30', core_1.P.grn0], ['#1c3a68', '#142c58', '#0c1c3c'], ['#3c1214', '#2a0c10', '#1a0608']][bId];
+    for (let xx = 0; xx < 640; xx++) {
+        const h = mf(xx), top = 150 - h;
+        xd.fillStyle = mc[1];
+        xd.fillRect(xx, top, 1, h);
+        xd.fillStyle = mc[0];
+        xd.fillRect(xx, top, 1, 3);
+        xd.fillStyle = mc[2];
+        xd.fillRect(xx, top + 12, 1, h - 12);
+    }
+    const props = [
+        [['palm', 60], ['kubo', 160], ['mango', 262], ['bamboo', 330], ['sampayan', 392], ['palm2', 470], ['kubo', 566]],
+        [['pine', 48], ['pine', 92], ['kubo', 178], ['pine', 262], ['sampayan', 326], ['pine', 394], ['pine', 436], ['rock', 486], ['kubo', 566]],
+        [['palm', 60], ['kubo2', 156], ['parol', 220], ['banderitas', 304], ['parol', 390], ['mango2', 452], ['kubo2', 560]],
+        [['pillar', 70], ['deadtree', 150], ['brazier', 216], ['lavarock', 262], ['deadtree', 330], ['pillar', 402], ['crystal', 462], ['brazier', 524], ['deadtree', 590]]
+    ][bId];
+    for (const [k, px] of props)
+        exports.DECOR[k].draw(xd, px, 148);
+    xd.globalCompositeOperation = 'source-atop';
+    xd.fillStyle = ['rgba(180,220,255,0.18)', 'rgba(200,230,255,0.25)', 'rgba(60,40,120,0.2)', 'rgba(120,30,20,0.22)'][bId];
+    xd.fillRect(0, 0, 640, 150);
+    xd.globalCompositeOperation = 'source-over';
+    /* drifting mist band */
+    const mist = (0, core_1.mkCnv)(480, 70), xm = mist._g;
+    const mcol = ['rgba(255,255,255,0.0)', 'rgba(255,255,255,0.28)', 'rgba(150,120,220,0.24)', 'rgba(255,110,50,0.22)'][bId];
+    if (bId)
+        for (let i = 0; i < 11; i++)
+            for (const o of [-480, 0, 480])
+                (0, core_1.pixEll)(xm, i * 44 + 10 + o, 36 + M.sin(i * 1.7) * 14, 46, 8 + (i % 3) * 3, mcol);
+    /* foreground bushes & grass blades */
+    const fg = (0, core_1.mkCnv)(480, 34), xf = fg._g;
+    const fgc = [[core_1.P.grn0, core_1.P.grn1], [core_1.P.grn0, '#2c8a30'], ['#06303a', '#0c4c4c'], ['#1a0608', '#3c1214']][bId];
+    for (let i = 0; i < 16; i++) {
+        const fx = i * 30;
+        (0, core_1.pixEll)(xf, fx + 12, 30, 16, 9, fgc[0]);
+        (0, core_1.pixEll)(xf, fx + 14, 26, 11, 6, fgc[1]);
+        for (let k = 0; k < 6; k++) {
+            xf.fillStyle = fgc[1];
+            xf.fillRect(fx + 4 + k * 4, 18 - ((i + k) % 3) * 2, 1, 8);
+        }
+        if ((i & 3) === 1) {
+            xf.fillStyle = bId === 3 ? core_1.P.org2 : core_1.P.red2;
+            xf.fillRect(fx + 10, 21, 4, 4);
+            xf.fillStyle = core_1.P.gld3;
+            xf.fillRect(fx + 11, 22, 2, 2);
+        }
+        if ((i & 3) === 3 && bId !== 3) {
+            xf.fillStyle = bId === 2 ? core_1.P.pnk : core_1.P.sil3;
+            xf.fillRect(fx + 18, 22, 3, 3);
+        }
+    }
+    return PAR[bId] = { sky, clFar, clNear, mnt1, mnt2, hl, mid, mist, fg, stars };
+}
+/* =====================================================================
+   UNDERGROUND TUNNEL BACKDROPS (SMW-style caverns)
+   ===================================================================== */
+const CAV = {};
+function getCav(v) {
+    if (CAV[v])
+        return CAV[v];
+    const rnd = (0, core_1.rng)(500 + v * 41);
+    const cA = v ? '#050e24' : '#120a1a', cB = v ? '#0e2c4c' : '#2a1a34';
+    const back = (0, core_1.mkCnv)(480, 360), xb = back._g;
+    for (let y = 0; y < 360; y++)
+        (0, core_1.dithRect)(xb, 0, y, 480, 1, cA, cB, M.floor(y / 360 * 12) + 1);
+    for (let i = 0; i < 46; i++)
+        (0, core_1.pixEll)(xb, rnd() * 480, rnd() * 360, 14 + rnd() * 36, 6 + rnd() * 16, 'rgba(255,255,255,0.035)');
+    /* distant stone pillars + arches */
+    const pc = v ? ['#0c2444', '#143a64'] : ['#1c1226', '#2c1e38'];
+    for (let i = 0; i < 6; i++) {
+        const px = 30 + i * 78;
+        xb.fillStyle = pc[0];
+        xb.fillRect(px, 70, 20, 240);
+        xb.fillStyle = pc[1];
+        xb.fillRect(px, 70, 7, 240);
+        xb.fillStyle = pc[0];
+        xb.fillRect(px - 4, 62, 28, 10);
+        xb.fillStyle = pc[1];
+        xb.fillRect(px - 4, 62, 28, 3);
+        if (i < 5) {
+            xb.fillStyle = pc[0];
+            for (let a = 0; a < 40; a++) {
+                const ay = 76 + M.floor(M.sin(a / 40 * M.PI) * 0 + 0);
+                xb.fillRect((px + 20 + a * 1.35) | 0, (70 + ((a - 20) * (a - 20)) / 14 - 8 + ay - 76 + 14) | 0, 2, 14);
+            }
+        }
+    }
+    /* glowing wall crystals / fungi */
+    for (let i = 0; i < 14; i++) {
+        const cx = 20 + rnd() * 440, cy = 100 + rnd() * 160, col = v ? (i & 1 ? core_1.P.blu3 : core_1.P.tel3) : (i & 1 ? core_1.P.pnk : core_1.P.gld2);
+        (0, core_1.pixEll)(xb, cx, cy, 14, 14, v ? 'rgba(90,190,255,0.10)' : 'rgba(255,170,90,0.09)');
+        xb.fillStyle = col;
+        xb.fillRect(cx, cy - 8, 3, 9);
+        xb.fillRect(cx + 3, cy - 5, 3, 6);
+        xb.fillRect(cx - 3, cy - 4, 3, 5);
+        xb.fillStyle = core_1.P.sil3;
+        xb.fillRect(cx, cy - 8, 1, 3);
+    }
+    const mid = (0, core_1.mkCnv)(480, 360), xm = mid._g;
+    const sc = v ? ['#0c2c50', '#1c5080', '#3a86b8'] : ['#24182e', '#43304e', '#6a5276'];
+    for (let i = 0; i < 11; i++) {
+        const sx = 18 + i * 42 + rnd() * 10, len = 26 + rnd() * 54, w = 8 + rnd() * 8;
+        (0, core_1.pixTri)(xm, sx, 0 + len + 1, sx - w - 1, 0, sx + w + 1, 0, core_1.P.ink);
+        (0, core_1.pixTri)(xm, sx, len, sx - w, 0, sx + w, 0, sc[0]);
+        (0, core_1.pixTri)(xm, sx, len - 2, sx - w + 2, 0, sx, 0, sc[1]);
+        (0, core_1.pixTri)(xm, sx - 2, len - 8, sx - w + 3, 0, sx - 2, 0, sc[2]);
+        const gx = 30 + i * 42 + rnd() * 10, gl = 20 + rnd() * 44, gw = 7 + rnd() * 8;
+        (0, core_1.pixTri)(xm, gx, 290 - gl - 1, gx - gw - 1, 291, gx + gw + 1, 291, core_1.P.ink);
+        (0, core_1.pixTri)(xm, gx, 290 - gl, gx - gw, 290, gx + gw, 290, sc[0]);
+        (0, core_1.pixTri)(xm, gx, 290 - gl + 2, gx - gw + 2, 290, gx, 290, sc[1]);
+    }
+    /* hanging vines (earth cave) or icicle-glints (crystal grotto) */
+    for (let i = 0; i < 18; i++) {
+        const vx = 10 + rnd() * 460, vl = 20 + rnd() * 70;
+        for (let y = 40; y < 40 + vl; y++) {
+            xm.fillStyle = v ? core_1.P.tel1 : core_1.P.grn1;
+            xm.fillRect(vx + M.round(M.sin(y * 0.15 + i) * 2), y, 1, 1);
+        }
+        xm.fillStyle = v ? core_1.P.tel3 : core_1.P.grn3;
+        xm.fillRect(vx, 40 + vl, 2, 2);
+    }
+    return CAV[v] = { back, mid };
+}
+
+  };
+  __D['engine'] = function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.createGame = createGame;
+// @ts-nocheck
+const core_1 = require("./core");
+const sprites_1 = require("./sprites");
+const world_1 = require("./world");
+const M = Math, R = Math.random;
+/* ---------- 4 folk-inspired chiptune tracks ---------- */
+const TRACKS = [
+    { t: 104, r: 65.41, sc: [0, 2, 4, 5, 7, 9, 11], ml: '7.9.b-e--d-b.9.7a.c.e-d--c-a.9.7b.d.f-e--d-b.9.7e-d-b-9-7-9-b-..', bs: 'x..x.5.xx..x.45.', k: 'x..x..x.x..x....', h: 'x.xox.x.x.xox.xo' },
+    { t: 98, r: 61.74, sc: [0, 2, 4, 7, 9], ml: '5--79-c--a-9-7-56--8a-d--c-a-8-67--9b-e--d-b-9-7a-9-7-6-5-7-9-..', bs: 'x..x.5.xx..x.43.', k: 'x..x....x..x....', h: 'x.xox.xox.xox.xo' },
+    { t: 112, r: 55.0, sc: [0, 2, 3, 5, 7, 8, 10], ml: '7.b.e...d.b.9...a.c.f...e.c.a...9.b.d...c.a.8...7.9.b-d-e-d-b-..', bs: 'x...5...x...7...', k: 'x.......x..x....', h: 'x...x.o.x...x.o.' },
+    { t: 84, r: 55.0, sc: [0, 1, 3, 5, 7, 8, 10], ml: '7-8-b-e-d-b-8-7-8-a-d-f-e-d-a-8-9-b-e-f-e-b-9-8-7-6-7-8-b-d-e-b-', bs: 'x.xx.b.5x.xx.7.5', k: 'x.x.x.x.x.x.xx..', h: 'xxxxxxxxxxxxxxxx' }
+];
+function createGame(cv, opts = {}) {
+    const g = cv.getContext('2d', { alpha: false });
+    const O = opts.O || { sn: 1 };
+    const TC = opts.TC || { l: 0, r: 0, u: 0, d: 0, b: 0, a: 0, s: 0, x: 0, t: 0, e: 0 };
+    let AC = null;
+    /* ---------- Web Audio ---------- */
+    function au() {
+        if (opts.au)
+            return opts.au();
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C)
+            return;
+        if (!AC) {
+            try {
+                AC = new C();
+            }
+            catch (e) { }
+        }
+        if (AC && AC.state === 'suspended')
+            AC.resume().catch(() => { });
+    }
+    function tone(f, d, type = 'square', v = 0.045, f2) {
+        if (opts.tone)
+            return opts.tone(f, d, type, v, f2);
+        if (!AC || !O.sn)
+            return;
+        const n = AC.currentTime, o = AC.createOscillator(), a = AC.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, n);
+        if (f2)
+            o.frequency.exponentialRampToValueAtTime(M.max(20, f2), n + d);
+        a.gain.setValueAtTime(0.0001, n);
+        a.gain.linearRampToValueAtTime(v, n + 0.005);
+        a.gain.exponentialRampToValueAtTime(0.0001, n + d);
+        o.connect(a);
+        a.connect(AC.destination);
+        o.start(n);
+        o.stop(n + d + 0.02);
+    }
+    function noise(d, v = 0.08) {
+        if (opts.noise)
+            return opts.noise(d, v);
+        if (!AC || !O.sn)
+            return;
+        const n = AC.currentTime, buf = AC.createBuffer(1, (AC.sampleRate * d) | 0, AC.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++)
+            ch[i] = R() * 2 - 1;
+        const s = AC.createBufferSource(), a = AC.createGain();
+        s.buffer = buf;
+        a.gain.setValueAtTime(v, n);
+        a.gain.exponentialRampToValueAtTime(0.0001, n + d);
+        s.connect(a);
+        a.connect(AC.destination);
+        s.start(n);
+    }
+    const buzz = ms => { try {
+        if (navigator.vibrate)
+            navigator.vibrate(ms);
+    }
+    catch (e) { } };
+    const pTone = (f, d, t, v, f2) => { if (O.sn)
+        tone(f, d, t, v, f2); };
+    const pNoise = (d, v) => { if (O.sn)
+        noise(d, v); };
+    const sfxJump = d => pTone(d ? 540 : 340, 0.11, 'triangle', 0.055, d ? 980 : 660);
+    const sfxPipe = () => { pTone(420, 0.07, 'square', 0.04, 220); setTimeout(() => pTone(300, 0.07, 'square', 0.04, 160), 75); setTimeout(() => pTone(210, 0.09, 'square', 0.04, 105), 150); };
+    const sfxCoin = () => pTone(988, 0.055, 'square', 0.04, 1480);
+    const sfxHit = h => { pNoise(h ? 0.16 : 0.09, h ? 0.14 : 0.08); pTone(h ? 130 : 220, 0.1, 'sawtooth', 0.055, 65); };
+    const sfxBayong = () => { pNoise(0.06, 0.07); pTone(260, 0.08, 'triangle', 0.05, 120); };
+    const sfxPower = () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => pTone(f, 0.08, 'square', 0.04), i * 52));
+    const sfxHurt = () => { pNoise(0.14, 0.11); pTone(210, 0.15, 'sawtooth', 0.06, 68); };
+    const sfxWin = () => [523, 659, 784, 1047, 1318].forEach((f, i) => setTimeout(() => pTone(f, 0.13, 'square', 0.05), i * 85));
+    const sfxSplash = () => { pNoise(0.18, 0.1); pTone(300, 0.12, 'sine', 0.05, 120); };
+    const sfxBoom = () => { pNoise(0.35, 0.16); pTone(90, 0.3, 'sawtooth', 0.07, 30); };
+    /* ---------- Save ---------- */
+    const SAVE_KEY = 'sl_save_v46';
+    const SAV = (() => {
+        const d = { v: 46, unlocked: 1, cleared: 0, highScore: 0, coins: 0 };
+        try {
+            const p = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+            if (p && p.v === 46)
+                Object.assign(d, p);
+        }
+        catch (e) { }
+        return d;
+    })();
+    const persist = () => { try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(SAV));
+    }
+    catch (e) { } };
+    /* ---------- Stages ---------- */
+    const STAGES = [
+        { id: 0, code: '1-1', name: 'BARRIO SUNRISE', boss: 'KAPITAN BUWAYA', music: 0, mx: 70, my: 222 },
+        { id: 1, code: '1-2', name: 'CORDILLERA HIGHLANDS', boss: 'HARING TIKBALANG', music: 1, mx: 190, my: 168 },
+        { id: 2, code: '1-3', name: 'FIESTA TWILIGHT', boss: 'GINTONG BAKUNAWA', music: 1, mx: 290, my: 212 },
+        { id: 3, code: '1-4', name: 'MAYON FORTRESS', boss: 'EMPERADOR KAPRE', music: 1, mx: 400, my: 128 }
+    ];
+    function buildTunnel(id, n) {
+        const rows = 15, cols = n === 1 ? 36 : 42;
+        const grid = new Uint8Array(cols * rows);
+        const set = (c, r, v) => { if (c >= 0 && c < cols && r >= 0 && r < rows)
+            grid[r * cols + c] = v; };
+        const fill = (c0, r0, w, h, v) => { for (let r = r0; r < r0 + h; r++)
+            for (let c = c0; c < c0 + w; c++)
+                set(c, r, v); };
+        fill(0, 0, cols, 2, 1);
+        fill(0, 12, cols, 3, 1);
+        fill(0, 0, 1, rows, 1);
+        fill(cols - 1, 0, 1, rows, 1);
+        const items = [], enemies = [], decor = [];
+        const gx = c => c * core_1.TS + 3;
+        let exitC;
+        if (n === 1) {
+            fill(8, 8, 5, 1, 3);
+            set(10, 8, 4);
+            fill(17, 7, 5, 1, 3);
+            set(19, 7, 4);
+            fill(25, 9, 4, 1, 3);
+            exitC = 31;
+            for (let c = 6; c <= 28; c += 2)
+                items.push({ x: gx(c), y: (c > 15 && c < 23 ? 5 : 10) * core_1.TS, t: 'coin', got: 0 });
+            items.push({ x: 10 * core_1.TS, y: 6 * core_1.TS, t: id & 1 ? 'cape' : 'sili', got: 0 });
+            items.push({ x: 26 * core_1.TS, y: 7 * core_1.TS, t: '1up', got: 0 });
+            enemies.push({ type: 'frog', x: 12 * core_1.TS, y: 10 * core_1.TS, vx: -52, hp: 1, dir: -1, home: 12 * core_1.TS, jT: 0.8 });
+            enemies.push({ type: 'beetle', x: 21 * core_1.TS, y: 10 * core_1.TS, vx: -48, hp: 1, dir: -1, home: 21 * core_1.TS });
+            enemies.push({ type: 'bat', x: 16 * core_1.TS, y: 5 * core_1.TS, baseY: 5 * core_1.TS, home: 16 * core_1.TS, hp: 1, dir: 1, ph: 0 });
+            for (const [k, c] of [['mush', 3.5], ['mush2', 9], ['mush', 15], ['mush2', 23.5], ['pcrystal', 28.5], ['mush', 34]])
+                decor.push({ k, x: c * core_1.TS });
+            for (const c of [5, 15, 26])
+                decor.push({ k: 'wtorch', x: c * core_1.TS, y: 8 * core_1.TS });
+        }
+        else {
+            fill(13, 12, 3, 3, 0);
+            fill(13, 13, 3, 2, 7);
+            fill(12, 9, 5, 1, 2);
+            fill(20, 11, 2, 1, 1);
+            fill(22, 10, 2, 1, 1);
+            fill(24, 9, 2, 1, 1);
+            fill(28, 8, 3, 1, 3);
+            set(29, 8, 4);
+            set(9, 8, 4);
+            exitC = 37;
+            for (let c = 4; c <= 8; c++)
+                items.push({ x: gx(c), y: 10 * core_1.TS, t: 'coin', got: 0 });
+            for (let c = 12; c <= 16; c++)
+                items.push({ x: gx(c), y: (c === 14 ? 6 : 7) * core_1.TS, t: 'coin', got: 0 });
+            for (const [c, r] of [[20, 9], [22, 8], [24, 7], [27, 7]])
+                items.push({ x: gx(c), y: r * core_1.TS, t: 'coin', got: 0 });
+            items.push({ x: 14 * core_1.TS, y: 4 * core_1.TS, t: id & 1 ? 'sili' : 'cape', got: 0 });
+            items.push({ x: 25 * core_1.TS, y: 6 * core_1.TS, t: '1up', got: 0 });
+            for (let c = 32; c <= 35; c++)
+                items.push({ x: gx(c), y: 10 * core_1.TS, t: 'coin', got: 0 });
+            enemies.push({ type: 'bat', x: 10 * core_1.TS, y: 5 * core_1.TS, baseY: 5 * core_1.TS, home: 10 * core_1.TS, hp: 1, dir: 1, ph: 0 });
+            enemies.push({ type: 'bat', x: 27 * core_1.TS, y: 6 * core_1.TS, baseY: 6 * core_1.TS, home: 27 * core_1.TS, hp: 1, dir: 1, ph: 2 });
+            enemies.push({ type: 'imp', x: 31 * core_1.TS, y: 10 * core_1.TS, vx: -48, hp: 1, dir: -1, home: 31 * core_1.TS, jT: 1.2 });
+            enemies.push({ type: 'beetle', x: 6 * core_1.TS, y: 10 * core_1.TS, vx: -48, hp: 1, dir: -1, home: 6 * core_1.TS });
+            for (const [k, c] of [['ccrystal', 3], ['mush', 6], ['ccrystal', 11], ['pcrystal', 18], ['mush', 30], ['ccrystal', 33], ['mush2', 40]])
+                decor.push({ k, x: c * core_1.TS });
+            for (const c of [10, 26, 39])
+                decor.push({ k: 'wtorch', x: c * core_1.TS, y: 8 * core_1.TS });
+        }
+        fill(exitC, 10, 2, 2, 8);
+        return {
+            cols, grid, items, enemies, decor, theme: n - 1,
+            exitPipe: { c: exitC, r: 10, h: 2, gold: 1, to: n === 1 ? 1 : 3 },
+            spawn: { x: 3 * core_1.TS, y: 12 * core_1.TS - 36 }
+        };
+    }
+    function buildStage(id) {
+        const cols = 128, rows = 15, grid = new Uint8Array(cols * rows);
+        const setT = (c, r, v) => { if (c >= 0 && c < cols && r >= 0 && r < rows)
+            grid[r * cols + c] = v; };
+        const fill = (c0, r0, w, h, v) => { for (let r = r0; r < r0 + h; r++)
+            for (let c = c0; c < c0 + w; c++)
+                setT(c, r, v); };
+        fill(0, 12, cols, 3, 1);
+        fill(18, 12, 4, 3, 0);
+        fill(18, 13, 4, 2, 7);
+        fill(13, 9, 4, 1, 3);
+        setT(15, 9, 4);
+        fill(27, 9, 5, 1, 2);
+        fill(38, 10, 2, 2, 6);
+        fill(48, 12, 4, 3, 0);
+        fill(48, 13, 4, 2, 7);
+        fill(54, 8, 5, 1, 2);
+        fill(66, 9, 4, 1, 3);
+        setT(67, 9, 4);
+        setT(68, 9, 4);
+        fill(80, 10, 6, 2, 1);
+        fill(92, 8, 5, 1, 2);
+        /* SMW warp pipes: tun = which tunnel it leads to ; back = exit of a tunnel */
+        const pipes = [
+            { c: 24, r: 10, h: 2, gold: 0, tun: 1 },
+            { c: 62, r: 10, h: 3, gold: 1, tun: 0 },
+            { c: 76, r: 10, h: 2, gold: 0, tun: 2 },
+            { c: 98, r: 10, h: 2, gold: 1, tun: 0 }
+        ];
+        pipes[1].r = 9;
+        for (const pp of pipes)
+            fill(pp.c, pp.r, 2, pp.h, 8);
+        const items = [];
+        for (const c of [7, 8, 9, 28, 29, 30, 55, 56, 57, 82, 83, 93, 94])
+            items.push({ x: c * core_1.TS + 3, y: (c > 26 && c < 31 ? 7 : c > 53 && c < 59 ? 6 : c > 91 ? 6 : 10) * core_1.TS, t: 'coin', got: 0 });
+        items.push({ x: 15 * core_1.TS, y: 7 * core_1.TS, t: 'sili', got: 0 });
+        items.push({ x: 35 * core_1.TS, y: 10 * core_1.TS, t: 'buddy', got: 0 });
+        items.push({ x: 67 * core_1.TS, y: 7 * core_1.TS, t: 'cape', got: 0 });
+        const enemies = [
+            { type: 'imp', x: 12 * core_1.TS, y: 10 * core_1.TS, vx: -48, hp: 1, dir: -1, home: 12 * core_1.TS, jT: 1.2 },
+            { type: 'beetle', x: 30 * core_1.TS, y: 10 * core_1.TS, vx: -52, hp: 1, dir: -1, home: 30 * core_1.TS },
+            { type: 'chomper', x: 24 * core_1.TS + 6, y: 9 * core_1.TS, vx: 0, hp: 2, dir: -1, home: 24 * core_1.TS, baseY: 9 * core_1.TS, spitT: 1.8 },
+            { type: 'frog', x: 45 * core_1.TS, y: 10 * core_1.TS, vx: -54, hp: 1, dir: -1, home: 45 * core_1.TS, jT: 0.9 },
+            { type: 'golem', x: 58 * core_1.TS, y: 10 * core_1.TS, vx: -32, hp: 3, dir: -1, home: 58 * core_1.TS },
+            { type: 'beetle', x: 70 * core_1.TS, y: 10 * core_1.TS, vx: -56, hp: 1, dir: -1, home: 70 * core_1.TS },
+            { type: 'frog', x: 88 * core_1.TS, y: 10 * core_1.TS, vx: -58, hp: 1, dir: -1, home: 88 * core_1.TS, jT: 1.0 },
+            { type: 'imp', x: 96 * core_1.TS, y: 6 * core_1.TS, vx: -52, hp: 1, dir: -1, home: 94 * core_1.TS, jT: 1.0 }
+        ];
+        if (id >= 1) {
+            enemies.push({ type: 'chomper', x: 76 * core_1.TS + 6, y: 9 * core_1.TS, vx: 0, hp: 2, dir: -1, home: 76 * core_1.TS, baseY: 9 * core_1.TS, spitT: 2.4 });
+            enemies.push({ type: 'bat', x: 40 * core_1.TS, y: 6 * core_1.TS, baseY: 6 * core_1.TS, home: 40 * core_1.TS, hp: 1, dir: 1, ph: 0 });
+            enemies.push({ type: 'bat', x: 84 * core_1.TS, y: 5 * core_1.TS, baseY: 5 * core_1.TS, home: 84 * core_1.TS, hp: 1, dir: 1, ph: 1.5 });
+        }
+        if (id >= 2) {
+            enemies.push({ type: 'golem', x: 34 * core_1.TS, y: 10 * core_1.TS, vx: -32, hp: 3, dir: -1, home: 34 * core_1.TS });
+            enemies.push({ type: 'bat', x: 100 * core_1.TS, y: 6 * core_1.TS, baseY: 6 * core_1.TS, home: 100 * core_1.TS, hp: 1, dir: 1, ph: 3 });
+        }
+        return {
+            cfg: STAGES[id], cols, rows, grid, pipes, items, enemies, decor: (0, world_1.buildDecor)(id),
+            tuns: [buildTunnel(id, 1), buildTunnel(id, 2)],
+            cpX: 52 * core_1.TS, cpGot: 0, goalX: 121 * core_1.TS, bossArenaX: 104 * core_1.TS
+        };
+    }
+    /* ---------- Particle / popup / projectile / ambient pools ---------- */
+    const PARTS = Array.from({ length: 170 }, () => ({ on: 0, x: 0, y: 0, vx: 0, vy: 0, t: 0, mt: 1, col: core_1.P.bar3, sz: 3, gr: 300 }));
+    const POPS = Array.from({ length: 14 }, () => ({ on: 0, x: 0, y: 0, t: 0, txt: '', col: core_1.P.gld2 }));
+    const PROJS = Array.from({ length: 20 }, () => ({ on: 0, x: 0, y: 0, vx: 0, vy: 0, fr: 0, fire: 0, t: 0 }));
+    const AMB = Array.from({ length: 34 }, () => ({ k: 0, x: 0, y: 0, vx: 0, vy: 0, ph: 0, d: 0.3, c: 0 }));
+    const spPart = (x, y, vx, vy, col, sz = 3, mt = 0.36, gr = 300) => {
+        for (let i = 0; i < PARTS.length; i++)
+            if (!PARTS[i].on) {
+                const p = PARTS[i];
+                p.on = 1;
+                p.x = x;
+                p.y = y;
+                p.vx = vx;
+                p.vy = vy;
+                p.t = mt;
+                p.mt = mt;
+                p.col = col;
+                p.sz = sz;
+                p.gr = gr;
+                return;
+            }
+    };
+    const spPop = (x, y, txt, col = core_1.P.gld2) => {
+        for (let i = 0; i < POPS.length; i++)
+            if (!POPS[i].on) {
+                Object.assign(POPS[i], { on: 1, x, y, t: 0.8, txt, col });
+                return;
+            }
+    };
+    const spProj = (x, y, vx, vy, fr, fire = 0) => {
+        for (let i = 0; i < PROJS.length; i++)
+            if (!PROJS[i].on) {
+                Object.assign(PROJS[i], { on: 1, x, y, vx, vy, fr, fire, t: 2.2 });
+                return;
+            }
+    };
+    function burst(x, y, cols, n, spd = 140, mt = 0.5) {
+        for (let k = 0; k < n; k++) {
+            const a = R() * 6.283, s = (0.4 + R() * 0.6) * spd;
+            spPart(x, y, M.cos(a) * s, M.sin(a) * s - 40, cols[(R() * cols.length) | 0], 2 + ((R() * 3) | 0), mt * (0.6 + R() * 0.6));
+        }
+    }
+    function initAmb(id, tun) {
+        const rn = (0, core_1.rng)(id * 5 + (tun ? 77 : 3));
+        AMB.forEach((a, i) => {
+            a.k = 0;
+            a.x = rn() * core_1.SW;
+            a.y = 60 + rn() * 220;
+            a.ph = rn() * 6.28;
+            a.c = i;
+            if (tun) {
+                if (i < 18) {
+                    a.k = 8;
+                    a.d = 0.5;
+                    a.vy = -0.1 - rn() * 0.15;
+                    a.vx = (rn() - 0.5) * 0.2;
+                }
+                return;
+            }
+            if (id === 0) {
+                if (i < 5) {
+                    a.k = 1;
+                    a.y = 60 + rn() * 90;
+                    a.vx = -0.5 - rn() * 0.5;
+                    a.d = 0.25;
+                }
+                else if (i < 13) {
+                    a.k = 2;
+                    a.y = 220 + rn() * 60;
+                    a.d = 0.9;
+                }
+            }
+            else if (id === 1) {
+                if (i < 4) {
+                    a.k = 1;
+                    a.y = 60 + rn() * 90;
+                    a.vx = -0.5 - rn() * 0.5;
+                    a.d = 0.25;
+                }
+                else if (i < 18) {
+                    a.k = 3;
+                    a.vx = -0.6 - rn() * 0.5;
+                    a.vy = 0.3 + rn() * 0.3;
+                    a.d = 0.8;
+                }
+            }
+            else if (id === 2) {
+                if (i < 16) {
+                    a.k = 4;
+                    a.y = 170 + rn() * 120;
+                    a.d = 0.85;
+                }
+                else if (i < 22) {
+                    a.k = 5;
+                    a.y = 100 + rn() * 220;
+                    a.vy = -0.18 - rn() * 0.1;
+                    a.vx = 0.08;
+                    a.d = 0.5;
+                }
+            }
+            else {
+                if (i < 20) {
+                    a.k = 6;
+                    a.vy = -0.8 - rn() * 0.9;
+                    a.vx = (rn() - 0.3) * 0.5;
+                    a.d = 0.7;
+                }
+                else if (i < 30) {
+                    a.k = 7;
+                    a.vy = 0.3 + rn() * 0.3;
+                    a.vx = -0.3;
+                    a.d = 0.5;
+                }
+            }
+        });
+    }
+    let ambCam = 0;
+    function stepAmb() {
+        const dc = camX - ambCam;
+        ambCam = camX;
+        for (const a of AMB) {
+            if (!a.k)
+                continue;
+            a.ph += 0.06;
+            if (a.k === 1) {
+                a.x += a.vx;
+                a.y += M.sin(a.ph * 0.5) * 0.25;
+            }
+            else if (a.k === 2) {
+                a.x += M.sin(a.ph * 0.7) * 0.7;
+                a.y += M.cos(a.ph * 1.1) * 0.5;
+            }
+            else if (a.k === 3) {
+                a.x += a.vx + M.sin(a.ph) * 0.5;
+                a.y += a.vy;
+            }
+            else if (a.k === 4) {
+                a.x += M.sin(a.ph * 0.6) * 0.5;
+                a.y += M.cos(a.ph * 0.8) * 0.4;
+            }
+            else if (a.k === 5) {
+                a.x += a.vx + M.sin(a.ph * 0.4) * 0.2;
+                a.y += a.vy;
+            }
+            else if (a.k === 6) {
+                a.x += a.vx + M.sin(a.ph * 2) * 0.3;
+                a.y += a.vy;
+            }
+            else if (a.k === 7) {
+                a.x += a.vx + M.sin(a.ph) * 0.3;
+                a.y += a.vy;
+            }
+            else {
+                a.x += a.vx + M.sin(a.ph) * 0.15;
+                a.y += a.vy;
+            }
+            a.x -= dc * a.d;
+            if (a.x < -40)
+                a.x += core_1.SW + 80;
+            else if (a.x > core_1.SW + 40)
+                a.x -= core_1.SW + 80;
+            if (a.y < -12)
+                a.y = core_1.SH + 4;
+            else if (a.y > core_1.SH + 12)
+                a.y = 20;
+        }
+    }
+    /* ---------- Runtime state ---------- */
+    let state = 'title', menuI = 0, mapI = 0, pauseI = 0, galTab = 0, tick = 0;
+    let ST = null, PL = null, BUD = null, BOSS = null;
+    let inTun = 0, pipeAnim = null, irisR = 0, camX = 0, hitStop = 0, shakeT = 0, winT = 0, goalTapeY = 8 * core_1.TS, bannerT = 0;
+    const KP = {}, PREV = {}, KMAP = {
+        arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r', arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd',
+        z: 'b', ' ': 'b', j: 'a', x: 'a', k: 'y', c: 'y', e: 'x', shift: 'x', enter: 't', p: 't', escape: 'e'
+    };
+    function poll() {
+        return {
+            l: !!(KP.l || TC.l), r: !!(KP.r || TC.r), u: !!(KP.u || TC.u), d: !!(KP.d || TC.d),
+            b: !!(KP.b || TC.b), a: !!(KP.a || TC.a), y: !!(KP.y || TC.s), x: !!(KP.x || TC.x),
+            t: !!(KP.t || TC.t), e: !!(KP.e || TC.e)
+        };
+    }
+    const curTun = () => ST.tuns[inTun - 1];
+    const curGrid = () => inTun ? curTun().grid : ST.grid;

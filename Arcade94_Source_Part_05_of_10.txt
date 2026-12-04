@@ -1,0 +1,1890 @@
+===== ARCADE94 COMPLETE SOURCE PART 05 OF 10 =====
+ORIGINAL FILE: Arcade_94_v47_Super_Lolo_HD.html
+SOURCE SHA-256: 17f8c708a25f9d1fb2500e3ffc81808e5f0e6f2aae631a46bc080080683347f2
+SOURCE LINES: 6092 TO 7975
+IMPORTANT: KEEP THIS FILE UNCHANGED
+===== SOURCE STARTS ON THE NEXT LINE =====
+    const od = c._g.createImageData(a, b), o = od.data;
+    const hd = hf._g.createImageData(a, b), ho = hd.data;
+    const A = (i, j) => i >= 0 && j >= 0 && i < a && j < b && p[((j * a + i) << 2) + 3] > 110;
+    const dither = opts.dither !== false;
+    const grime = opts.grime || 0;
+
+    for (let j = 0; j < b; j++) {
+      for (let i = 0; i < a; i++) {
+        const k = (j * a + i) << 2;
+        if (A(i, j)) {
+          let rr = p[k], gg = p[k + 1], bb = p[k + 2];
+          if (grime > 0) {
+            const hsh = (((i * 73856093) ^ (j * 19349663)) >>> 0) % 100;
+            if (hsh < grime) { rr *= 0.74; gg *= 0.70; bb *= 0.66; }
+            else if (hsh === 99) { rr = M.min(255, rr * 1.15); gg = M.min(255, gg * 1.12); bb = M.min(255, bb * 1.02); }
+          }
+          o[k] = ps1Ch(rr | 0, i, j, dither); o[k + 1] = ps1Ch(gg | 0, i, j, dither); o[k + 2] = ps1Ch(bb | 0, i, j, dither); o[k + 3] = 255;
+          ho[k] = 255; ho[k + 1] = 247; ho[k + 2] = 173; ho[k + 3] = 255;
+        } else if (A(i + 1, j) || A(i, j + 1) || A(i - 1, j) || A(i, j - 1)) {
+          o[k] = 36; o[k + 1] = 18; o[k + 2] = 4; o[k + 3] = 255;
+          ho[k] = 255; ho[k + 1] = 247; ho[k + 2] = 173; ho[k + 3] = 255;
+        }
+      }
+    }
+    c._g.putImageData(od, 0, 0); hf._g.putImageData(hd, 0, 0);
+    c.lw = a; c.lh = b; c.hit = hf;
+    return c;
+  }
+
+  const bakePS1 = (w, h, fn, gn = 0) => bakeMS1(w, h, fn, { grime: M.round(gn * 50), dither: w >= 32 });
+
+  function ditherBgPS1(c) {
+    const a = c.width, b = c.height, sx = getScratch(a, b);
+    sx.imageSmoothingEnabled = false; sx.drawImage(c, 0, 0);
+    const id = sx.getImageData(0, 0, a, b), p = id.data;
+    for (let j = 0; j < b; j++) {
+      for (let i = 0; i < a; i++) {
+        const k = (j * a + i) << 2;
+        p[k] = ps1Ch(p[k], i, j, true); p[k + 1] = ps1Ch(p[k + 1], i, j, true); p[k + 2] = ps1Ch(p[k + 2], i, j, true);
+      }
+    }
+    const out = cnvGPU(a, b); out._g.putImageData(id, 0, 0);
+    return out;
+  }
+  const inkBg = ditherBgPS1;
+
+  /* --- 4-VARIANT 16x36 WEATHERED STONE & STEEL METAL SLUG GROUND TILESET --- */
+  const TILEC = {};
+  function getStageTiles(st) {
+    if (TILEC[st.id]) return TILEC[st.id];
+    const vars = [];
+    for (let v = 0; v < 4; v++) {
+      const c = cnv(16, 36), x = c.getContext('2d');
+      x.imageSmoothingEnabled = false;
+      const r = st.theme === 'harbor' ? PAL.stone
+              : st.theme === 'frost' || st.theme === 'skyship' ? PAL.steel
+              : st.theme === 'foundry' ? PAL.rust
+              : st.theme === 'desert' ? PAL.khaki
+              : st.theme === 'jungle' ? PAL.olive
+              : st.theme === 'orbital' ? PAL.steel
+              : st.theme === 'heart' ? PAL.crimson
+              : PAL.stone;
+      /* Top sunlit stone/concrete curb with warm espresso ink */
+      x.fillStyle = PAL.ink; x.fillRect(0, 0, 16, 1);
+      x.fillStyle = st.theme === 'frost' ? '#e7f0f5' : st.theme === 'orbital' ? '#7dd3fc' : r[4]; x.fillRect(0, 1, 16, 2);
+      x.fillStyle = r[3]; x.fillRect(0, 3, 16, 3);
+      x.fillStyle = r[2]; x.fillRect(0, 6, 16, 2);
+      x.fillStyle = PAL.ink; x.fillRect(0, 8, 16, 1);
+      /* Weathered masonry / deck courses */
+      x.fillStyle = r[2]; x.fillRect(0, 9, 16, 12);
+      x.fillStyle = r[1]; x.fillRect(0, 21, 16, 15);
+      /* Stone block joints & highlights */
+      x.fillStyle = PAL.ink; x.fillRect(0, 1, 1, 7); x.fillRect(8, 9, 1, 12); x.fillRect(0, 21, 16, 1); x.fillRect(4, 22, 1, 14);
+      x.fillStyle = r[4]; x.fillRect(1, 1, 4, 1); x.fillRect(9, 10, 5, 1);
+      x.fillStyle = r[3]; x.fillRect(1, 10, 6, 3); x.fillRect(5, 23, 8, 3);
+      if (v === 1) { /* Moss tufts & weathered cracks like 1000041933.png */
+        x.fillStyle = st.theme === 'frost' ? '#8a9899' : '#566451'; x.fillRect(2, 6, 5, 3); x.fillRect(4, 9, 3, 2);
+        x.fillStyle = st.theme === 'frost' ? '#dfd6a3' : '#7f994a'; x.fillRect(3, 6, 3, 1);
+      } else if (v === 2) { /* Jagged surface crack + rust bolt */
+        x.fillStyle = PAL.ink; x.fillRect(3, 11, 3, 1); x.fillRect(5, 12, 3, 1); x.fillRect(7, 13, 2, 3);
+        x.fillStyle = PAL.rust[2]; x.fillRect(11, 14, 3, 3);
+      } else if (v === 3) { /* Warm rusted iron grate / caution stripe */
+        x.fillStyle = PAL.rust[3]; x.fillRect(2, 3, 5, 2); x.fillRect(10, 3, 4, 2);
+        x.fillStyle = PAL.ink; x.fillRect(7, 3, 3, 2);
+        x.fillStyle = st.theme === 'foundry' ? '#f7ad29' : PAL.rust[1]; x.fillRect(2, 13, 11, 4);
+        x.fillStyle = PAL.ink; x.fillRect(4, 14, 2, 2); x.fillRect(8, 14, 2, 2);
+      }
+      vars.push(ditherBgPS1(c));
+    }
+    return TILEC[st.id] = vars;
+  }
+
+  function drawGrit(st, cx) {
+    const tiles = getStageTiles(st);
+    const startTile = M.floor(cx / 16) - 1;
+    const count = M.ceil(MW / 16) + 3;
+    for (let i = 0; i < count; i++) {
+      const ti = startTile + i;
+      const v = ((ti * 2654435761) >>> 0) & 3;
+      g.drawImage(tiles[v], (ti * 16 - cx) | 0, st.groundY);
+    }
+  }
+
+  /* --- MULTI-FRAME METAL SLUG PIXEL EXPLOSIONS (10 FRAMES x 3 SIZE TIERS) --- */
+  function getBoomFrame(sizeTier, frameIdx) {
+    const key = `bm_${sizeTier}_${frameIdx}`;
+    if (SPR[key]) return SPR[key];
+    const sz = sizeTier === 2 ? 56 : sizeTier === 1 ? 40 : 24;
+    const total = 10, f = M.max(0, M.min(total - 1, frameIdx));
+    return SPR[key] = bakeMS1(sz, sz, x => {
+      const cx = sz >> 1, cy = sz >> 1, maxR = (sz >> 1) - 3;
+      if (f === 0) {
+        /* Frame 0: crisp white impact core for zero-anticipation arcade punch */
+        ell(x, cx, cy, maxR * 0.74, maxR * 0.74, '#fff7ad');
+        ell(x, cx, cy, maxR * 0.56, maxR * 0.56, '#ffffff');
+        return;
+      }
+      const prog = f / (total - 1), lift = prog * maxR * 0.34;
+      const lobes = 7, spread = maxR * (0.26 + prog * 0.44);
+      const smokePhase = f >= 6;
+      const outerC = smokePhase ? PAL.fire[1] : f >= 4 ? PAL.fire[2] : PAL.fire[3];
+      const midC   = smokePhase ? '#526373'   : f >= 4 ? PAL.fire[3] : PAL.fire[4];
+      for (let k = 0; k < lobes; k++) {
+        const a = (k / lobes) * 6.2832 + sizeTier * 1.1 + f * 0.14;
+        const rad = maxR * (0.48 - prog * 0.24) * (0.78 + ((k * 3) % 3) * 0.14);
+        if (rad < 2) continue;
+        const lx = cx + M.cos(a) * spread, ly = cy + M.sin(a) * spread * 0.88 - lift;
+        ell(x, lx, ly, rad, rad, outerC);
+        ell(x, lx - 1, ly - 1, rad * 0.68, rad * 0.68, midC);
+      }
+      if (!smokePhase) {
+        const coreR = maxR * M.max(0.12, 0.54 - prog * 0.62);
+        ell(x, cx, cy - lift * 0.6, coreR * 1.15, coreR * 1.15, PAL.fire[5]);
+        ell(x, cx - 1, cy - lift * 0.6 - 1, coreR * 0.62, coreR * 0.62, '#ffffff');
+      } else if (f < 9) {
+        /* Detached rising smoke wisps on closing frames */
+        for (let k = 0; k < 4; k++) {
+          const a = k * 1.57 + f * 0.35;
+          ell(x, cx + M.cos(a) * maxR * 0.72, cy + M.sin(a) * maxR * 0.6 - lift * 1.2, 2.2, 2.2, PAL.fire[1]);
+        }
+      }
+    }, { dither: true, selout: false });
+  }
+
+  function fireball(pt, cx, a) {
+    const tier = pt.sz >= 36 ? 2 : pt.sz >= 22 ? 1 : 0;
+    const f = M.min(9, M.floor((1 - a) * 10));
+    const sp = getBoomFrame(tier, f);
+    drPS1(sp, (pt.x - cx - sp.lw / 2) | 0, (pt.y - sp.lh / 2) | 0);
+  }
+
+  /* ===== NATIVE 320x240 PS1 DISPLAY, ATMOSPHERE & FOREGROUND ===== */
+  const FOGC = { harbor: '255,170,90', neon: '176,70,255', foundry: '255,110,30', frost: '190,225,255', storm: '96,140,215', heart: '255,64,84', desert: '245,180,95', jungle: '110,210,145', skyship: '255,155,110', orbital: '90,150,255' };
+  const GRADE = { harbor: '#ff9a4a', neon: '#a855f7', foundry: '#ff6a1a', frost: '#7dc3ff', storm: '#4f7cff', heart: '#ff3b55', desert: '#f59e0b', jungle: '#22c55e', skyship: '#fb923c', orbital: '#38bdf8' };
+  let RK = 1, ps1PostOn = 0;
+
+  function sizeCanvas() {
+    RK = 1;
+    cv.width = MW;
+    cv.height = MH;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.imageSmoothingEnabled = false;
+  }
+  function adaptScale() { /* Fixed native 320x240 framebuffer */ }
+
+  /* Horizon haze + PS1 Mode-3 additive shafts + burning wreckage smoke */
+  const _MF_HAZE = {};
+  function getHazeStrip(theme) {
+    if (_MF_HAZE[theme]) return _MF_HAZE[theme];
+    const c = cnvGPU(1, 68), x = c._g, f = FOGC[theme] || '180,200,255';
+    const hz = x.createLinearGradient(0, 0, 0, 68);
+    hz.addColorStop(0, `rgba(${f},0)`); hz.addColorStop(1, `rgba(${f},0.18)`);
+    x.fillStyle = hz; x.fillRect(0, 0, 1, 68);
+    return _MF_HAZE[theme] = c;
+  }
+  function drawAtmos(st, camX, t) {
+    const gy = st.groundY, mv = SAV.set.redMotion ? 0 : t;
+    g.drawImage(getHazeStrip(st.theme), 0, gy - 68, MW, 68);
+    if (!SAV.set.bgDetail) return;
+    if (st.theme === 'harbor' || st.theme === 'foundry' || st.theme === 'frost' || st.theme === 'desert' || st.theme === 'jungle' || st.theme === 'skyship') {
+      /* PS1 Mode-3 atmospheric light shafts */
+      g.save(); g.globalCompositeOperation = 'lighter';
+      g.fillStyle = st.theme === 'foundry' ? 'rgba(249,115,22,0.09)'
+                  : st.theme === 'frost'   ? 'rgba(186,230,253,0.07)'
+                  : st.theme === 'jungle'  ? 'rgba(134,239,172,0.08)'
+                  : st.theme === 'desert'  ? 'rgba(253,224,71,0.08)'
+                  : 'rgba(255,210,120,0.08)';
+      for (let i = 0; i < 3; i++) {
+        const sx = (((i * 124 - camX * 0.14) % 372) + 372) % 372 - 36;
+        poly(g, [[sx, 0], [sx + 30, 0], [sx - 18, gy], [sx - 48, gy]], g.fillStyle);
+      }
+      g.restore();
+    }
+    if (st.theme !== 'frost' && st.theme !== 'storm' && st.theme !== 'jungle' && st.theme !== 'orbital') {
+      const P = 240;
+      for (let i = 0; i < 3; i++) {
+        const bx = ((i * 130 - camX * 0.18) % P + P) % P - 20;
+        for (let k = 0; k < 5; k++) {
+          const ph = (mv * 0.18 + k / 5 + i * 0.31) % 1;
+          const yy = (gy - 18 - ph * 92) | 0, rr = (4 + ph * 9) | 0;
+          const xx = (bx + M.sin(ph * 5 + i) * 5 + ph * 14) | 0;
+          g.fillStyle = `rgba(22,18,24,${0.26 * (1 - ph)})`;
+          g.fillRect(xx - rr, yy - (rr >> 1), rr * 2, rr);
+        }
+      }
+    }
+  }
+
+  /* Near foreground (parallax 1.38x): biome-matched silhouettes, overhead cables/trusses & bottom battle rubble */
+  function drawFore(st, camX, t) {
+    if (!SAV.set.bgDetail) return;
+    const th = st.theme, mv = SAV.set.redMotion ? 0 : t, S = 180, off = -((camX * 1.38) % S + S) % S;
+    g.save();
+    for (let x = off - S; x < MW + S; x += S) {
+      const ix = x | 0, k = (((x + camX * 1.38) / S) | 0) & 3, sw = M.sin(mv * 0.8 + k) * 1.2;
+      if (th === 'frost') {
+        g.fillStyle = '#241201';
+        for (let i = 0; i < 4; i++) {
+          const cx0 = ix + 14 + i * 40 + k * 5, ih = 7 + ((i * 7 + k * 3) % 5) * 3;
+          g.fillRect(cx0 - 3, 0, 6, (ih >> 1) + 1);
+          g.fillStyle = '#dee7ef'; g.fillRect(cx0 - 2, 0, 4, ih >> 1);
+          g.fillStyle = '#7dd3fc'; g.fillRect(cx0 - 1, ih >> 1, 2, ih >> 1);
+          g.fillStyle = '#241201';
+        }
+        /* Foreground snowdrifts */
+        g.fillStyle = '#1b2b3b'; g.fillRect(ix + 16, MH - 7 - k, 32, 8 + k);
+        g.fillStyle = '#cbd5e1'; g.fillRect(ix + 18, MH - 7 - k, 28, 2);
+      } else if (th === 'jungle') {
+        /* Hanging jungle canopy vines & mossy foreground stones */
+        g.fillStyle = '#0f2916'; g.fillRect(ix, 0, S, 4);
+        for (let i = 0; i < 4; i++) {
+          const vx = ix + 18 + i * 44 + k * 4, vh = 14 + ((i * 5 + k * 3) % 4) * 5;
+          g.fillStyle = '#14532d'; g.fillRect(vx + (sw * 0.5 | 0), 3, 2, vh);
+          g.fillStyle = '#4ade80'; g.fillRect(vx - 1 + (sw * 0.5 | 0), 6 + (vh >> 1), 4, 2);
+        }
+        g.fillStyle = '#0d2614'; g.fillRect(ix + 14, MH - 7 - k, 32, 8 + k);
+        g.fillStyle = '#4d7c3f'; g.fillRect(ix + 16, MH - 7 - k, 26, 2);
+      } else if (th === 'foundry' || th === 'heart' || th === 'orbital' || th === 'skyship') {
+        /* Overhead steel I-beam / hanging iron chain */
+        g.fillStyle = '#140c10'; g.fillRect(ix, 0, S, 4);
+        g.fillStyle = th === 'heart' ? '#4a1822' : '#4a2a1c'; g.fillRect(ix, 4, S, 2);
+        const chX = ix + 48 + k * 14;
+        for (let cy = 6; cy < 22 + k * 4; cy += 4) {
+          g.fillStyle = '#0c080a'; g.fillRect(chX + (sw * 0.4 | 0), cy, 3, 3);
+        }
+        if (th === 'heart') {
+          g.globalCompositeOperation = 'lighter';
+          g.fillStyle = 'rgba(255,64,84,0.45)'; g.fillRect(ix + 84, 2, 16, 2);
+          g.globalCompositeOperation = 'source-over';
+        }
+        g.fillStyle = '#09070c';
+        g.fillRect(ix + 14, MH - 7 - k, 28, 8 + k);
+        g.fillRect(ix + 54, MH - 5, 22, 6);
+      } else {
+        /* Overhead sagged utility/harbor cables + neon conduit accents */
+        g.strokeStyle = 'rgba(12,10,16,0.72)'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(ix, -2); g.quadraticCurveTo(ix + 46 + sw, 11 + k, ix + 96, -2); g.stroke();
+        g.lineWidth = 1;
+        g.beginPath(); g.moveTo(ix + 24, -1); g.quadraticCurveTo(ix + 74 - sw, 8 + k, ix + 132, -1); g.stroke();
+        if (th === 'neon') {
+          g.globalCompositeOperation = 'lighter';
+          g.fillStyle = k & 1 ? 'rgba(56,189,248,0.52)' : 'rgba(244,114,182,0.48)';
+          g.fillRect(ix + 38, 7 + k, 14, 2);
+          g.globalCompositeOperation = 'source-over';
+        }
+        /* Foreground masonry rubble / dock bollards */
+        g.fillStyle = '#0b0c12';
+        g.fillRect(ix + 20, MH - 6 - k, 24, 7 + k);
+        g.fillRect(ix + 48, MH - 9 - k, 28, 10 + k);
+        g.fillRect(ix + 80, MH - 4, 20, 5);
+        g.fillStyle = th === 'harbor' ? '#3a3426' : '#1e293b';
+        g.fillRect(ix + 22, MH - 6 - k, 18, 2);
+        g.fillRect(ix + 50, MH - 9 - k, 22, 2);
+      }
+    }
+    g.restore();
+  }
+
+  /* Non-destructive 240p CRT scanlines via CSS overlay + optional live RGB555 pass */
+  function postFx() {
+    if (!ps1PostOn || !SAV.set.particles) return;
+    const id = g.getImageData(0, 0, MW, MH), p = id.data;
+    for (let y = 0; y < MH; y++) {
+      const row = (y & 3) << 2;
+      for (let x = 0; x < MW; x++) {
+        const d = PS1_DITHER[row | (x & 3)];
+        const k = (y * MW + x) << 2;
+        let r = p[k] + d, gr = p[k + 1] + d, bl = p[k + 2] + d;
+        r  = r  < 0 ? 0 : r  > 255 ? 255 : r;
+        gr = gr < 0 ? 0 : gr > 255 ? 255 : gr;
+        bl = bl < 0 ? 0 : bl > 255 ? 255 : bl;
+        const r5 = r >> 3, g5 = gr >> 3, b5 = bl >> 3;
+        p[k]     = (r5 << 3) | (r5 >> 2);
+        p[k + 1] = (g5 << 3) | (g5 >> 2);
+        p[k + 2] = (b5 << 3) | (b5 >> 2);
+      }
+    }
+    g.putImageData(id, 0, 0);
+  }
+
+  function drPS1(sp, x, y, w, h) {
+    g.imageSmoothingEnabled = false;
+    g.drawImage(sp, x | 0, y | 0, (w != null ? w : sp.lw) | 0, (h != null ? h : sp.lh) | 0);
+  }
+
+  /* --- HAND-CRAFTED METAL SLUG OPERATIVES (4 UNIQUE SILHOUETTES, 8-FRAME RUN, 6 WEAPONS) --- */
+  const OP_PAL = [
+    /* 0: REX "IRON" VALOR — Marco-style Assault Hero (spiky gold hair, whipping headband, bandolier, red vest) */
+    [
+      { hair:['#734318','#d69a2c','#ffe780'], band:['#9ca396','#ffffff','#fff7ad'], skin:['#9e5b2e','#e3a362','#ffe4ad'],
+        vest:['#5e1410','#a3221a','#e0432c','#f78a52'], shirt:['#a69c70','#dfd6a3','#ffffff'],
+        pants:['#5e563c','#9c9268','#dfd6a3'], pack:['#323d1e','#5b6b3a','#8fa362'], boot:['#382010','#6b3e1e','#a86b38'], acc:'#f7bd39' },
+      { hair:['#734318','#d69a2c','#ffe780'], band:['#a67318','#f7bd39','#fff7ad'], skin:['#9e5b2e','#e3a362','#ffe4ad'],
+        vest:['#592d0c','#a35a14','#e89624','#ffd06b'], shirt:['#495a33','#7f994a','#c9d483'],
+        pants:['#323d1e','#5b6b3a','#8fa362'], pack:['#3b3626','#6e6647','#a69c70'], boot:['#261810','#543622','#8c5d38'], acc:'#38bdf8' }
+    ],
+    /* 1: NOVA "GHOST" REYES — Agile Recon Scout (swept chestnut hair, cyan visor, flowing scarf, blink thrusters) */
+    [
+      { hair:['#4a2510','#8c4b1e','#c97c3a'], band:['#0369a1','#38bdf8','#e0f2fe'], skin:['#8c5228','#d69254','#f7cfa0'],
+        vest:['#182738','#284566','#426d99','#7ab2e0'], shirt:['#1e293b','#334155','#64748b'],
+        pants:['#1e293b','#394b63','#647d99'], pack:['#1e293b','#475569','#94a3b8'], boot:['#161e2b','#334155','#64748b'], acc:'#ef4444' },
+      { hair:['#4a2510','#8c4b1e','#c97c3a'], band:['#9d174d','#f472b6','#fce7f3'], skin:['#8c5228','#d69254','#f7cfa0'],
+        vest:['#164e63','#0891b2','#22d3ee','#a5f3fc'], shirt:['#1e293b','#334155','#64748b'],
+        pants:['#312e4a','#4f4a73','#7d76a8'], pack:['#1e293b','#475569','#94a3b8'], boot:['#161e2b','#334155','#64748b'], acc:'#fde047' }
+    ],
+    /* 2: BRICK "BASTION" COLE — Heavy Exo-Commando (steel helmet, gold visor, bulky pauldrons, twin exo-tanks) */
+    [
+      { hair:['#2a331d','#4f6134','#849e4f'], band:['#b87618','#f7bd39','#fff7ad'], skin:['#63381b','#a36434','#d6965c'],
+        vest:['#26301b','#495a33','#738c46','#a9c26b'], shirt:['#31383c','#546166','#8a9899'],
+        pants:['#3b3626','#6e6647','#a69c70'], pack:['#31383c','#5c6970','#9aa8ad'], boot:['#1f2428','#475259','#829099'], acc:'#f7bd39' },
+      { hair:['#31383c','#64748b','#cbd5e1'], band:['#991b1b','#ef4444','#fecaca'], skin:['#63381b','#a36434','#d6965c'],
+        vest:['#4a300c','#8c5e14','#d49a2a','#fae078'], shirt:['#1e293b','#334155','#64748b'],
+        pants:['#26301b','#495a33','#7f994a'], pack:['#422006','#854d0e','#ca8a04'], boot:['#1f2428','#475259','#829099'], acc:'#ef4444' }
+    ],
+    /* 3: KIRA "SPARK" TANAKA — Combat Engineer (bob hair + bouncy ponytail, aviator goggles, ochre jacket, radio pack) */
+    [
+      { hair:['#241612','#4f3326','#825842'], band:['#1d4ed8','#38bdf8','#e0f2fe'], skin:['#9e6238','#e3a974','#ffe7bd'],
+        vest:['#6e4912','#bd8622','#f7c443','#fff099'], shirt:['#1e293b','#3b4a5e','#64748b'],
+        pants:['#4a4432','#7c7456','#b8ad82'], pack:['#31383c','#58666e','#94a3ad'], boot:['#422512','#7a4724','#b87542'], acc:'#38bdf8' },
+      { hair:['#241612','#4f3326','#825842'], band:['#0f766e','#2dd4bf','#ccfbf1'], skin:['#9e6238','#e3a974','#ffe7bd'],
+        vest:['#50132b','#9d174d','#ec4899','#fbcfe8'], shirt:['#1e1b4b','#312e81','#6366f1'],
+        pants:['#31383c','#546166','#8a9899'], pack:['#31383c','#58666e','#94a3ad'], boot:['#261810','#543622','#8c5d38'], acc:'#fde047' }
+    ]
+  ];
+
+  /* 8-Frame Anatomical Metal Slug Running Legs + Idle / Skid / Crouch / Jump / Fall / Land */
+  function getLegsSp(cid, pIdx, pose) {
+    const key = `mlg2_${cid}_${pIdx}_${pose}`;
+    if (SPR[key]) return SPR[key];
+    const pal = OP_PAL[cid][pIdx ? 1 : 0];
+    const hvy = cid === 2 ? 1 : 0;
+    const shortLeg = cid === 0;
+    return SPR[key] = bakeMS1(28, 12, x => {
+      const px = (u, v, w, h, c) => { x.fillStyle = c; x.fillRect(u | 0, v | 0, w | 0, h | 0); };
+      /* Helper: draw articulated 2-segment leg (hip -> knee -> ankle + shaped combat boot) */
+      const drawLeg = (hx, hy, kx, ky, ax, ay, toeUp, front) => {
+        const pCol = front ? pal.pants[2] : pal.pants[0];
+        const pMid = front ? pal.pants[1] : pal.pants[0];
+        const bCol = front ? pal.boot[1] : pal.boot[0];
+        const bHi  = front ? pal.boot[2] : pal.boot[1];
+        const thW  = 4 + hvy;
+        /* Thigh (interpolated 3 steps for chunky organic curve) */
+        for (let s = 0; s <= 3; s++) {
+          const t = s / 3, ux = hx + (kx - hx) * t, uy = hy + (ky - hy) * t;
+          px(ux - 1, uy, thW, 3, s < 2 ? pCol : pMid);
+          if (front && s < 2) px(ux, uy, 2, 1, pal.pants[2]);
+        }
+        /* Knee pad / Rex's bare knee */
+        if (shortLeg) {
+          px(kx - 1, ky, 3, 2, front ? pal.skin[1] : pal.skin[0]);
+        } else if (cid === 2) {
+          px(kx - 1, ky, 4, 3, front ? pal.shirt[2] : pal.shirt[0]);
+        } else if (cid === 1 && front) {
+          px(kx - 1, ky - 1, 4, 1, pal.band[1]); /* Nova thigh strap */
+        }
+        /* Shin (knee -> ankle) */
+        for (let s = 0; s <= 2; s++) {
+          const t = s / 2, ux = kx + (ax - kx) * t, uy = ky + (ay - ky) * t;
+          px(ux - 1, uy, 3 + hvy, 3, shortLeg ? (front ? pal.skin[1] : pal.skin[0]) : pMid);
+        }
+        /* Sculpted Combat Boot with sole & toe highlight */
+        const bw = 5 + hvy, by = ay + 1;
+        px(ax - 1, by, bw, 3, bCol);
+        px(ax, by, bw - 2, 1, bHi);
+        if (toeUp > 0) { px(ax + bw - 2, by - 1, 2, 2, bHi); }
+        else if (toeUp < 0) { px(ax - 2, by + 1, 2, 2, bCol); }
+        /* Dark rubber sole tread */
+        px(ax - 1, by + 2, bw + (toeUp > 0 ? 1 : 0), 1, '#241201');
+      };
+
+      /* Pose table: [backKneeX, backKneeY, backAnkX, backAnkY, backToe, frontKneeX, frontKneeY, frontAnkX, frontAnkY, frontToe, hipY] */
+      const P = {
+        id: [11, 5, 10, 8,  0,  16, 5, 17, 8,  0, 1],
+        ld: [10, 6,  9, 8,  0,  17, 6, 18, 8,  0, 2],
+        sk: [15, 6, 18, 8,  1,  19, 5, 22, 8,  1, 2],
+        cr: [ 9, 7,  7, 8, -1,  17, 6, 17, 8,  0, 3],
+        jp: [ 9, 5,  7, 8, -1,  18, 3, 19, 6,  1, 1],
+        fl: [11, 6, 10, 9, -1,  16, 5, 17, 8, -1, 1],
+        /* 8-frame full anatomical Metal Slug sprint cycle (r0..r3 Right lead, r4..r7 Left lead) */
+        r0: [ 9, 5,  5, 8, -1,  18, 5, 21, 8,  1, 1], /* R Contact */
+        r1: [ 8, 6,  5, 7, -1,  17, 6, 19, 8,  0, 2], /* R Down / Squash */
+        r2: [14, 4, 11, 7,  0,  14, 6, 14, 8,  0, 1], /* R Passing */
+        r3: [19, 4, 18, 7,  1,  10, 5,  7, 8, -1, 0], /* R High Drive */
+        r4: [18, 5, 21, 8,  1,   9, 5,  5, 8, -1, 1], /* L Contact (depth swap!) */
+        r5: [17, 6, 19, 8,  0,   8, 6,  5, 7, -1, 2], /* L Down / Squash */
+        r6: [14, 6, 14, 8,  0,  14, 4, 11, 7,  0, 1], /* L Passing */
+        r7: [10, 5,  7, 8, -1,  19, 4, 18, 7,  1, 0]  /* L High Drive */
+      }[pose] || [11, 5, 10, 8, 0, 16, 5, 17, 8, 0, 1];
+
+      const hy = P[10];
+      /* Draw Far Leg first, then Hip/Pelvis Belt, then Near Leg */
+      drawLeg(13, hy + 1, P[0], P[1], P[2], P[3], P[4], false);
+      /* Pelvis shorts/trousers + Tactical utility belt with brass buckle & pouches */
+      px(10 - hvy, hy, 9 + hvy * 2, 4, pal.pants[1]);
+      px(11, hy, 6, 2, pal.pants[2]);
+      px(10 - hvy, hy, 9 + hvy * 2, 2, '#3a2414');
+      px(14, hy, 2, 2, pal.acc); /* Brass belt buckle */
+      px(10, hy, 2, 2, pal.pack[1]); /* Side ammo pouch */
+      drawLeg(14, hy + 1, P[5], P[6], P[7], P[8], P[9], true);
+    }, { dither: false });
+  }
+
+  /* Distinct Character Upper Torso, 1/3-Scale Expressive Head & 4-Frame Flowing Accessories */
+  function getTorsoSp(cid, pIdx, aimIdx, crouch, flow = 0, lean = 0) {
+    const key = `mtr2_${cid}_${pIdx}_${aimIdx}_${crouch ? 1 : 0}_${flow}_${lean}`;
+    if (SPR[key]) return SPR[key];
+    const pal = OP_PAL[cid][pIdx ? 1 : 0];
+    const hvy = cid === 2 ? 1 : 0;
+    const lx = lean ? 1 : 0;
+    const cy = crouch ? 3 : 0;
+    return SPR[key] = bakeMS1(32, 22, x => {
+      const px = (u, v, w, h, c) => { x.fillStyle = c; x.fillRect(u | 0, v | 0, w | 0, h | 0); };
+
+      /* 1. UNIQUE CHARACTER BACKPACK / GEAR (trails slightly behind lean) */
+      const bx = 6 - hvy;
+      if (cid === 0) { /* Rex: Canvas field backpack + rolled sleeping mat + canteen */
+        px(bx, 11 + cy, 6, 8, pal.pack[1]); px(bx + 1, 11 + cy, 3, 5, pal.pack[2]);
+        px(bx, 16 + cy, 6, 3, pal.pack[0]);
+        px(bx, 9 + cy, 5, 3, pal.pants[2]); px(bx + 1, 9 + cy, 3, 1, '#ffffff'); /* Bedroll */
+        px(bx - 1, 14 + cy, 2, 3, pal.acc); /* Canteen clip */
+      } else if (cid === 1) { /* Nova: Compact twin blink-thruster pack */
+        px(bx + 1, 11 + cy, 5, 7, pal.pack[0]); px(bx + 2, 11 + cy, 3, 5, pal.pack[1]);
+        px(bx + 2, 12 + cy, 2, 2, pal.band[1]);
+        if (lean || (flow & 1)) { /* Thruster glow pip */
+          px(bx - 1, 16 + cy, 3, 2, pal.band[1]); px(bx, 16 + cy, 1, 1, '#ffffff');
+        }
+      } else if (cid === 2) { /* Brick: Heavy twin-cylinder armored exo-pack */
+        px(bx - 1, 9 + cy, 7, 10, pal.pack[0]); px(bx, 9 + cy, 5, 8, pal.pack[1]);
+        px(bx + 1, 10 + cy, 2, 6, pal.pack[2]);
+        px(bx, 8 + cy, 4, 2, pal.acc); /* Pressure cap */
+        px(bx - 1, 14 + cy, 6, 1, '#241201');
+      } else { /* Kira: Engineer field radio pack + swaying whip antenna & LED */
+        px(bx + 1, 11 + cy, 5, 8, pal.pack[0]); px(bx + 2, 11 + cy, 3, 6, pal.pack[1]);
+        px(bx + 2, 13 + cy, 2, 2, (flow & 1) ? '#fff7ad' : pal.acc);
+        const antTilt = [-1, 0, 1, 0][flow & 3];
+        px(bx + 2, 7 + cy, 1, 4, pal.pack[2]);
+        px(bx + 2 + antTilt, 3 + cy, 1, 4, pal.pack[2]);
+        px(bx + 2 + antTilt, 2 + cy, 2, 1, pal.acc);
+      }
+
+      /* 2. FLOWING SECONDARY CLOTH / HAIR BEHIND HEAD (4-FRAME WAVE) */
+      const wv = [0, -1, 0, 1][flow & 3], wv2 = [1, 0, -1, 0][flow & 3];
+      if (cid === 0) { /* Rex's iconic 2-tail fluttering bandana */
+        px(7 + lx, 5 + cy + wv, 4, 2, pal.band[1]);
+        px(4 + lx, 6 + cy + wv2, 4, 2, pal.band[0]);
+        px(6 + lx, 7 + cy + wv2, 3, 1, pal.band[1]);
+      } else if (cid === 1) { /* Nova's flowing recon scarf */
+        px(6 + lx, 10 + cy + wv, 6, 3, pal.acc);
+        px(3 + lx, 11 + cy + wv2, 4, 2, pal.acc);
+        px(7 + lx, 10 + cy + wv, 4, 1, '#fda4af');
+      } else if (cid === 3) { /* Kira's bouncy engineer ponytail */
+        px(6 + lx, 5 + cy + wv, 5, 4, pal.hair[1]);
+        px(4 + lx, 7 + cy + wv2, 4, 3, pal.hair[0]);
+        px(7 + lx, 5 + cy + wv, 3, 2, pal.hair[2]);
+        px(10 + lx, 5 + cy, 2, 2, pal.vest[2]); /* Hair tie */
+      }
+
+      /* 3. TORSO, VEST & CHARACTER-SPECIFIC ARMOR / BANDOLIER */
+      const tx = 11 + lx - hvy, tw = 9 + hvy * 2, ty = 11 + cy;
+      px(tx, ty, tw, 9, pal.vest[0]);
+      px(tx + 1, ty, tw - 2, 8, pal.vest[1]);
+      px(tx + 2, ty, tw - 4, 6, pal.vest[2]);
+      px(tx + 2, ty + 1, tw - 5, 2, pal.vest[3]);
+      /* Shirt collar / chest inner detail */
+      px(tx + 3, ty, 4, 2, pal.shirt[1]);
+      if (cid === 0) {
+        /* Rex: Diagonal brass ammo bandolier across vest */
+        px(tx + 1, ty + 1, 2, 2, pal.acc); px(tx + 3, ty + 3, 2, 2, pal.acc); px(tx + 5, ty + 5, 2, 2, pal.acc);
+      } else if (cid === 1) {
+        /* Nova: Sleek diagonal tactical harness + chest comm badge */
+        px(tx + 2, ty + 2, 2, 5, pal.shirt[0]); px(tx + 5, ty + 2, 2, 2, pal.band[1]);
+      } else if (cid === 2) {
+        /* Brick: Heavy riveted pauldrons & hazard-striped chest plate */
+        px(tx - 1, ty, 4, 5, pal.vest[2]); px(tx, ty, 2, 2, pal.vest[3]);
+        px(tx + tw - 3, ty, 4, 5, pal.vest[1]);
+        px(tx + 2, ty + 6, tw - 4, 2, pal.acc);
+        px(tx + 4, ty + 6, 2, 2, '#241201'); px(tx + 7, ty + 6, 2, 2, '#241201');
+      } else {
+        /* Kira: Cropped field jacket pockets + dark tactical tee */
+        px(tx + 3, ty + 2, 3, 6, pal.shirt[0]); px(tx + 4, ty + 2, 2, 4, pal.shirt[1]);
+        px(tx + 1, ty + 5, 2, 3, pal.vest[1]); px(tx + 6, ty + 5, 2, 3, pal.vest[1]);
+      }
+
+      /* 4. EXPRESSIVE 1/3-SCALE METAL SLUG HEAD (DISTINCT HAIR / HELMET / VISOR / GOGGLES) */
+      const hx = 11 + lx, hy = 1 + cy;
+      /* Face shape & warm-to-cool skin shading */
+      px(hx + 1, hy + 3, 8, 7, pal.skin[1]);
+      px(hx + 2, hy + 3, 6, 6, pal.skin[2]);
+      px(hx + 2, hy + 8, 6, 2, pal.skin[0]); /* Chin / jaw contour */
+      px(hx + 8, hy + 6, 2, 2, pal.skin[2]); /* Expressive Metal Slug nose */
+
+      if (cid === 0) {
+        /* Rex: Swept-back spiky blonde hair + crisp headband + determined eyes */
+        px(hx, hy + 1, 9, 3, pal.hair[1]);
+        px(hx - 1, hy + 2, 4, 2, pal.hair[0]);
+        px(hx + 1, hy, 6, 2, pal.hair[2]); px(hx + 7, hy + 1, 3, 2, pal.hair[2]);
+        px(hx, hy + 3, 10, 2, pal.band[1]); px(hx + 2, hy + 3, 6, 1, pal.band[2]);
+        px(hx + 6, hy + 5, 2, 2, '#241201'); px(hx + 6, hy + 5, 1, 1, '#ffffff');
+      } else if (cid === 1) {
+        /* Nova: Swept spiky brown hair + glowing cyan recon visor shades */
+        px(hx, hy + 1, 9, 3, pal.hair[1]); px(hx + 1, hy, 7, 2, pal.hair[2]);
+        px(hx - 1, hy + 2, 3, 3, pal.hair[0]); px(hx + 7, hy + 1, 3, 2, pal.hair[1]);
+        px(hx + 3, hy + 4, 7, 3, pal.band[0]); px(hx + 4, hy + 4, 5, 2, pal.band[1]);
+        px(hx + 5, hy + 4, 2, 1, pal.band[2]);
+        /* Scarf wrapped around neck */
+        px(hx + 1, hy + 9, 8, 2, pal.acc);
+      } else if (cid === 2) {
+        /* Brick: Heavy rounded olive steel combat helmet + armored amber blast visor */
+        px(hx - 1, hy + 1, 11, 5, pal.hair[1]);
+        px(hx, hy, 9, 2, pal.hair[2]);
+        px(hx + 1, hy + 1, 4, 2, '#dfd6a3'); /* Curved helmet sheen */
+        px(hx - 1, hy + 5, 3, 4, pal.hair[0]); /* Cheek armor guard */
+        px(hx + 3, hy + 4, 7, 3, pal.band[0]); px(hx + 4, hy + 4, 6, 2, pal.band[1]);
+        px(hx + 5, hy + 4, 3, 1, pal.band[2]);
+      } else {
+        /* Kira: Dark chestnut bob hair + large cyan aviator goggles on brow + bright eye */
+        px(hx, hy + 1, 9, 4, pal.hair[1]); px(hx + 1, hy, 6, 2, pal.hair[2]);
+        px(hx, hy + 4, 3, 5, pal.hair[0]); /* Side hair lock */
+        px(hx + 2, hy + 2, 8, 3, pal.pack[0]);
+        px(hx + 3, hy + 2, 3, 3, pal.band[1]); px(hx + 4, hy + 2, 1, 1, '#ffffff');
+        px(hx + 7, hy + 2, 3, 3, pal.band[1]); px(hx + 8, hy + 2, 1, 1, '#ffffff');
+        px(hx + 6, hy + 6, 2, 2, '#241201'); px(hx + 6, hy + 6, 1, 1, '#ffffff');
+      }
+
+      /* 5. FRONT SHOULDER & AIMING ARM (positioned to hold the sculpted weapon) */
+      const arm = [[18, 15], [18, 11], [15, 8], [18, 17], [15, 18]][aimIdx] || [18, 15];
+      const shCol = cid === 0 ? pal.skin[2] : pal.vest[2];
+      px(13 + lx, 12 + cy, 4, 4, shCol);
+      px(arm[0] + lx - 2, arm[1] + cy, 4, 3, cid === 2 ? pal.vest[2] : pal.skin[1]);
+      px(arm[0] + lx, arm[1] + cy, 3, 3, cid === 2 ? pal.pack[2] : pal.skin[2]);
+    }, { dither: false });
+  }
+
+  /* 6 Distinct Sculpted Pixel-Art Weapons (with crisp espresso ink & recoil kick) */
+  function getWeaponSp(wId, aimIdx, recoil) {
+    const key = `mwp2_${wId}_${aimIdx}_${recoil}`;
+    if (SPR[key]) return SPR[key];
+    return SPR[key] = bakeMS1(24, 24, x => {
+      const ang = [0, -0.785, -1.571, 0.785, 1.571][aimIdx] || 0;
+      x.save();
+      x.translate(10 - (recoil ? 2 : 0), 12);
+      x.rotate(ang);
+      const px = (u, v, w, h, c) => { x.fillStyle = c; x.fillRect(u | 0, v | 0, w | 0, h | 0); };
+      if (wId === 3) { /* Rocket Launcher: chunky olive tube + flared warhead + rear bell */
+        px(-6, -3, 17, 6, PAL.olive[1]); px(-5, -3, 15, 2, PAL.olive[3]); px(-4, -2, 12, 1, PAL.olive[4]);
+        px(-7, -4, 2, 8, PAL.steel[2]); px(9, -4, 4, 8, PAL.crimson[2]); px(11, -3, 2, 6, PAL.crimson[4]);
+      } else if (wId === 2) { /* Spread Cannon: heavy wide-bore combat shotgun + wood foregrip */
+        px(-5, -2, 15, 5, PAL.steel[1]); px(-4, -2, 13, 2, PAL.steel[3]); px(-3, -2, 10, 1, PAL.steel[4]);
+        px(2, 1, 6, 3, PAL.rust[3]); px(3, 1, 4, 1, PAL.rust[4]);
+        px(9, -3, 4, 6, PAL.steel[2]); px(10, -2, 2, 2, PAL.steel[4]);
+      } else if (wId === 4) { /* Arc Beam: twin-prong Tesla rail emitter + glowing cyan coils */
+        px(-4, -2, 13, 4, PAL.steel[1]); px(-3, -2, 10, 1, PAL.steel[4]);
+        px(4, -3, 8, 2, '#0284c7'); px(4, 1, 8, 2, '#0284c7');
+        px(5, -1, 7, 2, '#bae6fd'); px(9, -1, 3, 2, '#ffffff');
+      } else if (wId === 5) { /* Flame Projector: pressurized red tank + bronze nozzle + pilot flame */
+        px(-5, -3, 14, 5, PAL.rust[1]); px(-4, -3, 12, 2, PAL.rust[3]);
+        px(-1, 1, 6, 3, PAL.crimson[2]); px(0, 1, 4, 1, PAL.crimson[4]);
+        px(8, -2, 4, 4, PAL.gold[2]); px(11, -2, 2, 3, '#fff7ad');
+      } else if (wId === 1) { /* Assault Rifle (H-MG style): ventilated barrel + drum mag */
+        px(-5, -2, 17, 4, PAL.steel[1]); px(-4, -2, 15, 1, PAL.steel[4]);
+        px(1, 2, 5, 4, '#0284c7'); px(2, 2, 3, 2, '#7dd3fc');
+        px(8, -1, 4, 2, PAL.steel[3]); px(11, -2, 2, 4, PAL.steel[4]);
+      } else { /* Standard Pulse Rifle: classic Metal Slug carbine */
+        px(-4, -2, 15, 4, PAL.steel[1]); px(-3, -2, 13, 1, PAL.steel[4]);
+        px(1, 1, 3, 3, PAL.rust[2]); px(6, -1, 5, 2, PAL.steel[3]);
+        px(10, -2, 2, 3, PAL.gold[3]);
+      }
+      x.restore();
+    }, { dither: false });
+  }
+
+  function getMuzzleSp() {
+    if (SPR.muz) return SPR.muz;
+    return SPR.muz = mkPix(MS_MATS.MUZ, { O:'#de5218', Y:'#f7bd39', W:'#ffffff' });
+  }
+
+  function getLampSp() {
+    if (SPR.lamp) return SPR.lamp;
+    return SPR.lamp = mkPix(MS_MATS.LAMP, { K:'#241201', M:'#a39667', m:'#616b64', n:'#312d21' });
+  }
+
+  function getSandbagSp() {
+    if (SPR.sb) return SPR.sb;
+    return SPR.sb = mkPix(MS_MATS.SANDBAG, { K:'#241201', P:'#dfd6a3', p:'#a69c70', q:'#5e563c' });
+  }
+
+  function getGunboatSp() {
+    if (SPR.gbt) return SPR.gbt;
+    return SPR.gbt = mkPix(MS_MATS.GUNBOAT_CABIN, {
+      K:'#241201', P:'#dfd6a3', p:'#a59c6e', q:'#566451', m:'#7e8c91', M:'#dfd6a3', n:'#322e19',
+      d:'#312d21', W:'#ffffff', R:'#bd4826', r:'#7a2414', O:'#de8a42', o:'#dfd6a3'
+    });
+  }
+
+  /* Composite Operative Sprite for Arcade 94 Hub, Character Select, Title Squad & HUD Portrait */
+  function getCharSp(cid, pIdx, pose) {
+    const key = `mch2_${cid}_${pIdx}_${pose}`;
+    if (SPR[key]) return SPR[key];
+    const c = cnv(34, 34), x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
+    const isRun = pose && pose[0] === 'r';
+    const rIdx = isRun ? (parseInt(pose.slice(1), 10) || 0) : 0;
+    const lp = isRun ? ('r' + (rIdx & 7)) : (pose || 'id');
+    const cr = pose === 'cr';
+    const flow = isRun ? (rIdx & 3) : (pose === 'jp' ? 1 : 0);
+    const lean = isRun ? 1 : 0;
+    const bobY = isRun ? [0, 1, 0, -1, 0, 1, 0, -1][rIdx & 7] : 0;
+    x.drawImage(getLegsSp(cid, pIdx, lp), 2, 20);
+    x.drawImage(getTorsoSp(cid, pIdx, 0, cr, flow, lean), 0, (cr ? 4 : 1) + bobY);
+    x.drawImage(getWeaponSp(0, 0, 0), 10 + lean, (cr ? 8 : 5) + bobY);
+    c.lw = 34; c.lh = 34;
+    return SPR[key] = c;
+  }
+
+  /* Split-Body Metal Slug Operative Renderer (8-Frame Fluid Run, Lean, Landing Squash & Dynamic Weapons) */
+  function drawOperativeSplit(w, p, cx) {
+    const px = (p.x - cx) | 0, py = p.y | 0;
+    const footY = py + p.h;
+    const speedAbs = M.abs(p.vx);
+    const running = !p.crouch && p.onG && speedAbs > 10 && !(p.skidT > 0);
+    const step8 = (p.anim | 0) & 7;
+
+    /* Grounded dynamic drop shadow (stretches slightly on stride) */
+    if (p.onG) {
+      const shW = running && (step8 === 0 || step8 === 4) ? p.w + 7 : p.w + 4;
+      g.fillStyle = 'rgba(36,18,1,0.46)';
+      g.fillRect((px + (p.w - shW) / 2) | 0, footY - 1, shW, 3);
+    }
+
+    const aimIdx = p.aimY < 0 ? (p.aimX !== 0 ? 1 : 2) : p.aimY > 0 ? (p.aimX !== 0 ? 3 : 4) : 0;
+    const legPose = p.crouch ? 'cr'
+                  : !p.onG ? (p.vy < 15 ? 'jp' : 'fl')
+                  : p.skidT > 0 ? 'sk'
+                  : p.landT > 0 ? 'ld'
+                  : running ? ('r' + step8) : 'id';
+
+    /* Natural 8-frame vertical stride arc + landing compression + idle breathing */
+    const bobY = running ? [0, 1, 0, -1, 0, 1, 0, -1][step8]
+               : (p.landT > 0 ? 1 : (!p.crouch && p.onG && ((fr >> 4) & 1) ? 1 : 0));
+    const lean = running && speedAbs > 42 ? 1 : 0;
+    const flow = running ? (step8 >> 1) : (!p.onG ? ((fr >> 2) & 3) : ((fr >> 4) & 3));
+    const recoil = p.muzT > 0 ? 1 : 0;
+    const recoilX = recoil ? -2 : 0;
+
+    const lg = getLegsSp(w.ch.id, SAV.palIdx[w.ch.id], legPose);
+    const tr = getTorsoSp(w.ch.id, SAV.palIdx[w.ch.id], aimIdx, p.crouch, flow, lean);
+    const wp = getWeaponSp(p.wpn, aimIdx, recoil);
+    const hitF = p.hurtT > 0;
+    const torsoTop = footY - (p.crouch ? 27 : 31) + bobY;
+
+    g.save();
+    if (p.dir < 0) { g.translate((px + p.w) | 0, 0); g.scale(-1, 1); }
+    const bx = p.dir < 0 ? -9 : px - 9;
+    drPS1(hitF ? lg.hit : lg, bx, footY - 13);
+    drPS1(hitF ? tr.hit : tr, bx - 2 + recoilX, torsoTop);
+    const wpOff = [[9, 4], [9, 1], [5, -4], [9, 7], [5, 8]][aimIdx] || [9, 4];
+    drPS1(hitF ? wp.hit : wp, bx + wpOff[0] + lean, torsoTop + wpOff[1] + (p.crouch ? 3 : 0));
+
+    /* Giant Spiky Golden-White Metal Slug Muzzle Flare */
+    if (p.muzT > 0) {
+      const msp = getMuzzleSp();
+      const mOff = p.crouch ? [28, 12] : [[28, 9], [25, 0], [12, -10], [24, 16], [14, 19]][aimIdx];
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      drPS1(msp, bx + mOff[0] + lean, torsoTop + mOff[1]);
+      g.restore();
+      drPS1(msp, bx + mOff[0] + lean, torsoTop + mOff[1]);
+    }
+    g.restore();
+  }
+
+  /* --- 8 HAND-CRAFTED METAL SLUG ENEMIES (ROUND OLIVE HELMETS, BIG NOSES, NAZCA MECHS) --- */
+  function getEnemySp(type, f) {
+    const key = `men4_${type}_${f}`;
+    if (SPR[key]) return SPR[key];
+    const rebBase = { K:'#241201', G:'#b8c973', g:'#6f8541', d:'#3c4724', S:'#ffe4ad', s:'#e09f5e', c:'#995a2c', P:'#dfd6a3', p:'#9c9268', M:'#dfd6a3', m:'#7e8c91', n:'#3a444a', h:'#8c582b', O:'#de5228', Y:'#fff7ad', B:'#7dd3fc' };
+    if (type === 'rifle') return SPR[key] = mkPix(MS_MATS[f ? 'REB_RIF2' : 'REB_RIF1'], rebBase);
+    if (type === 'gren')  return SPR[key] = mkPix(MS_MATS[f ? 'REB_GRN1' : 'REB_RIF2'], { ...rebBase, G:'#d69a4a', g:'#8c5a24', d:'#4a2c12' });
+    if (type === 'rock')  return SPR[key] = mkPix(MS_MATS.REB_RCK1, { ...rebBase, G:'#d96b43', g:'#8f321e', d:'#4a1810' });
+    if (type === 'shield') return SPR[key] = mkPix(MS_MATS.REB_SHD1, rebBase);
+    return SPR[key] = bakeMS1(34, 34, x => {
+      const px = (u, v, w, h, c) => { x.fillStyle = c; x.fillRect(u | 0, v | 0, w | 0, h | 0); };
+      if (type === 'drone') {
+        ell(x, 17, 14, 11, 6, PAL.steel[1]); ell(x, 16, 12, 9, 4, PAL.steel[3]); ell(x, 15, 11, 5, 2, PAL.steel[4]);
+        px(4, 6, 26, 2, f ? PAL.steel[3] : PAL.steel[4]); px(15, 7, 4, 3, PAL.steel[1]);
+        ell(x, 14, 14, 4, 4, '#241201'); ell(x, 14, 14, 3, 3, f ? '#ff6830' : '#f7ad29'); px(13, 13, 1, 1, '#ffffff');
+        px(12, 20, 10, 3, '#7dd3fc'); px(14, 22, 6, 2, '#fff7ad');
+      } else if (type === 'mine') {
+        ell(x, 17, 19, 8, 6, PAL.stone[1]); ell(x, 16, 17, 6, 4, PAL.stone[3]);
+        ell(x, 17, 16, 3, 2, f ? '#ff6830' : '#f7ad29'); px(16, 15, 1, 1, '#ffffff');
+        const dy = f ? 2 : 0;
+        px(5, 22 + dy, 5, 2, PAL.stone[4]); px(4, 24 + dy, 2, 7, PAL.stone[2]);
+        px(24, 22 - dy, 5, 2, PAL.stone[4]); px(28, 24 - dy, 2, 7, PAL.stone[2]);
+        px(11, 24, 2, 7, PAL.stone[1]); px(21, 24, 2, 7, PAL.stone[1]);
+      } else if (type === 'walker') {
+        const lo = f ? 3 : -2;
+        px(9 + lo, 21, 5, 9, PAL.steel[1]); px(7 + lo, 29, 8, 4, PAL.steel[0]);
+        px(20 - lo, 21, 5, 9, PAL.steel[2]); px(19 - lo, 29, 8, 4, PAL.steel[0]);
+        ell(x, 17, 13, 13, 9, PAL.olive[2]); ell(x, 16, 11, 11, 7, PAL.olive[3]); ell(x, 14, 9, 6, 3, PAL.olive[4]);
+        px(8, 17, 18, 3, PAL.gold[3]); px(10, 17, 3, 3, '#241201'); px(16, 17, 3, 3, '#241201'); px(22, 17, 3, 3, '#241201');
+        px(22, 11, 4, 3, PAL.rust[2]);
+        px(6, 11, 9, 6, '#241201'); px(7, 12, 7, 4, '#de5239'); px(8, 12, 3, 2, '#fff7ad');
+        px(0, 12, 6, 2, PAL.steel[4]); px(0, 15, 6, 2, PAL.steel[2]);
+      } else {
+        px(5, 0, 24, 6, PAL.steel[1]); px(7, 1, 20, 2, PAL.steel[4]);
+        ell(x, 17, 11, 8, 6, PAL.steel[2]); ell(x, 16, 9, 5, 3, PAL.steel[4]);
+        ell(x, 17, 11, 3, 3, f ? '#ff6830' : '#f7ad29'); px(16, 10, 1, 1, '#ffffff');
+        px(15, 16, 4, 6, PAL.steel[0]); px(16, 16, 2, 5, PAL.steel[4]);
+      }
+    }, { dither: false, grime: 5 });
+  }
+
+  /* --- CURVED 3/4 SV-001 STYLE MFX-7 BULLDOG TANK WITH LIVING SUSPENSION --- */
+  function getBulldogParts(treadFrm) {
+    const key = `bd_${treadFrm}`;
+    if (SPR[key]) return SPR[key];
+    const treads = bakeMS1(52, 16, x => {
+      ell(x, 26, 9, 23, 6, PAL.steel[0]);
+      ell(x, 26, 9, 21, 5, PAL.steel[1]);
+      for (let i = 0; i < 6; i++) {
+        const wx = 9 + i * 6.8 + (treadFrm & 1);
+        ell(x, wx, 9, 3, 3, PAL.steel[3]);
+        ell(x, wx, 9, 1.4, 1.4, PAL.steel[0]);
+      }
+      x.fillStyle = PAL.steel[4];
+      for (let i = treadFrm % 4; i < 42; i += 4) { x.fillRect(5 + i, 3, 2, 1); x.fillRect(5 + i, 14, 2, 1); }
+    }, { dither: false });
+    const hull = bakeMS1(52, 26, x => {
+      ell(x, 25, 16, 21, 8, PAL.olive[2]);
+      ell(x, 24, 14, 18, 6, PAL.olive[3]);
+      ell(x, 22, 12, 11, 3, PAL.olive[4]);
+      x.fillStyle = PAL.olive[1]; x.fillRect(6, 17, 38, 5);
+      x.fillStyle = PAL.gold[3];  x.fillRect(8, 19, 24, 2);
+      for (let i = 0; i < 4; i++) { x.fillStyle = PAL.olive[0]; x.fillRect(10 + i * 6, 19, 3, 2); }
+      x.fillStyle = PAL.rust[2];  x.fillRect(12, 16, 4, 2); x.fillRect(30, 17, 5, 2);
+      ell(x, 24, 9, 12, 7, PAL.olive[3]);
+      ell(x, 22, 7, 8, 4, PAL.olive[4]);
+      x.fillStyle = '#38bdf8'; x.fillRect(28, 7, 5, 3); x.fillStyle = '#ffffff'; x.fillRect(29, 7, 2, 1);
+      x.fillStyle = PAL.steel[2]; x.fillRect(16, 1, 9, 3);
+      x.fillStyle = PAL.rust[1]; x.fillRect(4, 10, 4, 7);
+      x.fillStyle = PAL.steel[1]; x.fillRect(34, 8, 15, 5);
+      x.fillStyle = PAL.steel[4]; x.fillRect(35, 8, 13, 2);
+      x.fillStyle = PAL.steel[0]; x.fillRect(47, 7, 3, 7);
+    }, { dither: true, grime: 4 });
+    return SPR[key] = { treads, hull };
+  }
+
+  function drawBulldogLive(w, v, p, cx) {
+    const vx = (v.x - cx) | 0, vy = v.y | 0;
+    const { treads, hull } = getBulldogParts((v.anim | 0) & 3);
+    const recoilX = (p.inVeh && p.muzT > 0) ? -2 : 0;
+    const bounceY = v.onG ? ((M.abs(v.vx) > 4 && ((v.anim | 0) & 1)) ? -1 : 0) : -2;
+    g.fillStyle = 'rgba(10,12,20,0.52)';
+    g.fillRect(vx - 6, vy + v.h - 1, v.w + 12, 4);
+    g.save();
+    if (v.dir < 0) { g.translate((vx + v.w) | 0, 0); g.scale(-1, 1); }
+    const ox = v.dir < 0 ? -10 : vx - 10;
+    drPS1(treads, ox, vy + 7);
+    drPS1(hull, ox + recoilX, vy - 13 + bounceY);
+    if (p.inVeh && (fr % 14 === 0)) spawnPart(v.x + (v.dir > 0 ? 4 : 30), v.y - 2, -v.dir * 18, -22, '#64748b', 3, 0.35, -15);
+    g.restore();
+  }
+
+  /* Hand-Pixeled Scruffy Metal Slug POW Captive Workers */
+  function getWorkerSp(pose) {
+    const key = `mpow_${pose}`;
+    if (SPR[key]) return SPR[key];
+    const mKey = pose === 'bound' ? 'POW_BND' : pose === 'salute' ? 'POW_SAL' : pose === 'r1' ? 'POW_RUN1' : 'POW_RUN2';
+    return SPR[key] = mkPix(MS_MATS[mKey], {
+      K:'#241201', Y:'#f7bd39', y:'#c67318', d:'#4a2b16', S:'#ffe4ad', s:'#e09f5e', c:'#995a2c',
+      W:'#efe7b5', w:'#b8ae84', O:'#de7228', o:'#9c4516', P:'#dfd6a3', p:'#9c9268', B:'#546166', b:'#31383c', h:'#8c582b'
+    });
+  }
+
+  /* Weathered Explosive Red Fuel Drum */
+  function getBarrelSp() {
+    if (SPR.brl) return SPR.brl;
+    return SPR.brl = bakeMS1(16, 20, x => {
+      const px = (u, v, w, h, c) => { x.fillStyle = c; x.fillRect(u | 0, v | 0, w | 0, h | 0); };
+      px(1, 1, 14, 18, PAL.crimson[1]); px(2, 1, 10, 18, PAL.crimson[2]); px(3, 1, 5, 18, PAL.crimson[3]); px(4, 1, 2, 18, PAL.crimson[4]);
+      px(0, 1, 16, 2, PAL.crimson[0]); px(0, 17, 16, 2, PAL.crimson[0]);
+      px(1, 7, 14, 5, PAL.gold[3]); px(2, 7, 6, 2, PAL.gold[4]);
+      px(7, 8, 2, 2, '#101018'); px(7, 11, 2, 1, '#101018');
+      px(10, 14, 3, 2, PAL.rust[1]);
+    }, { dither: false, grime: 4 });
+  }
+
+  /* Stenciled Military Pickup Crates & Medkits */
+  function getPickupSp(k) {
+    const key = `pk_${k}`;
+    if (SPR[key]) return SPR[key];
+    return SPR[key] = bakeMS1(16, 14, x => {
+      const px = (u, v, w, h, c) => { x.fillStyle = c; x.fillRect(u | 0, v | 0, w | 0, h | 0); };
+      if (k === 'hp') {
+        px(1, 1, 14, 12, '#dee7ef'); px(1, 10, 14, 3, '#8c9cb5');
+        px(6, 3, 4, 8, '#de5239'); px(4, 5, 8, 4, '#de5239');
+        px(5, 0, 6, 2, PAL.steel[1]);
+      } else if (k === 'wpn') {
+        px(0, 1, 16, 12, PAL.olive[2]); px(1, 2, 12, 9, PAL.olive[3]); px(1, 2, 12, 2, PAL.olive[4]);
+        px(0, 5, 16, 2, PAL.steel[1]); px(6, 4, 4, 4, PAL.gold[3]);
+      } else if (k === 'gren') {
+        px(1, 1, 14, 12, PAL.rust[2]); px(2, 2, 10, 9, PAL.rust[3]);
+        px(1, 4, 14, 1, PAL.rust[0]); px(1, 9, 14, 1, PAL.rust[0]);
+        px(6, 5, 4, 4, PAL.gold[4]);
+      } else if (k === 'shd') {
+        px(1, 1, 14, 12, PAL.steel[1]); px(2, 2, 12, 10, '#0284c7'); px(4, 3, 8, 4, '#7dd3fc');
+      } else {
+        ell(x, 8, 7, 6, 6, PAL.gold[2]); ell(x, 7, 6, 4, 4, PAL.gold[3]); px(6, 4, 3, 2, PAL.gold[4]);
+      }
+    }, { dither: false });
+  }
+
+  /* 6 Monumental Pre-Rendered PS1 Boss Sprites (Baked at 2x scale!) */
+  function getBossSp(type, phase = 1) {
+    const key = `bs_${type}_${phase}`;
+    if (SPR[key]) return SPR[key];
+    const dims = { crab: [72, 58], riot: [72, 54], titan: [66, 70], gunship: [84, 42], twins: [46, 50], omega: [78, 76], scorpion: [76, 54], wyvern: [84, 44], valkyrie: [74, 58], apex: [82, 78] };
+    const [bw, bh] = dims[type] || [72, 58];
+    return SPR[key] = bakePS1(bw, bh, x => {
+      const P = (pts, k) => poly(x, pts, k), R = (px, py, w, h, k) => { x.fillStyle = k; x.fillRect(px, py, w, h); };
+      const metal = (x0, y0, x1, y1, c0, c1, c2) => {
+        const q = x.createLinearGradient(x0, y0, x1, y1);
+        q.addColorStop(0, c0); q.addColorStop(0.5, c1); q.addColorStop(1, c2);
+        return q;
+      };
+      if (type === 'crab') {
+        /* IRON CRAB: Crimson Harbor Siege Walker */
+        P([[6, 36], [14, 34], [10, 57], [2, 57]], '#334155');
+        P([[58, 34], [66, 36], [70, 57], [62, 57]], '#334155');
+        P([[16, 38], [24, 38], [21, 57], [13, 57]], '#475569');
+        P([[48, 38], [56, 38], [59, 57], [51, 57]], '#475569');
+        const hull = metal(10, 6, 62, 44, '#dc2626', '#7f1d1d', '#2b0909');
+        P([[14, 8], [58, 8], [68, 22], [64, 42], [8, 42], [4, 22]], hull);
+        P([[20, 3], [52, 3], [58, 11], [14, 11]], metal(20, 3, 52, 11, '#94a3b8', '#475569', '#1e293b'));
+        /* Twin Heavy Cannons */
+        P([[0, 17], [16, 16], [16, 23], [0, 22]], metal(0, 16, 0, 23, '#cbd5e1', '#475569', '#0f172a'));
+        P([[0, 26], [14, 25], [14, 31], [0, 30]], metal(0, 25, 0, 31, '#94a3b8', '#334155', '#0f172a'));
+        /* Caution Stripes & Rivets */
+        R(16, 36, 40, 4, '#f59e0b');
+        for (let i = 0; i < 6; i++) R(18 + i * 7, 36, 3, 4, '#0f172a');
+        /* Central Reactor Bay */
+        R(24, 17, 24, 16, '#0f172a');
+      } else if (type === 'riot') {
+        /* RIOT ENGINE: Urban Armored Juggernaut */
+        P([[4, 38], [68, 38], [66, 53], [6, 53]], '#0f172a');
+        for (let i = 0; i < 6; i++) { ell(x, 12 + i * 9.5, 45.5, 4.2, 4.2, '#475569'); ell(x, 12 + i * 9.5, 45.5, 1.8, 1.8, '#0f172a'); }
+        const hull = metal(4, 12, 68, 42, '#3b82f6', '#1e3a8a', '#0f172a');
+        P([[2, 36], [12, 16], [64, 16], [70, 26], [70, 40], [2, 40]], hull);
+        /* Ramming Plow */
+        P([[0, 28], [10, 22], [12, 42], [0, 42]], metal(0, 22, 12, 42, '#e2e8f0', '#64748b', '#1e293b'));
+        /* Top Rotary Turret */
+        P([[22, 4], [52, 4], [56, 16], [18, 16]], metal(20, 4, 52, 16, '#94a3b8', '#334155', '#0f172a'));
+        R(4, 8, 18, 5, '#475569');
+        R(10, 24, 5, 4, '#fde047'); /* headlight */
+        R(52, 20, 14, 14, '#0f172a'); /* rear vent core */
+      } else if (type === 'titan') {
+        /* FURNACE TITAN: Towering Industrial Foundry Mech */
+        P([[10, 48], [24, 48], [22, 69], [6, 69]], '#292524');
+        P([[42, 48], [56, 48], [60, 69], [44, 69]], '#292524');
+        /* Twin Exhaust Smokestacks */
+        R(12, 0, 8, 16, '#44403c'); R(46, 0, 8, 16, '#44403c');
+        R(13, 0, 6, 3, '#f97316'); R(47, 0, 6, 3, '#f97316');
+        const hull = metal(8, 12, 58, 52, '#c2410c', '#7c2d12', '#1c1917');
+        P([[10, 12], [56, 12], [62, 26], [56, 50], [10, 50], [4, 26]], hull);
+        /* Armored Head & Visor */
+        P([[23, 6], [43, 6], [46, 16], [20, 16]], '#44403c');
+        R(24, 10, 18, 3, '#fde047');
+        /* Chest Furnace Grate */
+        R(20, 24, 26, 18, '#0f172a');
+        for (let k = 0; k < 4; k++) R(22 + k * 6, 25, 2, 16, '#44403c');
+      } else if (type === 'gunship') {
+        /* WHITEOUT GUNSHIP: Twin-Turbine Arctic Assault Craft */
+        const hull = metal(4, 8, 80, 36, '#cbd5e1', '#475569', '#0f172a');
+        P([[4, 24], [18, 10], [68, 10], [82, 20], [74, 32], [12, 32]], hull);
+        /* Tinted Glass Cockpit */
+        P([[8, 22], [20, 13], [32, 13], [28, 24]], metal(8, 13, 32, 24, '#bae6fd', '#0284c7', '#082f49'));
+        /* Dorsal Tail & Missile Pods */
+        P([[60, 4], [76, 4], [72, 12], [58, 12]], '#334155');
+        R(32, 28, 22, 8, '#1e293b');
+        /* Exposed Engine Pods (Weak Points) */
+        P([[16, 28], [32, 28], [30, 39], [18, 39]], '#7f1d1d');
+        P([[54, 28], [70, 28], [68, 39], [56, 39]], '#7f1d1d');
+        R(20, 32, 8, 4, '#f97316'); R(58, 32, 8, 4, '#f97316');
+      } else if (type === 'twins') {
+        /* TWIN SENTINEL: Octagonal Storm Citadel Core */
+        const hull = metal(2, 2, 44, 48, '#64748b', '#1e293b', '#020617');
+        P([[12, 2], [34, 2], [44, 14], [44, 36], [34, 48], [12, 48], [2, 36], [2, 14]], hull);
+        P([[14, 6], [32, 6], [38, 16], [38, 34], [32, 44], [14, 44], [8, 34], [8, 16]], '#0f172a');
+        R(2, 22, 6, 6, '#38bdf8'); R(38, 22, 6, 6, '#38bdf8');
+      } else if (type === 'scorpion') {
+        /* DUNE SCORPION: Desert Armored Hex-Walker with Segmented Plasma Tail */
+        for (const lx of [10, 24, 38, 52]) { P([[lx, 34], [lx + 8, 34], [lx + 4, 53], [lx - 4, 53]], '#451a03'); P([[lx + 1, 34], [lx + 6, 34], [lx + 3, 46], [lx - 1, 46]], '#b45309'); }
+        const hull = metal(8, 16, 68, 42, '#f59e0b', '#b45309', '#451a03');
+        P([[10, 22], [58, 18], [70, 28], [64, 40], [12, 40], [4, 30]], hull);
+        /* Forward Pincer Claws */
+        P([[0, 28], [16, 24], [14, 34], [0, 38]], metal(0, 24, 16, 38, '#e2e8f0', '#64748b', '#1e293b'));
+        /* Arched Segmented Tail & Plasma Stinger */
+        P([[52, 20], [66, 8], [74, 16], [62, 26]], '#92400e');
+        P([[44, 6], [66, 2], [68, 12], [46, 14]], '#d97706');
+        P([[26, 4], [48, 2], [46, 12], [28, 10]], '#dc2626');
+        R(22, 5, 8, 5, '#fef08a');
+        R(20, 26, 24, 10, '#0f172a');
+        R(16, 36, 42, 3, '#fde047');
+        for (let i = 0; i < 6; i++) R(18 + i * 7, 36, 3, 3, '#1c1917');
+      } else if (type === 'wyvern') {
+        /* CANOPY WYVERN: Heavy Twin-Wing Jungle Assault VTOL Ornithopter */
+        const wing = metal(4, 6, 80, 24, '#4ade80', '#15803d', '#052e16');
+        P([[4, 16], [26, 6], [76, 12], [82, 22], [58, 28], [12, 26]], wing);
+        const hull = metal(10, 16, 72, 38, '#84cc16', '#3f6212', '#1a2e05');
+        P([[6, 26], [22, 16], [64, 16], [78, 26], [66, 38], [16, 38]], hull);
+        /* Armored Predator Cockpit & Mandible Cannon */
+        P([[8, 24], [24, 18], [34, 24], [20, 32]], metal(8, 18, 34, 32, '#fde047', '#ca8a04', '#422006'));
+        R(0, 28, 12, 5, '#334155'); R(0, 29, 10, 2, '#f97316');
+        /* Exposed Ventral Core & Napalm Bays */
+        R(32, 26, 22, 11, '#0f172a');
+        R(48, 34, 14, 7, '#7f1d1d'); R(50, 36, 10, 3, '#fb923c');
+      } else if (type === 'valkyrie') {
+        /* VALKYRIE CORE: High-Altitude Airship Flight-Deck Super-Turret */
+        P([[6, 42], [68, 42], [72, 56], [2, 56]], '#1e293b');
+        const hull = metal(8, 10, 66, 48, '#cbd5e1', '#475569', '#0f172a');
+        P([[14, 10], [60, 10], [70, 24], [66, 46], [8, 46], [4, 24]], hull);
+        /* Swept Aero-Fins & Twin Flak Barrels */
+        P([[20, 2], [54, 2], [58, 12], [16, 12]], '#0284c7');
+        R(0, 18, 18, 6, '#334155'); R(0, 19, 16, 2, '#7dd3fc');
+        R(0, 28, 16, 6, '#334155'); R(0, 29, 14, 2, '#f97316');
+        /* Central Shielded Reactor & Caution Deck Trim */
+        R(24, 20, 26, 18, '#090d1a');
+        R(12, 46, 50, 4, '#f59e0b');
+        for (let i = 0; i < 6; i++) R(15 + i * 8, 46, 4, 4, '#0f172a');
+      } else if (type === 'apex') {
+        /* APEX OVERLORD: Colossal 3-Phase Orbital Command Fortress */
+        P([[10, 56], [28, 56], [24, 77], [6, 77]], '#0f172a');
+        P([[54, 56], [72, 56], [76, 77], [58, 77]], '#0f172a');
+        const hull = metal(6, 10, 76, 64, phase >= 3 ? '#f43f5e' : phase >= 2 ? '#a855f7' : '#38bdf8', '#1e1b4b', '#050712');
+        P([[14, 12], [68, 12], [78, 28], [72, 60], [10, 60], [4, 28]], hull);
+        /* Solar Wing Fin Pylons */
+        P([[22, 2], [60, 2], [64, 14], [18, 14]], '#334155');
+        R(26, 6, 30, 4, phase >= 3 ? '#fef08a' : '#38bdf8');
+        R(0, 24, 14, 8, '#1e293b'); R(0, 26, 12, 3, '#38bdf8');
+        R(68, 24, 14, 8, '#1e293b'); R(70, 26, 12, 3, '#38bdf8');
+        R(24, 24, 34, 24, '#050712');
+        R(16, 52, 50, 4, '#38bdf8');
+        for (let i = 0; i < 6; i++) R(19 + i * 8, 52, 4, 4, '#090412');
+      } else {
+        /* OMEGA DOMINION: Colossal 3-Phase Command Fortress Mech */
+        P([[12, 54], [28, 54], [25, 75], [8, 75]], '#18181b');
+        P([[50, 54], [66, 54], [70, 75], [53, 75]], '#18181b');
+        const hull = metal(8, 10, 70, 60, phase >= 3 ? '#dc2626' : '#6366f1', phase >= 2 ? '#4c1d95' : '#1e1b4b', '#090412');
+        P([[12, 12], [66, 12], [74, 28], [68, 58], [10, 58], [4, 28]], hull);
+        /* Crown Command Head */
+        P([[26, 2], [52, 2], [56, 14], [22, 14]], '#334155');
+        R(28, 6, 22, 4, '#ef4444'); R(31, 7, 16, 1.5, '#fef08a');
+        /* Reactor Chamber */
+        R(24, 24, 30, 22, '#090412');
+        R(16, 50, 46, 4, '#f59e0b');
+        for (let i = 0; i < 6; i++) R(18 + i * 8, 50, 3, 4, '#0f172a');
+      }
+    }, 0.12);
+  }
+
+  /* --- RICH MULTI-LAYER PS1 METAL SLUG STAGE BACKDROPS (3 PARALLAX LAYERS PER STAGE) --- */
+  const BGC = {}, BGL = {};
+
+  /* Dither transparent pixel-art layers cleanly (binary alpha, PS1 4x4 RGB555 on opaque pixels) */
+  function ditherLayerPS1(c) {
+    const a = c.width, b = c.height, sx = getScratch(a, b);
+    sx.imageSmoothingEnabled = false; sx.drawImage(c, 0, 0);
+    const id = sx.getImageData(0, 0, a, b), p = id.data;
+    for (let j = 0; j < b; j++) {
+      for (let i = 0; i < a; i++) {
+        const k = (j * a + i) << 2;
+        if (p[k + 3] > 110) {
+          p[k] = ps1Ch(p[k], i, j, true); p[k + 1] = ps1Ch(p[k + 1], i, j, true); p[k + 2] = ps1Ch(p[k + 2], i, j, true); p[k + 3] = 255;
+        } else { p[k + 3] = 0; }
+      }
+    }
+    const out = cnvGPU(a, b); out._g.putImageData(id, 0, 0);
+    return out;
+  }
+
+  function getStageLayers(st) {
+    if (BGL[st.id]) return BGL[st.id];
+    const LW = 480, gy = st.groundY;
+    const far = cnv(LW, MH), fx = far.getContext('2d');
+    const mid = cnv(LW, MH), mx = mid.getContext('2d');
+    const near = cnv(LW, MH), nx = near.getContext('2d');
+    fx.imageSmoothingEnabled = mx.imageSmoothingEnabled = nx.imageSmoothingEnabled = false;
+
+    let sd = st.id * 317 + 73;
+    const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    const R = (ctx, px, py, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(px | 0, py | 0, w | 0, h | 0); };
+    const P = (ctx, pts, k) => poly(ctx, pts, k);
+    const L = (ctx, x1, y1, x2, y2, k, lw = 1) => {
+      ctx.strokeStyle = k; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x1 | 0, y1 | 0); ctx.lineTo(x2 | 0, y2 | 0); ctx.stroke();
+    };
+    const mkCloud = (ctx, cx0, cy0, cw, ch, cBot, cMid, cTop) => {
+      ell(ctx, cx0, cy0 + 2, cw, ch, cBot);
+      ell(ctx, cx0 - cw * 0.36, cy0 + 3, cw * 0.65, ch * 0.75, cBot);
+      ell(ctx, cx0 + cw * 0.34, cy0 + 3, cw * 0.62, ch * 0.72, cBot);
+      ell(ctx, cx0 - 1, cy0, cw * 0.88, ch * 0.82, cMid);
+      ell(ctx, cx0 - cw * 0.32, cy0 + 1, cw * 0.56, ch * 0.62, cMid);
+      ell(ctx, cx0 + cw * 0.28, cy0 + 1, cw * 0.52, ch * 0.58, cMid);
+      ell(ctx, cx0 - 2, cy0 - ch * 0.26, cw * 0.68, ch * 0.45, cTop);
+    };
+
+    /* ================= STAGE 1: HARBOR UPRISING (Misty Sunset Port & Ruined Bastion) ================= */
+    if (st.theme === 'harbor') {
+      /* LAYER 0 (FAR): Sunset-to-Harbor-Mist Sky, Hazy Sun, Layered Clouds, Coastal Cliffs & Distant Warship */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#22384c'); sky.addColorStop(0.32, '#3b5b70');
+      sky.addColorStop(0.64, '#6a787b'); sky.addColorStop(0.86, '#a6886c'); sky.addColorStop(1, '#58676b');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+
+      const sun = fx.createRadialGradient(356, 46, 5, 356, 46, 86);
+      sun.addColorStop(0, '#fff2c2'); sun.addColorStop(0.22, '#e6b87a');
+      sun.addColorStop(0.55, 'rgba(186,142,102,0.38)'); sun.addColorStop(1, 'rgba(73,106,123,0)');
+      fx.fillStyle = sun; fx.fillRect(250, 0, 220, 145);
+      ell(fx, 356, 46, 13, 13, '#ffe9b0'); ell(fx, 356, 46, 9, 9, '#fff9dc');
+
+      for (let i = 0; i < 12; i++) {
+        const cx0 = (i * 42 + 18) % LW, cy0 = 14 + (i % 4) * 14, cw = 24 + (i % 3) * 11;
+        mkCloud(fx, cx0, cy0, cw, 7 + (i % 2) * 2, '#355064', '#5c727f', i > 5 ? '#d4b388' : '#8c9691');
+      }
+
+      /* Distant Mountain Headlands & Harbor Sea Band */
+      P(fx, [[0, 152], [38, 122], [92, 132], [154, 110], [218, 134], [286, 118], [344, 136], [412, 114], [480, 136], [480, 168], [0, 168]], '#385263');
+      P(fx, [[0, 152], [38, 122], [58, 152]], '#4b6878');
+      P(fx, [[154, 110], [182, 144], [126, 144]], '#4d6a7a');
+      P(fx, [[412, 114], [442, 148], [386, 148]], '#5b727d');
+
+      /* Distant Dominion Destroyer Silhouette on the Water */
+      const sx = 212, sy = 148;
+      P(fx, [[sx, sy], [sx + 88, sy], [sx + 80, sy + 9], [sx + 6, sy + 9]], '#2a3f4f');
+      R(fx, sx + 18, sy - 8, 36, 8, '#304759'); R(fx, sx + 28, sy - 16, 16, 8, '#385163');
+      R(fx, sx + 34, sy - 27, 2, 12, '#2a3f4f'); R(fx, sx + 29, sy - 23, 12, 1, '#2a3f4f');
+      R(fx, sx + 56, sy - 5, 10, 5, '#385163'); L(fx, sx + 66, sy - 3, sx + 78, sy - 6, '#2a3f4f', 1.5);
+      R(fx, sx + 31, sy - 14, 3, 2, '#f7bd39'); R(fx, sx + 37, sy - 14, 3, 2, '#f7bd39');
+
+      /* Shimmering Harbor Water Band */
+      const sea = fx.createLinearGradient(0, 154, 0, gy);
+      sea.addColorStop(0, '#2e4e61'); sea.addColorStop(0.5, '#3c6273'); sea.addColorStop(1, '#253d4a');
+      fx.fillStyle = sea; fx.fillRect(0, 154, LW, gy - 154);
+      for (let i = 0; i < 42; i++) {
+        const wx = (i * 29 + 7) % LW, wy = 158 + (i % 7) * 6;
+        R(fx, wx, wy, 6 + (i % 4) * 3, 1, (wx > 310 && wx < 410) ? '#e8c284' : '#588294');
+      }
+
+      /* LAYER 1 (MID): Ruined Coastal Buildings, Leaning Watchtower, Steel Gantry Cranes & Stone Viaduct */
+      /* Distant Stone Harbor Viaduct Arches */
+      R(mx, 0, 140, LW, 54, '#2d4552');
+      R(mx, 0, 136, LW, 5, '#4c6773');
+      R(mx, 0, 141, LW, 2, '#1f333e');
+      for (let ax = 12; ax < LW; ax += 40) {
+        mx.clearRect(ax, 154, 24, 42);
+        ell(mx, ax + 12, 154, 12, 10, '#2d4552');
+        mx.save(); mx.globalCompositeOperation = 'destination-out';
+        ell(mx, ax + 12, 156, 10, 8, '#000'); mx.restore();
+        R(mx, ax - 3, 144, 3, 50, '#3e5a68');
+      }
+
+      /* Left Ruined Old-World Port Warehouses with Gabled Roofs & Shattered Brickwork */
+      const drawRuin = (bx, by, bw, bh, broken) => {
+        R(mx, bx, by, bw, bh, '#344c59'); R(mx, bx, by, 5, bh, '#4c6773'); R(mx, bx + bw - 6, by, 6, bh, '#233642');
+        R(mx, bx - 2, by, bw + 4, 4, '#5a737b');
+        if (broken) {
+          mx.clearRect(bx + bw - 18, by - 2, 20, 14);
+          P(mx, [[bx + bw - 18, by + 12], [bx + bw - 12, by + 4], [bx + bw - 5, by + 12]], '#344c59');
+        }
+        for (let wy = by + 10; wy < by + bh - 12; wy += 13) {
+          for (let wx = bx + 7; wx < bx + bw - 10; wx += 11) {
+            if (broken && wx > bx + bw - 22 && wy < by + 22) continue;
+            R(mx, wx, wy, 7, 9, '#1c2c36');
+            R(mx, wx + 1, wy + 1, 2, 7, '#4d6975');
+            if (((wx + wy) % 5) === 0) R(mx, wx + 2, wy + 3, 3, 4, '#c69354');
+            R(mx, wx - 1, wy + 9, 9, 2, '#5a737b');
+          }
+        }
+        /* Creeping moss & cracks */
+        R(mx, bx + 4, by + 18, 4, 12, '#485e47'); R(mx, bx + bw - 14, by + 32, 3, 10, '#1c2c36');
+      };
+      drawRuin(12, 48, 68, 120, true);
+      drawRuin(84, 72, 54, 96, false);
+      drawRuin(396, 56, 72, 114, true);
+
+      /* Two Tall Steel Lattice Harbor Gantry Cranes */
+      for (const crX of [158, 326]) {
+        const crY = 36;
+        /* Truss legs */
+        L(mx, crX, 174, crX + 10, crY + 24, '#243540', 3);
+        L(mx, crX + 34, 174, crX + 24, crY + 24, '#243540', 3);
+        for (let y = crY + 34; y < 168; y += 16) {
+          L(mx, crX + 6, y, crX + 28, y, '#38505e', 1.5);
+          L(mx, crX + 6, y, crX + 28, y + 14, '#2c414d', 1);
+          L(mx, crX + 28, y, crX + 6, y + 14, '#2c414d', 1);
+        }
+        /* Horizontal jib boom & counter-weight */
+        R(mx, crX - 24, crY + 12, 92, 6, '#2b3e4a');
+        R(mx, crX - 24, crY + 12, 92, 2, '#587482');
+        for (let bx = crX - 20; bx < crX + 64; bx += 8) L(mx, bx, crY + 12, bx + 6, crY + 18, '#1b2830', 1);
+        L(mx, crX + 17, crY - 2, crX - 22, crY + 12, '#3d5664', 1.5);
+        L(mx, crX + 17, crY - 2, crX + 64, crY + 12, '#3d5664', 1.5);
+        R(mx, crX + 12, crY + 18, 12, 9, '#4c6572'); R(mx, crX + 15, crY + 20, 6, 4, '#d9a45b');
+        R(mx, crX - 24, crY + 14, 10, 9, '#5e493b');
+      }
+
+      /* Iconic Leaning Ruined Stone Watchtower */
+      mx.save(); mx.translate(264, 86); mx.rotate(-0.24);
+      P(mx, [[-22, -52], [22, -52], [26, 68], [-26, 68]], '#334d5b');
+      P(mx, [[-22, -52], [-6, -52], [-8, 68], [-26, 68]], '#253b47');
+      P(mx, [[8, -52], [22, -52], [26, 68], [10, 68]], '#4d6b78');
+      for (let k = -22; k <= 14; k += 9) { R(mx, k, -60, 6, 9, '#253b47'); R(mx, k + 3, -60, 3, 9, '#5c7a85'); }
+      for (let wy = -36; wy <= 24; wy += 18) for (let wx = -14; wx <= 10; wx += 12) {
+        R(mx, wx, wy, 7, 11, '#1a2d38'); R(mx, wx + 1, wy + 1, 2, 8, '#53717d');
+      }
+      /* Shattered masonry crack */
+      L(mx, -8, -22, 6, -4, '#1a2d38', 2); L(mx, 6, -4, -4, 18, '#1a2d38', 1.5);
+      mx.restore();
+
+      /* LAYER 2 (NEAR): Shipping Containers, Ruined Brick Wall, Gunboat, Crates, Sandbags & Bollards */
+      const drawContainer = (cx0, cy0, cw, ch, cMain, cHi, cDk, code) => {
+        R(nx, cx0 - 1, cy0 - 1, cw + 2, ch + 2, '#241201');
+        R(nx, cx0, cy0, cw, ch, cMain);
+        R(nx, cx0, cy0, cw, 3, cHi);
+        R(nx, cx0, cy0 + ch - 4, cw, 4, cDk);
+        for (let rx = cx0 + 4; rx < cx0 + cw - 4; rx += 5) {
+          R(nx, rx, cy0 + 4, 2, ch - 8, cDk);
+          R(nx, rx + 2, cy0 + 4, 1, ch - 8, cHi);
+        }
+        R(nx, cx0 + 6, cy0 + 8, 20, 8, cDk);
+        R(nx, cx0 + 8, cy0 + 10, 16, 4, '#dfd6a3');
+        /* Rust weathering */
+        R(nx, cx0 + cw - 12, cy0 + ch - 10, 7, 6, '#6b321b');
+      };
+      drawContainer(18, gy - 32, 64, 32, '#843b1e', '#bd612e', '#4a2114', 'MS');
+      drawContainer(28, gy - 58, 52, 26, '#495a33', '#7f994a', '#2c381f', '04');
+      drawContainer(272, gy - 32, 68, 32, '#3d5261', '#6b8594', '#22313b', '09');
+
+      /* Derelict Gunboat Cabin */
+      nx.drawImage(getGunboatSp(), 144, gy - 22);
+
+      /* Shattered Low Brick Sea-Wall with Exposed Rebar & Sandbag Pillbox */
+      R(nx, 198, gy - 26, 62, 26, '#241201');
+      R(nx, 199, gy - 25, 60, 25, '#594b3e');
+      R(nx, 199, gy - 25, 60, 3, '#9c8c72');
+      for (let by = gy - 21; by < gy; by += 6) {
+        R(nx, 199, by, 60, 1, '#31261e');
+        for (let bx = 203 + ((by / 6 | 0) & 1) * 5; bx < 256; bx += 10) R(nx, bx, by, 1, 6, '#31261e');
+      }
+      /* Blast notch + rebar */
+      nx.clearRect(222, gy - 28, 16, 10);
+      L(nx, 222, gy - 22, 232, gy - 25, '#8a9899', 1); L(nx, 238, gy - 21, 230, gy - 24, '#8a9899', 1);
+      /* Sandbag fortification & timber crates */
+      nx.drawImage(getSandbagSp(), 96, gy - 7); nx.drawImage(getSandbagSp(), 112, gy - 7); nx.drawImage(getSandbagSp(), 104, gy - 13);
+      nx.drawImage(getSandbagSp(), 356, gy - 7); nx.drawImage(getSandbagSp(), 372, gy - 7);
+      /* Stacked wooden cargo crates */
+      for (const [kx, ky, ks] of [[398, gy - 18, 18], [418, gy - 18, 18], [408, gy - 34, 16]]) {
+        R(nx, kx - 1, ky - 1, ks + 2, ks + 2, '#241201');
+        R(nx, kx, ky, ks, ks, '#8f6938'); R(nx, kx, ky, ks, 2, '#c9a263');
+        R(nx, kx + 2, ky + 2, ks - 4, ks - 4, '#6e4e26');
+        L(nx, kx + 2, ky + 2, kx + ks - 2, ky + ks - 2, '#a87d43', 1.5);
+        L(nx, kx + ks - 2, ky + 2, kx + 2, ky + ks - 2, '#a87d43', 1.5);
+      }
+      /* Iron dock bollards + weathered lamp post */
+      for (const bx of [132, 264, 452]) {
+        R(nx, bx, gy - 10, 6, 10, '#241201'); R(nx, bx + 1, gy - 9, 4, 8, '#546166');
+        R(nx, bx - 1, gy - 11, 8, 3, '#8a9899');
+      }
+      nx.drawImage(getLampSp(), 340, gy - 41);
+    }
+
+    /* ================= STAGE 2: NEON LOCKDOWN (Rain-Soaked Cyberpunk Metro) ================= */
+    else if (st.theme === 'neon') {
+      /* LAYER 0 (FAR): Stormy Night Sky, Crescent Moon, Distant Megacity Arcologies */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#090e1c'); sky.addColorStop(0.42, '#17233d');
+      sky.addColorStop(0.78, '#283659'); sky.addColorStop(1, '#3d3357');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+
+      ell(fx, 392, 34, 14, 14, '#e2e8f0'); ell(fx, 397, 30, 12, 12, '#131d33');
+      for (let i = 0; i < 10; i++) {
+        mkCloud(fx, (i * 50 + 12) % LW, 18 + (i % 3) * 14, 30 + (i % 3) * 10, 7, '#121b30', '#21304d', '#3a4d73');
+      }
+      /* Distant Megacity Arcologies */
+      for (let i = 0; i < 10; i++) {
+        const ax = i * 50, aw = 42, ah = 72 + (i * 37) % 68;
+        P(fx, [[ax, gy], [ax + 4, gy - ah], [ax + aw - 4, gy - ah], [ax + aw, gy]], '#131d33');
+        R(fx, ax + aw / 2 - 1, gy - ah - 18, 2, 18, '#263759');
+        R(fx, ax + 6, gy - ah + 6, aw - 12, 2, i % 2 ? '#38bdf8' : '#e879f9');
+        for (let wy = gy - ah + 14; wy < gy - 32; wy += 8) {
+          if ((wy + i) % 3) R(fx, ax + 8, wy, aw - 16, 1, 'rgba(125,211,252,0.28)');
+        }
+      }
+
+      /* LAYER 1 (MID): Multi-Tier Skyscrapers, Rooftop Water Towers, Neon Billboards & Monorail Viaduct */
+      for (let i = 0; i < 14; i++) {
+        const bx = i * 35, bw = 31 + (i % 2) * 3, bh = 68 + (i * 41) % 86, by = gy - bh;
+        R(mx, bx - 1, by - 1, bw + 2, bh + 1, '#090d1a');
+        R(mx, bx, by, bw, bh, i % 2 ? '#1e2c44' : '#172236');
+        R(mx, bx, by, 4, bh, '#2d405e');
+        R(mx, bx, by, bw, 2, '#4a6485');
+        /* Rooftop water tower / AC unit / antenna */
+        if (i % 3 === 0) {
+          R(mx, bx + 6, by - 12, 10, 8, '#334155'); R(mx, bx + 5, by - 15, 12, 3, '#475569');
+          R(mx, bx + 8, by - 4, 1, 4, '#1e293b'); R(mx, bx + 13, by - 4, 1, 4, '#1e293b');
+        } else if (i % 3 === 1) {
+          R(mx, bx + 14, by - 20, 2, 20, '#3d516e'); R(mx, bx + 10, by - 14, 10, 1, '#3d516e');
+        }
+        /* Lit office window grids */
+        for (let wy = by + 7; wy < gy - 36; wy += 7) {
+          for (let wx = bx + 4; wx < bx + bw - 5; wx += 5) {
+            if (rn() < 0.56) {
+              const wc = rn() < 0.25 ? '#38bdf8' : rn() < 0.42 ? '#f472b6' : '#f7d070';
+              R(mx, wx, wy, 3, 4, wc);
+            } else {
+              R(mx, wx, wy, 3, 4, '#0f172a');
+            }
+          }
+        }
+        /* Vertical Neon Lockdown Billboards */
+        if (i % 4 === 1) {
+          R(mx, bx + bw - 8, by + 12, 9, 34, '#090d1a');
+          R(mx, bx + bw - 7, by + 13, 7, 32, i % 8 === 1 ? '#0284c7' : '#be185d');
+          for (let ky = by + 16; ky < by + 40; ky += 6) R(mx, bx + bw - 5, ky, 3, 3, '#fff7ad');
+        }
+      }
+      /* Elevated Concrete Monorail Viaduct Deck */
+      R(mx, 0, 134, LW, 9, '#111827'); R(mx, 0, 135, LW, 6, '#334155'); R(mx, 0, 135, LW, 2, '#64748b');
+      for (let px = 18; px < LW; px += 60) {
+        R(mx, px, 143, 12, gy - 143, '#1e293b'); R(mx, px + 1, 143, 3, gy - 143, '#3b4b63');
+        R(mx, px - 4, 143, 20, 4, '#334155');
+      }
+
+      /* LAYER 2 (NEAR): Urban Storefronts, Striped Awnings, Wrecked Patrol Car, Fire Escapes & Fences */
+      for (const sx of [16, 176, 332]) {
+        R(nx, sx - 1, gy - 48, 74, 48, '#0b0e17');
+        R(nx, sx, gy - 47, 72, 47, '#222d40');
+        R(nx, sx, gy - 47, 72, 3, '#475569');
+        /* Glowing Neon Shop Sign */
+        R(nx, sx + 8, gy - 42, 44, 11, '#090d1a');
+        R(nx, sx + 9, gy - 41, 42, 9, sx === 176 ? '#db2777' : '#0284c7');
+        R(nx, sx + 12, gy - 38, 36, 3, '#fff7ad');
+        /* Striped Awning */
+        for (let ax = 0; ax < 64; ax += 8) {
+          R(nx, sx + 4 + ax, gy - 26, 4, 6, '#b91c1c');
+          R(nx, sx + 8 + ax, gy - 26, 4, 6, '#e2e8f0');
+        }
+        /* Lit storefront glass */
+        R(nx, sx + 6, gy - 20, 26, 16, '#132a42'); R(nx, sx + 8, gy - 18, 8, 12, '#38bdf8');
+        R(nx, sx + 38, gy - 20, 24, 16, '#132a42'); R(nx, sx + 40, gy - 18, 10, 8, '#f7bd39');
+        /* Exterior zigzag iron fire escape */
+        L(nx, sx + 56, gy - 46, sx + 68, gy - 32, '#101827', 1.5);
+        L(nx, sx + 68, gy - 32, sx + 56, gy - 18, '#101827', 1.5);
+      }
+      /* Chain-link lockdown fence + wrecked armored patrol sedan */
+      for (const fx0 of [102, 260, 418]) {
+        R(nx, fx0, gy - 26, 54, 2, '#64748b');
+        for (let px = fx0; px <= fx0 + 54; px += 18) R(nx, px, gy - 26, 2, 26, '#475569');
+        for (let px = fx0 + 2; px < fx0 + 52; px += 6) {
+          L(nx, px, gy - 24, px + 6, gy, 'rgba(100,116,139,0.6)', 1);
+          L(nx, px + 6, gy - 24, px, gy, 'rgba(100,116,139,0.6)', 1);
+        }
+        /* Caution strip */
+        R(nx, fx0 + 2, gy - 14, 50, 3, '#f7bd39');
+        for (let sx = fx0 + 4; sx < fx0 + 50; sx += 8) R(nx, sx, gy - 14, 4, 3, '#101018');
+      }
+      /* Burned-out patrol car silhouette */
+      const cx2 = 112;
+      R(nx, cx2 - 1, gy - 14, 38, 12, '#090d1a'); R(nx, cx2, gy - 13, 36, 9, '#334155');
+      P(nx, [[cx2 + 6, gy - 13], [cx2 + 11, gy - 20], [cx2 + 25, gy - 20], [cx2 + 30, gy - 13]], '#1e293b');
+      R(nx, cx2 + 12, gy - 18, 12, 4, '#38bdf8'); R(nx, cx2 + 16, gy - 22, 5, 2, '#ef4444');
+      ell(nx, cx2 + 8, gy - 4, 4, 4, '#090d1a'); ell(nx, cx2 + 28, gy - 4, 4, 4, '#090d1a');
+      nx.drawImage(getLampSp(), 158, gy - 41); nx.drawImage(getLampSp(), 314, gy - 41);
+    }
+
+    /* ================= STAGE 3: ASHEN FOUNDRY (Colossal Molten Smelter Hall) ================= */
+    else if (st.theme === 'foundry') {
+      /* LAYER 0 (FAR): Scorched Vaulted Cavern, Glowing Magma Horizon & Distant Smelter Silos */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#170c0d'); sky.addColorStop(0.35, '#3b1a14');
+      sky.addColorStop(0.72, '#7d2f17'); sky.addColorStop(1, '#c95c1e');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+
+      /* Recessed Vaulted Roof Ribs */
+      R(fx, 0, 0, LW, 14, '#1b0f10');
+      for (let ax = 0; ax < LW; ax += 60) {
+        P(fx, [[ax, 14], [ax + 12, 14], [ax + 24, gy], [ax + 12, gy]], '#291512');
+        R(fx, ax + 24, 34, 28, gy - 34, '#381b15');
+        /* Distant glowing blast furnace vents */
+        for (let vy = 56; vy < 140; vy += 24) {
+          R(fx, ax + 28, vy, 20, 8, '#1b0e0d');
+          R(fx, ax + 30, vy + 2, 16, 4, '#f78c29');
+        }
+      }
+
+      /* LAYER 1 (MID): Giant Smelter Columns, Suspended Molten Crucibles, Catwalks & Pouring Lava */
+      R(mx, 0, 12, LW, 9, '#1f1312'); R(mx, 0, 13, LW, 2, '#6e4736');
+      for (let i = 0; i < 4; i++) {
+        const cx0 = i * 120 + 10;
+        /* Massive Riveted Steel Column with Cross-Bracing */
+        R(mx, cx0, 20, 22, gy - 20, '#2e1d19'); R(mx, cx0 + 2, 20, 4, gy - 20, '#5c3c2e');
+        R(mx, cx0 + 18, 20, 4, gy - 20, '#1a0f0e');
+        for (let ry = 28; ry < gy - 12; ry += 18) {
+          R(mx, cx0 + 1, ry, 20, 2, '#1a0f0e');
+          L(mx, cx0 + 4, ry + 2, cx0 + 18, ry + 16, '#4d3227', 1.5);
+        }
+        /* Giant Suspended Molten Crucible Vat + Lava Waterfall */
+        const vx = cx0 + 48;
+        R(mx, vx + 4, 20, 2, 26, '#5c493e'); R(mx, vx + 30, 20, 2, 26, '#5c493e');
+        P(mx, [[vx, 46], [vx + 36, 46], [vx + 30, 74], [vx + 6, 74]], '#472d24');
+        P(mx, [[vx + 2, 46], [vx + 14, 46], [vx + 12, 74], [vx + 6, 74]], '#784e3d');
+        R(mx, vx + 2, 44, 32, 4, '#f7ad29'); R(mx, vx + 6, 44, 24, 2, '#fff7ad');
+        /* Pouring lava stream */
+        R(mx, vx + 11, 74, 14, gy - 74, '#de5218');
+        R(mx, vx + 14, 74, 8, gy - 74, '#f7ad29');
+        R(mx, vx + 16, 74, 4, gy - 74, '#fff7ad');
+      }
+      /* Mid-height Steel Inspection Catwalk */
+      R(mx, 0, 114, LW, 6, '#261816'); R(mx, 0, 114, LW, 2, '#845843');
+      for (let rx = 0; rx < LW; rx += 16) R(mx, rx, 102, 2, 12, '#4d3227');
+      R(mx, 0, 102, LW, 2, '#6e4938');
+
+      /* LAYER 2 (NEAR): Pressure Pipes, Red Valve Wheels, Blast Doors, Hanging Chains & Ingot Stacks */
+      for (const px of [14, 174, 334]) {
+        /* Heavy Furnace Blast Bulkhead */
+        R(nx, px - 1, gy - 44, 58, 44, '#1a0e0c');
+        R(nx, px, gy - 43, 56, 43, '#422c24');
+        R(nx, px, gy - 43, 56, 3, '#7d5642');
+        /* Glowing Furnace Grate Window */
+        R(nx, px + 10, gy - 32, 36, 16, '#1a0e0c');
+        R(nx, px + 12, gy - 30, 32, 12, '#de5218');
+        R(nx, px + 16, gy - 28, 24, 8, '#f7bd39');
+        for (let gx = px + 16; gx < px + 44; gx += 6) R(nx, gx, gy - 32, 2, 16, '#291a16');
+        /* Yellow/black caution trim */
+        R(nx, px + 4, gy - 10, 48, 4, '#f7bd39');
+        for (let cx2 = px + 6; cx2 < px + 50; cx2 += 8) R(nx, cx2, gy - 10, 4, 4, '#1a0e0c');
+      }
+      /* Thick Vertical Steam Pipes & Red Valve Wheels */
+      for (const px of [96, 256, 416]) {
+        R(nx, px, 22, 14, gy - 22, '#241201');
+        R(nx, px + 1, 22, 12, gy - 22, '#5c4134');
+        R(nx, px + 3, 22, 4, gy - 22, '#997059');
+        for (let cy = 48; cy < gy - 16; cy += 36) R(nx, px - 2, cy, 18, 5, '#785544');
+        /* Valve wheel */
+        ell(nx, px + 7, gy - 26, 7, 7, '#ad2c21'); ell(nx, px + 7, gy - 26, 4, 4, '#241201');
+        R(nx, px + 1, gy - 27, 12, 2, '#de5a33'); R(nx, px + 6, gy - 32, 2, 12, '#de5a33');
+      }
+      /* Stacked iron ingots & hanging chains */
+      for (const ix of [126, 286, 444]) {
+        for (let row = 0; row < 3; row++) for (let col = 0; col < 3 - row; col++) {
+          R(nx, ix + col * 9 + row * 4, gy - 6 - row * 5, 8, 5, '#3b3330');
+          R(nx, ix + col * 9 + row * 4 + 1, gy - 6 - row * 5, 6, 2, '#7d736e');
+        }
+      }
+    }
+
+    /* ================= STAGE 4: FROSTLINE ASSAULT (Alpine Peaks & Radar Fortress) ================= */
+    else if (st.theme === 'frost') {
+      /* LAYER 0 (FAR): Crisp Arctic Sky, Pale Sun Halo, High Cirrus Clouds & Jagged Alpine Range */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#1e3959'); sky.addColorStop(0.38, '#3f6c94');
+      sky.addColorStop(0.75, '#7ba4bf'); sky.addColorStop(1, '#b8d0db');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+
+      const sun = fx.createRadialGradient(376, 36, 6, 376, 36, 74);
+      sun.addColorStop(0, '#fffce0'); sun.addColorStop(0.32, 'rgba(235,244,250,0.65)'); sun.addColorStop(1, 'rgba(123,164,191,0)');
+      fx.fillStyle = sun; fx.fillRect(290, 0, 175, 118);
+      ell(fx, 376, 36, 11, 11, '#fffbe6');
+
+      for (let i = 0; i < 9; i++) {
+        mkCloud(fx, (i * 58 + 20) % LW, 16 + (i % 3) * 12, 34 + (i % 3) * 10, 6, '#5c84a3', '#9ebdcf', '#e6f2f7');
+      }
+
+      /* Multi-Faceted Jagged Alpine Mountain Range */
+      const peaks = [[36, 112, 86], [118, 128, 96], [212, 102, 84], [296, 134, 104], [388, 116, 90], [456, 98, 76]];
+      for (const [cx0, mh, bw] of peaks) {
+        P(fx, [[cx0 - bw, gy], [cx0, gy - mh], [cx0 + bw, gy]], '#314f6e');
+        P(fx, [[cx0 - bw, gy], [cx0, gy - mh], [cx0 - 8, gy]], '#5c81a1');
+        P(fx, [[cx0, gy - mh], [cx0 + bw * 0.42, gy - mh * 0.46], [cx0 + 4, gy - mh * 0.56], [cx0 - bw * 0.34, gy - mh * 0.44]], '#dcebf2');
+        P(fx, [[cx0, gy - mh], [cx0 - bw * 0.34, gy - mh * 0.44], [cx0 - 6, gy - mh * 0.52]], '#f2f9fc');
+      }
+
+      /* LAYER 1 (MID): Snow Foothills, Geodesic Radar Dome, Cliff Bunkers, Cable Pylons & Pine Forest */
+      P(mx, [[0, gy], [0, 144], [90, 132], [186, 148], [288, 126], [392, 142], [480, 130], [480, gy]], '#5b7b91');
+      P(mx, [[0, 144], [90, 132], [186, 148], [288, 126], [392, 142], [480, 130], [480, 138], [392, 150], [288, 134], [186, 156], [90, 140], [0, 152]], '#cfe0e8');
+
+      /* Geodesic Alpine Radar Base & Comms Mast */
+      const rx = 264, ry = 128;
+      R(mx, rx - 18, ry - 12, 46, 20, '#3a4e5e'); R(mx, rx - 18, ry - 12, 46, 3, '#d6e4eb');
+      ell(mx, rx + 4, ry - 20, 14, 13, '#b8ccd6'); ell(mx, rx + 2, ry - 22, 10, 9, '#e6f0f5');
+      L(mx, rx - 8, ry - 20, rx + 16, ry - 20, '#708a9c', 1); L(mx, rx + 4, ry - 32, rx + 4, ry - 10, '#708a9c', 1);
+      /* Steel Comms Tower */
+      P(mx, [[rx + 36, ry + 8], [rx + 42, ry - 48], [rx + 46, ry - 48], [rx + 52, ry + 8]], '#2d4152');
+      R(mx, rx + 34, ry - 32, 20, 2, '#6a8699'); R(mx, rx + 36, ry - 16, 16, 2, '#6a8699');
+
+      /* Mountain Cable-Car Pylons & Cables */
+      for (const px of [92, 412]) {
+        P(mx, [[px, 146], [px + 6, 86], [px + 10, 86], [px + 16, 146]], '#2b3e4f');
+        R(mx, px - 6, 92, 28, 3, '#58758a');
+      }
+      L(mx, 0, 94, 98, 92, '#243544', 1); L(mx, 98, 92, 418, 92, '#243544', 1); L(mx, 418, 92, LW, 94, '#243544', 1);
+
+      /* Snow-Laden Midground Evergreen Trees */
+      for (let i = 0; i < 22; i++) {
+        const tx = i * 22 + (i % 3) * 4, ty = 152 + (i % 4) * 5, th = 22 + (i % 3) * 8;
+        P(mx, [[tx, ty - th], [tx + 9, ty], [tx - 9, ty]], '#29464d');
+        P(mx, [[tx, ty - th], [tx + 5, ty - th * 0.55], [tx - 5, ty - th * 0.55]], '#d6e6ed');
+      }
+
+      /* LAYER 2 (NEAR): Fortified Concrete Pillbox Bunkers, Snow-Covered Pines, Tarped Barrels & Barricades */
+      for (const bx of [24, 246]) {
+        R(nx, bx - 1, gy - 32, 68, 32, '#241201');
+        R(nx, bx, gy - 31, 66, 31, '#5d6e7a');
+        R(nx, bx - 2, gy - 34, 70, 5, '#dcebf2'); /* Thick snow drift roof */
+        R(nx, bx + 10, gy - 22, 46, 6, '#141e26'); /* Armored slit window */
+        R(nx, bx + 14, gy - 20, 14, 3, '#f7bd39'); /* Warm bunker interior light */
+        R(nx, bx + 34, gy - 20, 12, 3, '#d97706');
+        R(nx, bx + 26, gy - 12, 14, 12, '#34424d');
+      }
+      /* Near Snow-Draped Pine Clusters */
+      for (const tx of [118, 142, 344, 368, 444]) {
+        R(nx, tx - 2, gy - 10, 4, 10, '#3b2416');
+        for (let k = 0; k < 3; k++) {
+          const py = gy - 8 - k * 11, w = 13 - k * 3;
+          P(nx, [[tx, py - 14], [tx + w, py], [tx - w, py]], '#1d3b3a');
+          P(nx, [[tx, py - 14], [tx + w * 0.65, py - 6], [tx - w * 0.65, py - 6]], '#e2f0f5');
+        }
+      }
+      /* Supply crates under olive canvas + barbed-wire barricades */
+      R(nx, 168, gy - 18, 34, 18, '#241201'); R(nx, 169, gy - 17, 32, 17, '#495a33');
+      R(nx, 167, gy - 19, 36, 5, '#dcebf2');
+      nx.drawImage(getSandbagSp(), 206, gy - 7); nx.drawImage(getSandbagSp(), 394, gy - 7);
+    }
+
+    /* ================= STAGE 5: STORM CITADEL (Tempest Fortress & Tesla Coils) ================= */
+    else if (st.theme === 'storm') {
+      /* LAYER 0 (FAR): Brooding Anvil Thunderheads, Churning Storm Sea & Sea Stacks */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#0a1321'); sky.addColorStop(0.42, '#182b42');
+      sky.addColorStop(0.75, '#2b4761'); sky.addColorStop(1, '#3b5b70');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+
+      for (let i = 0; i < 12; i++) {
+        mkCloud(fx, (i * 44 + 10) % LW, 18 + (i % 3) * 14, 38 + (i % 3) * 12, 12, '#0f1c2e', '#1e334d', '#496885');
+      }
+      /* Distant Sea Stacks & Churning Ocean */
+      P(fx, [[0, gy], [24, 146], [56, 162], [180, 162], [216, 138], [248, 162], [380, 162], [418, 142], [456, 162], [480, gy]], '#152536');
+      R(fx, 0, 162, LW, gy - 162, '#1a3247');
+      for (let i = 0; i < 36; i++) R(fx, (i * 27) % LW, 166 + (i % 6) * 6, 8 + (i % 4) * 3, 1, '#648da8');
+
+      /* LAYER 1 (MID): Monumental Coastal Citadel Walls, Gothic Buttresses & Giant Tesla Spires */
+      R(mx, 0, 126, LW, gy - 126, '#1a2838'); R(mx, 0, 124, LW, 4, '#415a70');
+      for (let bx = 0; bx < LW; bx += 24) {
+        R(mx, bx, 118, 12, 8, '#283c52'); R(mx, bx + 2, 118, 8, 2, '#5c7a94');
+        R(mx, bx + 4, 136, 6, 48, '#233547');
+      }
+      /* Giant Copper-Ringed Tesla Generator Spires */
+      for (const tx of [68, 228, 388]) {
+        P(mx, [[tx - 16, gy], [tx - 6, 44], [tx + 6, 44], [tx + 16, gy]], '#1e2e40');
+        P(mx, [[tx - 14, gy], [tx - 5, 44], [tx, 44], [tx - 4, gy]], '#364d66');
+        /* Copper coil rings */
+        for (let cy = 54; cy <= 106; cy += 12) {
+          R(mx, tx - 14, cy, 28, 4, '#843b1e'); R(mx, tx - 12, cy, 24, 2, '#e7a65c');
+        }
+        /* Top glowing Tesla sphere */
+        ell(mx, tx, 40, 9, 9, '#0284c7'); ell(mx, tx - 2, 38, 5, 5, '#bae6fd');
+      }
+      /* High-voltage transmission cables between spires */
+      L(mx, 68, 60, 228, 60, '#101c29', 1.5); L(mx, 228, 60, 388, 60, '#101c29', 1.5);
+
+      /* LAYER 2 (NEAR): Transformer Substations, Ceramic Insulators, Steel Blast Shields & Guard Rails */
+      for (const sx of [20, 180, 340]) {
+        R(nx, sx - 1, gy - 38, 62, 38, '#0c131d');
+        R(nx, sx, gy - 37, 60, 37, '#28384a');
+        R(nx, sx, gy - 37, 60, 3, '#5c768f');
+        /* Transformer fins & copper insulators */
+        for (let fx2 = sx + 6; fx2 < sx + 54; fx2 += 6) R(nx, fx2, gy - 28, 3, 22, '#182433');
+        for (const ix of [sx + 14, sx + 42]) {
+          R(nx, ix, gy - 50, 4, 13, '#843b1e');
+          R(nx, ix - 3, gy - 47, 10, 2, '#e7a65c'); R(nx, ix - 3, gy - 42, 10, 2, '#e7a65c');
+          ell(nx, ix + 2, gy - 52, 3, 3, '#7dd3fc');
+        }
+      }
+      /* Steel blast barriers & guard railings */
+      for (const gx of [100, 260, 420]) {
+        R(nx, gx, gy - 18, 60, 2, '#5c768f');
+        for (let px = gx; px <= gx + 60; px += 15) R(nx, px, gy - 18, 2, 18, '#364a61');
+        nx.drawImage(getSandbagSp(), gx + 14, gy - 7);
+      }
+    }
+
+    /* ================= STAGE 7: SANDSTORM EXPRESS (Red Dunes & Desert Convoy) ================= */
+    else if (st.theme === 'desert') {
+      /* LAYER 0 (FAR): Scorching Ochre Sunset Sky, Blazing Sun & Layered Red Canyon Mesas */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#3b1518'); sky.addColorStop(0.35, '#8c3118');
+      sky.addColorStop(0.72, '#d97724'); sky.addColorStop(1, '#f7c56b');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+      const sun = fx.createRadialGradient(340, 56, 6, 340, 56, 84);
+      sun.addColorStop(0, '#fff9d6'); sun.addColorStop(0.28, '#f7bd39'); sun.addColorStop(1, 'rgba(217,119,36,0)');
+      fx.fillStyle = sun; fx.fillRect(240, 0, 200, 150);
+      ell(fx, 340, 56, 14, 14, '#fff7ad');
+      for (let i = 0; i < 9; i++) mkCloud(fx, (i * 56 + 14) % LW, 18 + (i % 3) * 14, 32 + (i % 3) * 10, 6, '#7a2b18', '#b85020', '#f7b863');
+      for (let i = 0; i < 7; i++) {
+        const bx = i * 74 - 10, mh = 34 + (i * 19) % 34;
+        P(fx, [[bx, gy], [bx + 14, gy - mh], [bx + 54, gy - mh], [bx + 72, gy]], '#7c3218');
+        P(fx, [[bx, gy], [bx + 14, gy - mh], [bx + 30, gy - mh], [bx + 26, gy]], '#b85224');
+      }
+      /* LAYER 1 (MID): Desert Oil Derricks, Armored Rail Viaduct & Sand Dunes */
+      P(mx, [[0, gy], [0, 154], [110, 140], [230, 158], [350, 138], [480, 152], [480, gy]], '#a86428');
+      P(mx, [[0, 154], [110, 140], [230, 158], [350, 138], [480, 152], [480, 160], [350, 146], [230, 166], [110, 148], [0, 162]], '#d99848');
+      for (const dx of [72, 232, 388]) {
+        P(mx, [[dx - 12, 156], [dx - 3, 74], [dx + 3, 74], [dx + 12, 156]], '#3b2416');
+        for (let y = 86; y < 150; y += 14) L(mx, dx - 8, y, dx + 8, y + 10, '#5c3820', 1.5);
+        R(mx, dx - 22, 82, 44, 4, '#241201'); R(mx, dx + 18, 76, 8, 12, '#7a3b1e');
+      }
+      /* LAYER 2 (NEAR): Adobe Desert Ruins, Military Fuel Tanks, Palm Trees & Sandbags */
+      for (const ax of [24, 196, 356]) {
+        R(nx, ax - 1, gy - 38, 66, 38, '#241201'); R(nx, ax, gy - 37, 64, 37, '#b07b42');
+        R(nx, ax, gy - 37, 64, 3, '#e7c17a'); R(nx, ax + 12, gy - 26, 16, 16, '#3b2416');
+        R(nx, ax + 38, gy - 24, 14, 12, '#3b2416');
+      }
+      for (const px of [124, 294, 446]) {
+        R(nx, px, gy - 34, 5, 34, '#6b3e1e'); R(nx, px + 1, gy - 34, 2, 34, '#9c6232');
+        for (const [dx, dy] of [[-16, 4], [16, 4], [-12, -6], [12, -6], [0, -9]]) {
+          P(nx, [[px + 2, gy - 34], [px + 2 + dx * 0.5, gy - 38 + dy * 0.4], [px + 2 + dx, gy - 34 + dy]], '#3d6b28');
+        }
+      }
+      nx.drawImage(getSandbagSp(), 96, gy - 7); nx.drawImage(getSandbagSp(), 268, gy - 7);
+    }
+
+    /* ================= STAGE 8: VERDANT RUINS (Emerald Jungle & Ancient Temple) ================= */
+    else if (st.theme === 'jungle') {
+      /* LAYER 0 (FAR): Misty Emerald Rainforest Sky, Stepped Ziggurat & Shimmering Waterfalls */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#0c2924'); sky.addColorStop(0.4, '#1b5244');
+      sky.addColorStop(0.76, '#3b8260'); sky.addColorStop(1, '#98d4a0');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+      for (let i = 0; i < 8; i++) mkCloud(fx, (i * 62 + 12) % LW, 18 + (i % 3) * 12, 34, 7, '#1d5242', '#498c6e', '#c6f0d0');
+      /* Distant Emerald Cliff Walls & Stepped Stone Ziggurat */
+      P(fx, [[0, gy], [0, 96], [86, 86], [148, 124], [244, 118], [326, 78], [412, 92], [480, 116], [480, gy]], '#1e4a38');
+      for (const wx of [62, 346]) { R(fx, wx, 90, 16, gy - 90, '#67e8f9'); R(fx, wx + 4, 90, 8, gy - 90, '#e0f2fe'); }
+      const zx = 188;
+      R(fx, zx, 128, 76, 76, '#3b4a36'); R(fx, zx + 10, 110, 56, 18, '#4a5c42'); R(fx, zx + 20, 94, 36, 16, '#5e7352');
+      R(fx, zx + 30, 82, 16, 12, '#3b4a36'); R(fx, zx + 34, 85, 8, 9, '#14241a');
+      /* LAYER 1 (MID): Dense Jungle Canopy Trees & Ancient Mossy Stone Aqueduct */
+      R(mx, 0, 146, LW, 58, '#263826'); R(mx, 0, 143, LW, 4, '#5e7848');
+      for (let ax = 16; ax < LW; ax += 48) { mx.clearRect(ax, 158, 28, 46); }
+      for (let i = 0; i < 16; i++) {
+        const tx = i * 32, th = 44 + (i * 17) % 36;
+        R(mx, tx + 10, gy - th, 8, th, '#3b2818');
+        ell(mx, tx + 14, gy - th, 20, 14, '#184a26'); ell(mx, tx + 12, gy - th - 4, 15, 10, '#2d7a3a'); ell(mx, tx + 10, gy - th - 7, 9, 5, '#65c454');
+      }
+      /* LAYER 2 (NEAR): Ruined Temple Pillars, Carved Idols, Giant Ferns & Sandbags */
+      for (const px of [28, 178, 332]) {
+        R(nx, px - 1, gy - 54, 18, 54, '#241201'); R(nx, px, gy - 53, 16, 53, '#636e56');
+        R(nx, px, gy - 53, 5, 53, '#94a37c'); R(nx, px - 3, gy - 56, 22, 5, '#94a37c');
+        R(nx, px + 2, gy - 38, 12, 4, '#2d5c28'); R(nx, px + 4, gy - 20, 10, 4, '#2d5c28');
+      }
+      for (const fx0 of [82, 134, 242, 294, 398, 446]) {
+        ell(nx, fx0, gy - 6, 16, 9, '#14532d'); ell(nx, fx0 - 2, gy - 9, 11, 6, '#22c55e');
+      }
+      nx.drawImage(getSandbagSp(), 106, gy - 7); nx.drawImage(getSandbagSp(), 262, gy - 7);
+    }
+
+    /* ================= STAGE 9: SKY DREADNOUGHT (Stratosphere Airship Deck) ================= */
+    else if (st.theme === 'skyship') {
+      /* LAYER 0 (FAR): High-Altitude Stratosphere Sunset, Endless Cloud Sea & Escort Airships */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#0f172a'); sky.addColorStop(0.32, '#3b2458');
+      sky.addColorStop(0.66, '#b8405e'); sky.addColorStop(1, '#f7b26b');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+      for (let i = 0; i < 16; i++) mkCloud(fx, (i * 34) % LW, 148 + (i % 4) * 14, 38 + (i % 3) * 12, 12, '#7c344c', '#d97a6c', '#ffe4b5');
+      for (const [ex, ey] of [[96, 54], [320, 42]]) {
+        ell(fx, ex, ey, 34, 11, '#263042'); ell(fx, ex - 4, ey - 3, 24, 6, '#475569');
+        R(fx, ex - 12, ey + 9, 24, 6, '#1e293b'); R(fx, ex - 8, ey + 11, 4, 2, '#fde047'); R(fx, ex + 4, ey + 11, 4, 2, '#fde047');
+      }
+      /* LAYER 1 (MID): Giant Airship Conning Towers, Radar Masts & Turbine Intakes */
+      for (const tx of [34, 212, 376]) {
+        R(mx, tx - 1, 56, 76, gy - 56, '#0f172a'); R(mx, tx, 57, 74, gy - 57, '#334155');
+        R(mx, tx, 57, 6, gy - 57, '#64748b'); R(mx, tx + 10, 72, 54, 10, '#0f172a');
+        R(mx, tx + 14, 74, 46, 6, '#38bdf8');
+        R(mx, tx + 34, 26, 4, 31, '#475569'); R(mx, tx + 20, 34, 32, 3, '#94a3b8');
+      }
+      /* LAYER 2 (NEAR): Riveted Flight-Deck Blast Shields, Engine Turbines & Caution Railings */
+      for (const dx of [18, 178, 338]) {
+        R(nx, dx - 1, gy - 34, 68, 34, '#0f172a'); R(nx, dx, gy - 33, 66, 33, '#475569');
+        R(nx, dx, gy - 33, 66, 3, '#94a3b8');
+        ell(nx, dx + 33, gy - 16, 12, 12, '#0f172a'); ell(nx, dx + 33, gy - 16, 9, 9, '#1e293b');
+        R(nx, dx + 25, gy - 17, 16, 2, '#38bdf8'); R(nx, dx + 32, gy - 24, 2, 16, '#38bdf8');
+      }
+      for (const gx of [104, 264, 424]) {
+        R(nx, gx, gy - 18, 58, 2, '#f59e0b');
+        for (let px = gx; px <= gx + 58; px += 14) R(nx, px, gy - 18, 2, 18, '#334155');
+      }
+    }
+
+    /* ================= STAGE 10: ORBITAL CITADEL (Low Orbit Command Apex) ================= */
+    else if (st.theme === 'orbital') {
+      /* LAYER 0 (FAR): Deep Starfield, Glowing Earth Limb Horizon & Orbital Nebula */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#02040d'); sky.addColorStop(0.55, '#07122b'); sky.addColorStop(1, '#0f2854');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+      for (let i = 0; i < 85; i++) {
+        fx.fillStyle = i % 5 === 0 ? '#7dd3fc' : i % 7 === 0 ? '#f472b6' : '#f8fafc';
+        fx.fillRect((rn() * LW) | 0, (rn() * (gy - 36)) | 0, i % 9 === 0 ? 2 : 1, 1);
+      }
+      /* Curved Glowing Blue Earth Limb */
+      ell(fx, 240, 290, 290, 136, '#0284c7'); ell(fx, 240, 296, 286, 132, '#1d4ed8');
+      ell(fx, 240, 304, 282, 128, '#0f172a');
+      /* LAYER 1 (MID): Solar-Wing Arrays, Orbital Ring Spires & Plasma Reactors */
+      for (let i = 0; i < 4; i++) {
+        const ox = i * 120 + 14;
+        R(mx, ox, 26, 20, gy - 26, '#1e293b'); R(mx, ox + 2, 26, 4, gy - 26, '#475569');
+        R(mx, ox + 24, 44, 72, 28, '#172554');
+        for (let sx = ox + 32; sx < ox + 94; sx += 12) R(mx, sx, 44, 1, 28, '#38bdf8');
+        R(mx, ox + 24, 57, 72, 2, '#7dd3fc');
+        R(mx, ox + 48, 72, 24, gy - 72, '#0f172a'); R(mx, ox + 54, 72, 12, gy - 72, '#6366f1'); R(mx, ox + 58, 72, 4, gy - 72, '#e0f2fe');
+      }
+      /* LAYER 2 (NEAR): Titanium Bulkheads, Holographic Consoles & Glowing Cyan Deck Conduit */
+      for (const sx of [16, 176, 336]) {
+        R(nx, sx - 1, gy - 44, 64, 44, '#090d1a'); R(nx, sx, gy - 43, 62, 43, '#1e293b');
+        R(nx, sx, gy - 43, 62, 3, '#64748b');
+        R(nx, sx + 8, gy - 34, 46, 16, '#020617');
+        R(nx, sx + 12, gy - 30, 18, 8, '#0284c7'); R(nx, sx + 34, gy - 30, 16, 8, '#a855f7');
+        R(nx, sx + 4, gy - 8, 54, 3, '#38bdf8');
+      }
+    }
+
+    /* ================= STAGE 6: THE IRON HEART (Dominion Central Reactor Core) ================= */
+    else {
+      /* LAYER 0 (FAR): Deep Obsidian-Crimson Reactor Vault & Recessed Hexagonal Armor */
+      const sky = fx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#0e0712'); sky.addColorStop(0.42, '#240c1a');
+      sky.addColorStop(0.8, '#4a121f'); sky.addColorStop(1, '#6e1922');
+      fx.fillStyle = sky; fx.fillRect(0, 0, LW, MH);
+
+      /* Hex-ribbed background containment walls */
+      for (let y = 16; y < gy; y += 22) {
+        R(fx, 0, y, LW, 2, '#1f0d17');
+        for (let x = ((y / 22 | 0) & 1) * 16; x < LW; x += 32) {
+          R(fx, x, y, 2, 22, '#1f0d17');
+          if (((x + y) % 5) === 0) R(fx, x + 8, y + 8, 12, 4, '#8f1d28');
+        }
+      }
+      /* Distant Central Reactor Containment Core */
+      for (const rx of [110, 350]) {
+        R(fx, rx, 0, 48, gy, '#1a0a12');
+        R(fx, rx + 8, 0, 32, gy, '#7a1622');
+        R(fx, rx + 16, 0, 16, gy, '#de4233');
+        R(fx, rx + 21, 0, 6, gy, '#ffbd6b');
+        for (let cy = 20; cy < gy; cy += 26) R(fx, rx - 4, cy, 56, 6, '#2e1c26');
+      }
+
+      /* LAYER 1 (MID): Monumental Angled Titanium Blast Ribs, Command Galleries & Plasma Columns */
+      R(mx, 0, 0, LW, 14, '#1b131c'); R(mx, 0, 14, LW, 2, '#5c4252');
+      for (let i = 0; i < 4; i++) {
+        const rx = i * 120;
+        /* Monumental Angled Titanium Structural Rib */
+        P(mx, [[rx, 14], [rx + 26, 14], [rx + 42, gy], [rx + 12, gy]], '#29202b');
+        P(mx, [[rx + 4, 14], [rx + 12, 14], [rx + 24, gy], [rx + 16, gy]], '#4d3e52');
+        /* Glowing Plasma Conduit Tube with Iron Collars */
+        R(mx, rx + 54, 16, 26, gy - 16, '#140b12');
+        R(mx, rx + 58, 16, 18, gy - 16, '#991b22');
+        R(mx, rx + 63, 16, 8, gy - 16, '#f97316');
+        for (let cy = 28; cy < gy - 14; cy += 24) {
+          R(mx, rx + 50, cy, 34, 6, '#362a38'); R(mx, rx + 52, cy, 30, 2, '#69546b');
+        }
+        /* Upper Command Balcony with Glowing Tactical Monitors */
+        R(mx, rx + 82, 92, 40, 10, '#2b222e'); R(mx, rx + 82, 92, 40, 2, '#735c75');
+        R(mx, rx + 86, 76, 14, 14, '#140c18'); R(mx, rx + 88, 78, 10, 10, '#ef4444');
+        R(mx, rx + 104, 76, 14, 14, '#140c18'); R(mx, rx + 106, 78, 10, 10, '#38bdf8');
+      }
+
+      /* LAYER 2 (NEAR): Armored Server Monoliths, Hazard Bulkheads & Hanging Power Cables */
+      for (const sx of [16, 176, 336]) {
+        R(nx, sx - 1, gy - 46, 62, 46, '#120a10');
+        R(nx, sx, gy - 45, 60, 45, '#2d2530');
+        R(nx, sx, gy - 45, 60, 3, '#635369');
+        /* Server bays & blinking indicator slots */
+        for (let by = gy - 38; by < gy - 12; by += 8) {
+          R(nx, sx + 6, by, 48, 5, '#17111a');
+          R(nx, sx + 10, by + 1, 6, 3, '#ef4444');
+          R(nx, sx + 20, by + 1, 14, 3, '#38bdf8');
+          R(nx, sx + 40, by + 1, 8, 3, '#f7bd39');
+        }
+        /* Hazard stripe base */
+        R(nx, sx + 2, gy - 7, 56, 4, '#f7bd39');
+        for (let cx2 = sx + 4; cx2 < sx + 56; cx2 += 8) R(nx, cx2, gy - 7, 4, 4, '#140d14');
+      }
+      /* Heavy bundled floor-to-ceiling cables */
+      for (const kx of [108, 268, 428]) {
+        R(nx, kx, 16, 8, gy - 16, '#1a121c'); R(nx, kx + 2, 16, 2, gy - 16, '#4d3a52');
+        R(nx, kx + 10, gy - 26, 28, 26, '#261d29');
+        R(nx, kx + 14, gy - 20, 20, 8, '#7f1d1d'); R(nx, kx + 18, gy - 18, 12, 4, '#f97316');
+      }
+    }
+
+    const res = {
+      w: LW,
+      far: ditherBgPS1(far),
+      mid: ditherLayerPS1(mid),
+      near: ditherLayerPS1(near)
+    };
+    return BGL[st.id] = res;
+  }
+
+  /* Backward-compatible 320x240 composite used by Arcade 94 Game Hub */
+  function getStageBg(st) {
+    if (BGC[st.id]) return BGC[st.id];
+    const L = getStageLayers(st);
+    const c = cnv(MW, MH), x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
+    x.drawImage(L.far, 0, 0, MW, MH, 0, 0, MW, MH);
+    x.drawImage(L.mid, 0, 0, MW, MH, 0, 0, MW, MH);
+    x.drawImage(L.near, 0, 0, MW, MH, 0, 0, MW, MH);
+    return BGC[st.id] = c;
+  }
+
+  /* --- SIX HANDCRAFTED, DATA-DRIVEN CAMPAIGN STAGES --- */
+  const STAGES = [
+    {
+      id: 0, name: 'HARBOR UPRISING', loc: 'PORT DELTA · SUNSET',
+      w: 1580, groundY: 204, theme: 'harbor', music: 1,
+      sky: ['#1b1138', '#7c2d52', '#f59e42'], gCol: ['#475569', '#334155', '#1e293b'],
+      bossName: 'IRON CRAB', bossType: 'crab', bossX: 1475, arenaX: 1260, cpX: 780,
+      rankS: 14000, rankA: 10500, rankB: 7500, rankC: 4500,
+      brief: 'DOMINION SEIZED PORT DELTA. CLEAR THE DOCKS & DESTROY THE IRON CRAB.',
+      plats: [
+        { x: 170, y: 168, w: 68 }, { x: 280, y: 144, w: 72 }, { x: 430, y: 164, w: 80 },
+        { x: 560, y: 138, w: 64 }, { x: 670, y: 166, w: 74 }, { x: 850, y: 158, w: 76 },
+        { x: 965, y: 130, w: 64 }, { x: 1080, y: 162, w: 82 }, { x: 1310, y: 156, w: 58 },
+        { x: 1420, y: 156, w: 58 }
+      ],
+      moving: [{ x: 605, y: 168, w: 42, dx: 40, dy: 0, spd: 1.3 }],
+      pits: [], hazards: [],
+      barrels: [{ x: 255, y: 186 }, { x: 525, y: 186 }, { x: 940, y: 186 }],
+      workers: [{ x: 310, y: 128 }, { x: 990, y: 114 }],
+      pickups: [
+        { x: 205, y: 154, k: 'wpn', v: 1 }, { x: 465, y: 150, k: 'med', v: 500 },
+        { x: 590, y: 124, k: 'gren', v: 3 }, { x: 765, y: 190, k: 'hp', v: 35 },
+        { x: 885, y: 144, k: 'wpn', v: 2 }, { x: 1120, y: 148, k: 'wpn', v: 3 },
+        { x: 1245, y: 190, k: 'hp', v: 40 }
+      ],
+      enemies: [
+        { x: 230, y: 180, t: 'rifle' }, { x: 340, y: 180, t: 'rifle' },
+        { x: 455, y: 140, t: 'gren' }, { x: 505, y: 180, t: 'shield' },
+        { x: 610, y: 114, t: 'rifle' }, { x: 695, y: 142, t: 'rifle' },
+        { x: 740, y: 105, t: 'drone' }, { x: 885, y: 134, t: 'gren' },
+        { x: 930, y: 180, t: 'mine' }, { x: 1030, y: 180, t: 'walker' },
+        { x: 1110, y: 138, t: 'rifle' }, { x: 1170, y: 100, t: 'drone' },
+        { x: 1210, y: 180, t: 'shield' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 1, name: 'NEON LOCKDOWN', loc: 'METRO SECTOR 4 · RAIN',
+      w: 1640, groundY: 204, theme: 'neon', music: 2,
+      sky: ['#070b1a', '#141e3e', '#283666'], gCol: ['#1e293b', '#0f172a', '#020617'],
+      bossName: 'RIOT ENGINE', bossType: 'riot', bossX: 1525, arenaX: 1320, cpX: 820,
+      rankS: 15500, rankA: 11500, rankB: 8200, rankC: 5000,
+      brief: 'INFILTRATE RAIN-SOAKED STREETS, SCALE ROOFTOPS & WRECK THE RIOT ENGINE.',
+      plats: [
+        { x: 140, y: 166, w: 72 }, { x: 245, y: 134, w: 88 }, { x: 390, y: 166, w: 68 },
+        { x: 495, y: 130, w: 94 }, { x: 645, y: 158, w: 76 }, { x: 765, y: 128, w: 60 },
+        { x: 890, y: 164, w: 82 }, { x: 1015, y: 132, w: 86 }, { x: 1155, y: 162, w: 76 },
+        { x: 1365, y: 154, w: 56 }, { x: 1475, y: 154, w: 56 }
+      ],
+      moving: [{ x: 615, y: 122, w: 40, dx: 0, dy: 34, spd: 1.5 }],
+      pits: [], hazards: [],
+      barrels: [{ x: 355, y: 186 }, { x: 960, y: 186 }],
+      workers: [{ x: 280, y: 118 }, { x: 1050, y: 116 }],
+      pickups: [
+        { x: 265, y: 120, k: 'wpn', v: 2 }, { x: 535, y: 116, k: 'wpn', v: 4 },
+        { x: 680, y: 144, k: 'shd', v: 1 }, { x: 810, y: 190, k: 'hp', v: 40 },
+        { x: 925, y: 150, k: 'gren', v: 3 }, { x: 1185, y: 148, k: 'wpn', v: 1 },
+        { x: 1300, y: 190, k: 'hp', v: 40 }
+      ],
+      enemies: [
+        { x: 210, y: 180, t: 'shield' }, { x: 285, y: 110, t: 'rifle' },
+        { x: 375, y: 95, t: 'drone' }, { x: 425, y: 142, t: 'gren' },
+        { x: 530, y: 106, t: 'turret' }, { x: 575, y: 180, t: 'mine' },
+        { x: 690, y: 90, t: 'drone' }, { x: 775, y: 180, t: 'rock' },
+        { x: 915, y: 140, t: 'rifle' }, { x: 990, y: 180, t: 'walker' },
+        { x: 1065, y: 108, t: 'gren' }, { x: 1135, y: 92, t: 'drone' },
+        { x: 1230, y: 180, t: 'shield' }, { x: 1275, y: 180, t: 'rock' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 2, name: 'ASHEN FOUNDRY', loc: 'SMELTER CORE · MOLTEN',
+      w: 1700, groundY: 204, theme: 'foundry', music: 3,
+      sky: ['#1c0b0e', '#591c1c', '#b45309'], gCol: ['#44403c', '#292524', '#1c1917'],
+      bossName: 'FURNACE TITAN', bossType: 'titan', bossX: 1590, arenaX: 1380, cpX: 860,
+      rankS: 17000, rankA: 12500, rankB: 9000, rankC: 5500,
+      brief: 'CROSS MOLTEN PITS, CONVEYORS & STEAM VENTS TO DISMANTLE FURNACE TITAN.',
+      plats: [
+        { x: 150, y: 168, w: 68 }, { x: 255, y: 150, w: 70, conv: 36 },
+        { x: 430, y: 162, w: 76 }, { x: 540, y: 136, w: 72, conv: -36 },
+        { x: 705, y: 166, w: 68 }, { x: 805, y: 144, w: 60 },
+        { x: 940, y: 162, w: 78, conv: 42 }, { x: 1110, y: 146, w: 70 },
+        { x: 1225, y: 168, w: 72 }, { x: 1415, y: 156, w: 54 }, { x: 1535, y: 156, w: 54 }
+      ],
+      moving: [
+        { x: 345, y: 168, w: 46, dx: 45, dy: 0, spd: 1.4 },
+        { x: 1040, y: 164, w: 44, dx: 36, dy: -16, spd: 1.5 }
+      ],
+      pits: [{ x: 335, w: 85, k: 'lava' }, { x: 1025, w: 80, k: 'lava' }],
+      hazards: [
+        { x: 470, y: 184, w: 18, h: 20, k: 'steam', per: 3.0, on: 1.2 },
+        { x: 750, y: 184, w: 18, h: 20, k: 'steam', per: 2.8, on: 1.1 },
+        { x: 1190, y: 184, w: 18, h: 20, k: 'steam', per: 2.6, on: 1.1 }
+      ],
+      barrels: [{ x: 640, y: 186 }, { x: 1290, y: 186 }],
+      workers: [{ x: 570, y: 120 }, { x: 1135, y: 130 }],
+      pickups: [
+        { x: 180, y: 154, k: 'wpn', v: 5 }, { x: 460, y: 148, k: 'med', v: 600 },
+        { x: 690, y: 152, k: 'wpn', v: 3 }, { x: 850, y: 190, k: 'hp', v: 45 },
+        { x: 970, y: 148, k: 'gren', v: 3 }, { x: 1255, y: 154, k: 'wpn', v: 4 },
+        { x: 1355, y: 190, k: 'hp', v: 45 }
+      ],
+      enemies: [
+        { x: 220, y: 180, t: 'rifle' }, { x: 280, y: 126, t: 'gren' },
+        { x: 455, y: 138, t: 'rifle' }, { x: 530, y: 180, t: 'mine' },
+        { x: 600, y: 180, t: 'walker' }, { x: 720, y: 142, t: 'turret' },
+        { x: 785, y: 95, t: 'drone' }, { x: 915, y: 180, t: 'shield' },
+        { x: 965, y: 138, t: 'rock' }, { x: 1140, y: 122, t: 'gren' },
+        { x: 1230, y: 180, t: 'walker' }, { x: 1310, y: 180, t: 'rifle' }
+      ],
+      hasVehicle: false
+    },
+    {
+      id: 3, name: 'FROSTLINE ASSAULT', loc: 'ALPINE RELAY · SNOW',
+      w: 1780, groundY: 204, theme: 'frost', music: 4,
+      sky: ['#0f2547', '#3b6ea5', '#dbeafe'], gCol: ['#cbd5e1', '#94a3b8', '#475569'],
+      bossName: 'WHITEOUT GUNSHIP', bossType: 'gunship', bossX: 1640, arenaX: 1460, cpX: 900,
+      rankS: 18500, rankA: 13500, rankB: 9600, rankC: 6000,
+      brief: 'DEPLOY THE MFX-7 BULLDOG ACROSS FROZEN PEAKS & DOWN WHITEOUT GUNSHIP!',
+      plats: [
+        { x: 160, y: 168, w: 78, ice: 1 }, { x: 340, y: 152, w: 80, ice: 1 },
+        { x: 540, y: 164, w: 86 }, { x: 710, y: 138, w: 72 },
+        { x: 960, y: 164, w: 84, ice: 1 }, { x: 1120, y: 140, w: 76 },
+        { x: 1270, y: 164, w: 84 }, { x: 1495, y: 152, w: 62 }, { x: 1625, y: 152, w: 62 }
+      ],
+      moving: [{ x: 645, y: 158, w: 46, dx: 0, dy: 38, spd: 1.3 }],
+      pits: [{ x: 455, w: 62, k: 'chasm' }, { x: 1065, w: 54, k: 'chasm' }],
+      hazards: [],
+      barrels: [{ x: 590, y: 186 }, { x: 1200, y: 186 }],
+      workers: [{ x: 740, y: 122 }, { x: 1150, y: 124 }],
+      pickups: [
+        { x: 195, y: 154, k: 'wpn', v: 1 }, { x: 575, y: 150, k: 'wpn', v: 3 },
+        { x: 735, y: 124, k: 'med', v: 700 }, { x: 890, y: 190, k: 'hp', v: 45 },
+        { x: 995, y: 150, k: 'gren', v: 3 }, { x: 1300, y: 150, k: 'wpn', v: 2 },
+        { x: 1435, y: 190, k: 'hp', v: 45 }
+      ],
+      enemies: [
+        { x: 230, y: 180, t: 'rifle' }, { x: 375, y: 128, t: 'rock' },
+        { x: 550, y: 180, t: 'shield' }, { x: 615, y: 95, t: 'drone' },
+        { x: 760, y: 180, t: 'walker' }, { x: 830, y: 180, t: 'mine' },
+        { x: 985, y: 140, t: 'gren' }, { x: 1020, y: 96, t: 'drone' },
+        { x: 1170, y: 180, t: 'walker' }, { x: 1250, y: 180, t: 'rock' },
+        { x: 1320, y: 140, t: 'rifle' }, { x: 1390, y: 180, t: 'shield' }
+      ],
+      hasVehicle: true, vehX: 255
+    },

@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Arcade94 Source Reader</title>
+
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080d18;
+      --background: #080d18;
       --panel: #111a2c;
+      --panel-light: #17243a;
       --line: #314563;
       --gold: #f5c451;
       --blue: #65cfff;
@@ -18,14 +20,16 @@
       --muted: #aab9ce;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
       background:
         radial-gradient(circle at 50% 0%, #193154 0%, transparent 43%),
-        linear-gradient(180deg, #0b1120, var(--bg));
+        linear-gradient(180deg, #0b1120, var(--background));
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
     }
@@ -40,7 +44,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       background: rgba(17, 26, 44, 0.96);
-      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
     }
 
     h1 {
@@ -59,19 +63,8 @@
       text-align: center;
     }
 
-    .instructions {
-      margin: 0 0 18px;
-      padding: 14px 16px;
-      border-left: 4px solid var(--blue);
-      border-radius: 8px;
-      background: rgba(101,207,255,.08);
-      line-height: 1.55;
-    }
-
-    .instructions b { color: #dff6ff; }
-
     .status {
-      padding: 13px 15px;
+      padding: 14px 15px;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: #0a1323;
@@ -81,25 +74,32 @@
 
     .status.good {
       border-color: #2f9f6b;
+      background: rgba(47, 159, 107, 0.11);
       color: #cdf8e1;
     }
 
     .status.bad {
       border-color: #bb555d;
+      background: rgba(187, 85, 93, 0.11);
       color: #ffd7da;
     }
 
     .meta {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 9px;
       margin-top: 14px;
     }
 
+    .meta[hidden] {
+      display: none;
+    }
+
     .meta div {
+      min-width: 0;
       padding: 11px;
       border-radius: 9px;
-      background: #17243a;
+      background: var(--panel-light);
       overflow-wrap: anywhere;
     }
 
@@ -108,8 +108,18 @@
       margin-bottom: 4px;
       color: var(--blue);
       font-size: 11px;
-      letter-spacing: .7px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
+    }
+
+    .help {
+      margin-top: 15px;
+      padding: 13px 14px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      background: rgba(101, 207, 255, 0.08);
+      color: #dff6ff;
+      line-height: 1.5;
     }
 
     pre {
@@ -128,7 +138,9 @@
       tab-size: 2;
     }
 
-    pre.show { display: block; }
+    pre.show {
+      display: block;
+    }
 
     footer {
       margin-top: 15px;
@@ -138,34 +150,32 @@
     }
 
     @media (max-width: 680px) {
-      main { margin-top: 12px; }
-      .panel { padding: 15px; }
-      .meta { grid-template-columns: 1fr; }
+      main {
+        margin-top: 12px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
     <section class="panel">
       <h1>ARCADE94 SOURCE READER</h1>
 
       <p class="subtitle">
-        This page reconstructs the verified Arcade94 source from the 10 numbered
-        files already stored in the GitHub repository.
+        This page reconstructs and verifies the complete Arcade94 source from
+        the 10 numbered source files in the GitHub repository.
       </p>
 
-      <div class="instructions">
-        <b>Android upload instructions:</b><br>
-        1. Download this page as <b>Arcade94_Source_Reader.html</b>.<br>
-        2. Open the Arcade_94_v47 repository in Chrome.<br>
-        3. Enable <b>Desktop site</b>.<br>
-        4. Tap <b>Add file → Upload files</b>.<br>
-        5. Select this HTML file and commit it directly to <b>main</b>.<br>
-        6. Send the resulting GitHub file link in the chat.<br><br>
-        This reader does not alter the original game or any source part.
-      </div>
-
-      <div id="status" class="status">
+      <div id="status" class="status" aria-live="polite">
         Loading and checking the 10 Arcade94 source parts…
       </div>
 
@@ -174,21 +184,29 @@
           <strong>Parts loaded</strong>
           <span id="partCount">0 of 10</span>
         </div>
+
         <div>
           <strong>Source lines</strong>
           <span id="lineCount">Checking…</span>
         </div>
+
         <div>
           <strong>Source checksum</strong>
           <span id="checksum">Checking…</span>
         </div>
       </div>
 
+      <div class="help">
+        When successful, this page will show
+        <b>10 of 10 parts</b>, <b>18,402 source lines</b> and a green
+        <b>Source verified</b> message.
+      </div>
+
       <pre id="output"></pre>
     </section>
 
     <footer>
-      Read-only source access for the Arcade94 v48 expansion process.
+      Read-only source access for the Arcade94 v48 expansion.
     </footer>
   </main>
 
@@ -199,30 +217,41 @@
       const OWNER = "hermy41";
       const REPOSITORY = "Arcade_94_v47";
       const BRANCH = "main";
-      const PARTS = 10;
+
+      const TOTAL_PARTS = 10;
       const EXPECTED_LINES = 18402;
+
       const EXPECTED_HASH =
         "17f8c708a25f9d1fb2500e3ffc81808e5f0e6f2aae631a46bc080080683347f2";
-      const MARKER = "===== SOURCE STARTS ON THE NEXT LINE =====";
+
+      const SOURCE_MARKER =
+        "===== SOURCE STARTS ON THE NEXT LINE =====";
 
       const statusBox = document.getElementById("status");
       const metaBox = document.getElementById("meta");
-      const partCount = document.getElementById("partCount");
-      const lineCount = document.getElementById("lineCount");
+      const partCountBox = document.getElementById("partCount");
+      const lineCountBox = document.getElementById("lineCount");
       const checksumBox = document.getElementById("checksum");
-      const output = document.getElementById("output");
+      const outputBox = document.getElementById("output");
 
-      function partUrl(number) {
-        const n = String(number).padStart(2, "0");
+      function getPartUrl(number) {
+        const partNumber = String(number).padStart(2, "0");
+
         return (
           "https://raw.githubusercontent.com/" +
-          OWNER + "/" + REPOSITORY + "/" + BRANCH +
-          "/Arcade94_Source_Part_" + n + "_of_10.txt"
+          OWNER +
+          "/" +
+          REPOSITORY +
+          "/" +
+          BRANCH +
+          "/Arcade94_Source_Part_" +
+          partNumber +
+          "_of_10.txt"
         );
       }
 
       function removePartHeader(text, number) {
-        const markerIndex = text.indexOf(MARKER);
+        const markerIndex = text.indexOf(SOURCE_MARKER);
 
         if (markerIndex < 0) {
           throw new Error(
@@ -231,193 +260,276 @@
         }
 
         const header = text.slice(0, markerIndex);
-        const hashMatch = header.match(/SOURCE SHA-256:\s*([a-f0-9]{64})/i);
 
-        if (!hashMatch) {
+        const checksumMatch = header.match(
+          /SOURCE SHA-256:\s*([a-f0-9]{64})/i
+        );
+
+        if (!checksumMatch) {
           throw new Error(
-            "Checksum header is missing from part " + number + "."
+            "Checksum information is missing from part " + number + "."
           );
         }
 
-        if (hashMatch[1].toLowerCase() !== EXPECTED_HASH) {
+        if (checksumMatch[1].toLowerCase() !== EXPECTED_HASH) {
           throw new Error(
             "Part " + number + " belongs to a different Arcade94 source."
           );
         }
 
-        let source = text.slice(markerIndex + MARKER.length);
+        let sourceText = text.slice(
+          markerIndex + SOURCE_MARKER.length
+        );
 
-        if (source.startsWith("\r\n")) source = source.slice(2);
-        else if (source.startsWith("\n")) source = source.slice(1);
+        if (sourceText.startsWith("\r\n")) {
+          sourceText = sourceText.slice(2);
+        } else if (sourceText.startsWith("\n")) {
+          sourceText = sourceText.slice(1);
+        }
 
-        return source;
+        return sourceText;
       }
 
-      async function sha256(text) {
-        if (!window.crypto || !window.crypto.subtle) {
+      async function calculateSha256(text) {
+        if (
+          !window.crypto ||
+          !window.crypto.subtle ||
+          typeof TextEncoder === "undefined"
+        ) {
           return "unavailable";
         }
 
         const bytes = new TextEncoder().encode(text);
-        const digest = await crypto.subtle.digest("SHA-256", bytes);
+
+        const digest = await window.crypto.subtle.digest(
+          "SHA-256",
+          bytes
+        );
 
         return Array.from(new Uint8Array(digest))
           .map(byte => byte.toString(16).padStart(2, "0"))
           .join("");
       }
 
-      function clampInteger(value, minimum, maximum, fallback) {
+      function parseInteger(value, minimum, maximum, fallback) {
         const parsed = Number.parseInt(value, 10);
 
-        if (!Number.isFinite(parsed)) return fallback;
-        return Math.max(minimum, Math.min(maximum, parsed));
+        if (!Number.isFinite(parsed)) {
+          return fallback;
+        }
+
+        return Math.max(
+          minimum,
+          Math.min(maximum, parsed)
+        );
       }
 
-      function showRequestedSource(source) {
-        const params = new URLSearchParams(location.search);
+      function showSourceSection(source) {
+        const params = new URLSearchParams(window.location.search);
         const lines = source.split("\n");
-        const findText = params.get("find");
 
-        let firstLine = clampInteger(
+        const searchText = params.get("find");
+
+        let firstLine = parseInteger(
           params.get("from"),
           1,
           lines.length,
           1
         );
 
-        let lastLine = clampInteger(
+        let lastLine = parseInteger(
           params.get("to"),
           firstLine,
           lines.length,
           Math.min(lines.length, firstLine + 199)
         );
 
-        if (findText) {
-          const search = findText.toLowerCase();
-          const occurrence = clampInteger(
+        if (searchText) {
+          const lowercaseSearch = searchText.toLowerCase();
+
+          const requestedOccurrence = parseInteger(
             params.get("occurrence"),
             1,
             999,
             1
           );
 
-          let found = -1;
-          let seen = 0;
+          let matchingLine = -1;
+          let occurrenceCount = 0;
 
-          for (let i = 0; i < lines.length; i++) {
-            if (lines[i].toLowerCase().includes(search)) {
-              seen++;
+          for (let index = 0; index < lines.length; index++) {
+            if (
+              lines[index]
+                .toLowerCase()
+                .includes(lowercaseSearch)
+            ) {
+              occurrenceCount++;
 
-              if (seen === occurrence) {
-                found = i;
+              if (occurrenceCount === requestedOccurrence) {
+                matchingLine = index;
                 break;
               }
             }
           }
 
-          if (found < 0) {
-            output.textContent =
+          if (matchingLine < 0) {
+            outputBox.textContent =
               "SEARCH TEXT NOT FOUND\n\n" +
-              "Query: " + findText;
-            output.classList.add("show");
+              "Query: " +
+              searchText;
+
+            outputBox.classList.add("show");
             return;
           }
 
-          const around = clampInteger(
+          const surroundingLines = parseInteger(
             params.get("around"),
             10,
             500,
             100
           );
 
-          firstLine = Math.max(1, found + 1 - around);
-          lastLine = Math.min(lines.length, found + 1 + around);
+          firstLine = Math.max(
+            1,
+            matchingLine + 1 - surroundingLines
+          );
+
+          lastLine = Math.min(
+            lines.length,
+            matchingLine + 1 + surroundingLines
+          );
         }
 
-        const selected = lines.slice(firstLine - 1, lastLine);
+        const selectedLines = lines.slice(
+          firstLine - 1,
+          lastLine
+        );
 
-        output.textContent =
+        outputBox.textContent =
           "ARCADE94 SOURCE LINES " +
-          firstLine + " TO " + lastLine + "\n" +
+          firstLine +
+          " TO " +
+          lastLine +
+          "\n" +
           "============================================================\n" +
-          selected.join("\n");
+          selectedLines.join("\n");
 
-        output.classList.add("show");
+        outputBox.classList.add("show");
       }
 
       async function loadSource() {
         try {
-          const requests = [];
+          metaBox.hidden = false;
 
-          for (let i = 1; i <= PARTS; i++) {
-            requests.push(
-              fetch(partUrl(i), { cache: "no-store" })
-                .then(response => {
-                  if (!response.ok) {
-                    throw new Error(
-                      "Part " + i + " returned HTTP " + response.status + "."
-                    );
-                  }
+          const sourceParts = [];
 
-                  return response.text();
-                })
-                .then(text => {
-                  partCount.textContent = i + " of " + PARTS;
-                  return removePartHeader(text, i);
-                })
+          for (
+            let partNumber = 1;
+            partNumber <= TOTAL_PARTS;
+            partNumber++
+          ) {
+            statusBox.textContent =
+              "Loading Arcade94 source part " +
+              partNumber +
+              " of " +
+              TOTAL_PARTS +
+              "…";
+
+            const response = await fetch(
+              getPartUrl(partNumber),
+              {
+                cache: "no-store"
+              }
             );
+
+            if (!response.ok) {
+              throw new Error(
+                "Part " +
+                partNumber +
+                " returned HTTP " +
+                response.status +
+                "."
+              );
+            }
+
+            const partText = await response.text();
+
+            sourceParts.push(
+              removePartHeader(partText, partNumber)
+            );
+
+            partCountBox.textContent =
+              partNumber + " of " + TOTAL_PARTS;
           }
 
-          const sourceParts = await Promise.all(requests);
-          const source = sourceParts.join("");
-          const lines = source.split("\n");
-          const hash = await sha256(source);
+          statusBox.textContent =
+            "Reconstructing and checking the complete source…";
 
-          metaBox.hidden = false;
-          partCount.textContent = PARTS + " of " + PARTS;
-          lineCount.textContent = lines.length.toLocaleString();
-          checksumBox.textContent = hash;
+          const completeSource = sourceParts.join("");
+          const sourceLines = completeSource.split("\n");
+          const calculatedHash =
+            await calculateSha256(completeSource);
 
-          if (lines.length !== EXPECTED_LINES) {
+          partCountBox.textContent =
+            TOTAL_PARTS + " of " + TOTAL_PARTS;
+
+          lineCountBox.textContent =
+            sourceLines.length.toLocaleString();
+
+          checksumBox.textContent = calculatedHash;
+
+          if (sourceLines.length !== EXPECTED_LINES) {
             throw new Error(
-              "The reconstructed source has " +
-              lines.length +
+              "The reconstructed source contains " +
+              sourceLines.length +
               " lines instead of " +
               EXPECTED_LINES +
               "."
             );
           }
 
-          if (hash !== "unavailable" && hash !== EXPECTED_HASH) {
+          if (
+            calculatedHash !== "unavailable" &&
+            calculatedHash !== EXPECTED_HASH
+          ) {
             throw new Error(
               "The reconstructed source checksum does not match the verified original."
             );
           }
 
+          const expectedFileEnding =
+            "<" + "/script></body></html>";
+
           if (
-            !source.startsWith("<!DOCTYPE html>") ||
-            !source.includes("PACIFIC WINGS") ||
-            !source.includes("METAL FURY") ||
-            !source.includes("SUPER LOLO") ||
-            !source.trimEnd().endsWith("</script></body></html>")
+            !completeSource.startsWith("<!DOCTYPE html>") ||
+            !completeSource.includes("PACIFIC WINGS") ||
+            !completeSource.includes("METAL FURY") ||
+            !completeSource.includes("SUPER LOLO") ||
+            !completeSource
+              .trimEnd()
+              .endsWith(expectedFileEnding)
           ) {
             throw new Error(
-              "The reconstructed file failed the Arcade94 structure check."
+              "The reconstructed source failed the Arcade94 structure check."
             );
           }
 
           statusBox.className = "status good";
+
           statusBox.textContent =
             "Source verified. All 18,402 lines are available for read-only inspection.";
 
-          showRequestedSource(source);
+          showSourceSection(completeSource);
         } catch (error) {
           statusBox.className = "status bad";
+
           statusBox.textContent =
             "Reader error: " +
-            (error && error.message
-              ? error.message
-              : "The source could not be reconstructed.");
+            (
+              error && error.message
+                ? error.message
+                : "The source could not be reconstructed."
+            );
         }
       }
 

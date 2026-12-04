@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Arcade94 Source Reader</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: #111a2c;
+      --line: #314563;
+      --gold: #f5c451;
+      --blue: #65cfff;
+      --green: #5bdd9a;
+      --red: #ff7676;
+      --text: #eef5ff;
+      --muted: #aab9ce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, #193154 0%, transparent 43%),
+        linear-gradient(180deg, #0b1120, var(--bg));
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(980px, calc(100% - 24px));
+      margin: 24px auto 40px;
+    }
+
+    .panel {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(17, 26, 44, 0.96);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(26px, 6vw, 44px);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 9px auto 20px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .instructions {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      background: rgba(101,207,255,.08);
+      line-height: 1.55;
+    }
+
+    .instructions b { color: #dff6ff; }
+
+    .status {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a1323;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status.good {
+      border-color: #2f9f6b;
+      color: #cdf8e1;
+    }
+
+    .status.bad {
+      border-color: #bb555d;
+      color: #ffd7da;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .meta div {
+      padding: 11px;
+      border-radius: 9px;
+      background: #17243a;
+      overflow-wrap: anywhere;
+    }
+
+    .meta strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--blue);
+      font-size: 11px;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    pre {
+      display: none;
+      margin: 18px 0 0;
+      padding: 16px;
+      max-height: 70vh;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #050a12;
+      color: #e8f1ff;
+      font: 12px/1.48 Consolas, Monaco, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      tab-size: 2;
+    }
+
+    pre.show { display: block; }
+
+    footer {
+      margin-top: 15px;
+      color: #8292a8;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 680px) {
+      main { margin-top: 12px; }
+      .panel { padding: 15px; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>ARCADE94 SOURCE READER</h1>
+
+      <p class="subtitle">
+        This page reconstructs the verified Arcade94 source from the 10 numbered
+        files already stored in the GitHub repository.
+      </p>
+
+      <div class="instructions">
+        <b>Android upload instructions:</b><br>
+        1. Download this page as <b>Arcade94_Source_Reader.html</b>.<br>
+        2. Open the Arcade_94_v47 repository in Chrome.<br>
+        3. Enable <b>Desktop site</b>.<br>
+        4. Tap <b>Add file → Upload files</b>.<br>
+        5. Select this HTML file and commit it directly to <b>main</b>.<br>
+        6. Send the resulting GitHub file link in the chat.<br><br>
+        This reader does not alter the original game or any source part.
+      </div>
+
+      <div id="status" class="status">
+        Loading and checking the 10 Arcade94 source parts…
+      </div>
+
+      <div id="meta" class="meta" hidden>
+        <div>
+          <strong>Parts loaded</strong>
+          <span id="partCount">0 of 10</span>
+        </div>
+        <div>
+          <strong>Source lines</strong>
+          <span id="lineCount">Checking…</span>
+        </div>
+        <div>
+          <strong>Source checksum</strong>
+          <span id="checksum">Checking…</span>
+        </div>
+      </div>
+
+      <pre id="output"></pre>
+    </section>
+
+    <footer>
+      Read-only source access for the Arcade94 v48 expansion process.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const OWNER = "hermy41";
+      const REPOSITORY = "Arcade_94_v47";
+      const BRANCH = "main";
+      const PARTS = 10;
+      const EXPECTED_LINES = 18402;
+      const EXPECTED_HASH =
+        "17f8c708a25f9d1fb2500e3ffc81808e5f0e6f2aae631a46bc080080683347f2";
+      const MARKER = "===== SOURCE STARTS ON THE NEXT LINE =====";
+
+      const statusBox = document.getElementById("status");
+      const metaBox = document.getElementById("meta");
+      const partCount = document.getElementById("partCount");
+      const lineCount = document.getElementById("lineCount");
+      const checksumBox = document.getElementById("checksum");
+      const output = document.getElementById("output");
+
+      function partUrl(number) {
+        const n = String(number).padStart(2, "0");
+        return (
+          "https://raw.githubusercontent.com/" +
+          OWNER + "/" + REPOSITORY + "/" + BRANCH +
+          "/Arcade94_Source_Part_" + n + "_of_10.txt"
+        );
+      }
+
+      function removePartHeader(text, number) {
+        const markerIndex = text.indexOf(MARKER);
+
+        if (markerIndex < 0) {
+          throw new Error(
+            "Source marker is missing from part " + number + "."
+          );
+        }
+
+        const header = text.slice(0, markerIndex);
+        const hashMatch = header.match(/SOURCE SHA-256:\s*([a-f0-9]{64})/i);
+
+        if (!hashMatch) {
+          throw new Error(
+            "Checksum header is missing from part " + number + "."
+          );
+        }
+
+        if (hashMatch[1].toLowerCase() !== EXPECTED_HASH) {
+          throw new Error(
+            "Part " + number + " belongs to a different Arcade94 source."
+          );
+        }
+
+        let source = text.slice(markerIndex + MARKER.length);
+
+        if (source.startsWith("\r\n")) source = source.slice(2);
+        else if (source.startsWith("\n")) source = source.slice(1);
+
+        return source;
+      }
+
+      async function sha256(text) {
+        if (!window.crypto || !window.crypto.subtle) {
+          return "unavailable";
+        }
+
+        const bytes = new TextEncoder().encode(text);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+
+        return Array.from(new Uint8Array(digest))
+          .map(byte => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function clampInteger(value, minimum, maximum, fallback) {
+        const parsed = Number.parseInt(value, 10);
+
+        if (!Number.isFinite(parsed)) return fallback;
+        return Math.max(minimum, Math.min(maximum, parsed));
+      }
+
+      function showRequestedSource(source) {
+        const params = new URLSearchParams(location.search);
+        const lines = source.split("\n");
+        const findText = params.get("find");
+
+        let firstLine = clampInteger(
+          params.get("from"),
+          1,
+          lines.length,
+          1
+        );
+
+        let lastLine = clampInteger(
+          params.get("to"),
+          firstLine,
+          lines.length,
+          Math.min(lines.length, firstLine + 199)
+        );
+
+        if (findText) {
+          const search = findText.toLowerCase();
+          const occurrence = clampInteger(
+            params.get("occurrence"),
+            1,
+            999,
+            1
+          );
+
+          let found = -1;
+          let seen = 0;
+
+          for (let i = 0; i < lines.length; i++) {
+            if (lines[i].toLowerCase().includes(search)) {
+              seen++;
+
+              if (seen === occurrence) {
+                found = i;
+                break;
+              }
+            }
+          }
+
+          if (found < 0) {
+            output.textContent =
+              "SEARCH TEXT NOT FOUND\n\n" +
+              "Query: " + findText;
+            output.classList.add("show");
+            return;
+          }
+
+          const around = clampInteger(
+            params.get("around"),
+            10,
+            500,
+            100
+          );
+
+          firstLine = Math.max(1, found + 1 - around);
+          lastLine = Math.min(lines.length, found + 1 + around);
+        }
+
+        const selected = lines.slice(firstLine - 1, lastLine);
+
+        output.textContent =
+          "ARCADE94 SOURCE LINES " +
+          firstLine + " TO " + lastLine + "\n" +
+          "============================================================\n" +
+          selected.join("\n");
+
+        output.classList.add("show");
+      }
+
+      async function loadSource() {
+        try {
+          const requests = [];
+
+          for (let i = 1; i <= PARTS; i++) {
+            requests.push(
+              fetch(partUrl(i), { cache: "no-store" })
+                .then(response => {
+                  if (!response.ok) {
+                    throw new Error(
+                      "Part " + i + " returned HTTP " + response.status + "."
+                    );
+                  }
+
+                  return response.text();
+                })
+                .then(text => {
+                  partCount.textContent = i + " of " + PARTS;
+                  return removePartHeader(text, i);
+                })
+            );
+          }
+
+          const sourceParts = await Promise.all(requests);
+          const source = sourceParts.join("");
+          const lines = source.split("\n");
+          const hash = await sha256(source);
+
+          metaBox.hidden = false;
+          partCount.textContent = PARTS + " of " + PARTS;
+          lineCount.textContent = lines.length.toLocaleString();
+          checksumBox.textContent = hash;
+
+          if (lines.length !== EXPECTED_LINES) {
+            throw new Error(
+              "The reconstructed source has " +
+              lines.length +
+              " lines instead of " +
+              EXPECTED_LINES +
+              "."
+            );
+          }
+
+          if (hash !== "unavailable" && hash !== EXPECTED_HASH) {
+            throw new Error(
+              "The reconstructed source checksum does not match the verified original."
+            );
+          }
+
+          if (
+            !source.startsWith("<!DOCTYPE html>") ||
+            !source.includes("PACIFIC WINGS") ||
+            !source.includes("METAL FURY") ||
+            !source.includes("SUPER LOLO") ||
+            !source.trimEnd().endsWith("</script></body></html>")
+          ) {
+            throw new Error(
+              "The reconstructed file failed the Arcade94 structure check."
+            );
+          }
+
+          statusBox.className = "status good";
+          statusBox.textContent =
+            "Source verified. All 18,402 lines are available for read-only inspection.";
+
+          showRequestedSource(source);
+        } catch (error) {
+          statusBox.className = "status bad";
+          statusBox.textContent =
+            "Reader error: " +
+            (error && error.message
+              ? error.message
+              : "The source could not be reconstructed.");
+        }
+      }
+
+      loadSource();
+    })();
+  </script>
+</body>
+</html>

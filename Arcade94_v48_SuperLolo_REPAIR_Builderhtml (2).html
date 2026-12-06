@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade94 v48 Super Lolo Repair Builder v3</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#10192b;--panel2:#17243a;--line:#314563;--gold:#f5c451;--blue:#65cfff;--green:#5bdd9a;--red:#ff7676;--text:#eef5ff;--muted:#aab9ce}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#17365f 0%,transparent 42%),linear-gradient(180deg,#08101f,var(--bg));color:var(--text);font-family:Arial,Helvetica,sans-serif}
+main{width:min(920px,calc(100% - 24px));margin:22px auto 40px}
+.card{border:1px solid var(--line);border-radius:18px;background:rgba(16,25,43,.96);box-shadow:0 20px 60px rgba(0,0,0,.38);padding:20px}
+h1{margin:0;text-align:center;color:var(--gold);font-size:clamp(24px,6vw,42px);letter-spacing:1px}
+.sub{max-width:760px;margin:10px auto 18px;color:var(--muted);line-height:1.55;text-align:center}
+.notice{margin:14px 0;padding:13px 15px;border-left:4px solid var(--blue);border-radius:9px;background:rgba(101,207,255,.08);line-height:1.55}
+.warn{border-left-color:var(--gold);background:rgba(245,196,81,.1)}
+.steps{display:grid;gap:9px;margin:14px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 48px;border-radius:11px;background:var(--panel2);line-height:1.45}
+.steps li:before{content:counter(s);position:absolute;left:10px;top:9px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#211800;font-weight:900}
+button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#fbd773,#dba52b);box-shadow:0 4px 0 #936710;color:#211800;font-size:15px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.5;filter:grayscale(.7);cursor:not-allowed}
+.status{margin-top:15px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0a1323;color:var(--muted);line-height:1.55;white-space:pre-wrap}
+.status.good{border-color:#2f9f6b;background:rgba(47,159,107,.12);color:#cdf8e1}
+.status.bad{border-color:#bb555d;background:rgba(187,85,93,.12);color:#ffd7da}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.meta div{padding:10px;border-radius:9px;background:#17243a;overflow-wrap:anywhere}
+.meta strong{display:block;margin-bottom:4px;color:var(--blue);font-size:11px;letter-spacing:.7px;text-transform:uppercase}
+small{color:var(--muted)}
+@media(max-width:680px){.card{padding:15px}.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+<h1>ARCADE94 v48 SUPER LOLO REPAIR BUILDER v3</h1>
+<p class="sub">This corrected builder creates a safer Super Lolo v48 file from your verified v47 GitHub source parts. It fixes the false “Unexpected string” safety-check error.</p>
+
+<div class="notice warn">
+<b>Important:</b> delete the previous black-screen v48 file. This builder creates a new repaired file and does not change your original v47 file.
+</div>
+
+<ol class="steps">
+<li>Open this builder through GitHub Pages.</li>
+<li>Wait for the green source-verified message.</li>
+<li>Tap <b>Build Repaired Super Lolo v48 File</b>.</li>
+<li>Open the downloaded <b>Arcade_94_v48_SuperLolo_REPAIRED.html</b>.</li>
+<li>Test the gamehub first, then open Super Lolo.</li>
+</ol>
+
+<button id="build" disabled>Build Repaired Super Lolo v48 File</button>
+
+<div id="status" class="status">Loading verified Arcade94 source parts from GitHub…</div>
+
+<div class="meta">
+<div><strong>Parts loaded</strong><span id="mParts">0 of 10</span></div>
+<div><strong>Source lines</strong><span id="mLines">Checking…</span></div>
+<div><strong>Patch mode</strong><span>Super Lolo repaired stage 1 v3</span></div>
+</div>
+
+<p><small>
+This repaired Stage 1 upgrades only Super Lolo. Pacific Wings and Metal Fury stay unchanged until their own tested builders.
+</small></p>
+</section>
+</main>
+
+<script>
+(() => {
+"use strict";
+
+const OWNER = "hermy41";
+const REPO = "Arcade_94_v47";
+const BRANCH = "main";
+const TOTAL_PARTS = 10;
+const EXPECTED_HASH = "17f8c708a25f9d1fb2500e3ffc81808e5f0e6f2aae631a46bc080080683347f2";
+const MARKER = "===== SOURCE STARTS ON THE NEXT LINE =====";
+const END_TAG = "<" + "/script></body></html>";
+
+const buildBtn = document.getElementById("build");
+const statusBox = document.getElementById("status");
+const mParts = document.getElementById("mParts");
+const mLines = document.getElementById("mLines");
+
+let BASE_SOURCE = "";
+
+function setStatus(kind, msg){
+  statusBox.className = "status" + (kind ? " " + kind : "");
+  statusBox.textContent = msg;
+}
+
+function partUrl(n){
+  return "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/Arcade94_Source_Part_" + String(n).padStart(2, "0") + "_of_10.txt";
+}
+
+function splitLines(src){
+  const lines = src.split("\n");
+  if(lines.length && lines[lines.length - 1] === "") lines.pop();
+  return lines;
+}
+
+async function sha256(text){
+  if(!window.crypto || !window.crypto.subtle || typeof TextEncoder === "undefined") return "unavailable";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function count(haystack, needle){
+  let found = 0, pos = 0;
+  while((pos = haystack.indexOf(needle, pos)) >= 0){
+    found++;
+    pos += needle.length;
+  }
+  return found;
+}
+
+function replaceOnce(src, needle, repl, label){
+  const found = count(src, needle);
+  if(found !== 1) throw new Error(label + " expected once, found " + found + ".");
+  return src.replace(needle, repl);
+}
+
+function replaceAllExact(src, needle, repl, label, expected){
+  const found = count(src, needle);
+  if(found !== expected) throw new Error(label + " expected " + expected + ", found " + found + ".");
+  return src.split(needle).join(repl);
+}
+
+function replaceBetween(src, start, end, body, label){
+  const a = src.indexOf(start);
+  if(a < 0) throw new Error(label + " start not found.");
+  const b = src.indexOf(end, a + start.length);
+  if(b < 0) throw new Error(label + " end not found.");
+  if(src.indexOf(start, a + start.length) >= 0) throw new Error(label + " start appears more than once.");
+  return src.slice(0, a) + body + src.slice(b);
+}
+
+function stripHeader(text, idx){
+  const p = text.indexOf(MARKER);
+  if(p < 0) throw new Error("Source marker missing from part " + idx + ".");
+  const header = text.slice(0, p);
+  const m = header.match(/SOURCE SHA-256:\s*([a-f0-9]{64})/i);
+  if(!m || m[1].toLowerCase() !== EXPECTED_HASH) throw new Error("Part " + idx + " checksum header mismatch.");
+  let s = text.slice(p + MARKER.length);
+  if(s.startsWith("\r\n")) s = s.slice(2);
+  else if(s.startsWith("\n")) s = s.slice(1);
+  return s;
+}
+
+function download(name, text){
+  const blob = new Blob([text], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2500);
+}
+
+const NEW_STAGES =
+`    const STAGES = [
+        { id: 0, code: '1-1', name: 'PALAYAN PATH', boss: 'KAPITAN BUWAYA', music: 0, mx: 70, my: 74, world: 0, variant: 0, region: 'BARRIO VERDE' },
+        { id: 1, code: '1-2', name: 'BAMBOO BRIDGE', boss: 'KAPITAN BUWAYA', music: 0, mx: 178, my: 74, world: 0, variant: 1, region: 'BARRIO VERDE' },
+        { id: 2, code: '1-3', name: 'KUBO HILLS', boss: 'KAPITAN BUWAYA', music: 0, mx: 286, my: 74, world: 0, variant: 2, region: 'BARRIO VERDE' },
+        { id: 3, code: '1-4', name: 'FIESTA PLAZA', boss: 'KAPITAN BUWAYA', music: 1, mx: 394, my: 74, world: 0, variant: 3, region: 'BARRIO VERDE', bossStage: 1 },
+
+        { id: 4, code: '2-1', name: 'RAINFOREST RUN', boss: 'HARING TIKBALANG', music: 1, mx: 70, my: 128, world: 1, variant: 0, region: 'GUBAT DIWATA' },
+        { id: 5, code: '2-2', name: 'WATERFALL HOLLOW', boss: 'HARING TIKBALANG', music: 1, mx: 178, my: 128, world: 1, variant: 1, region: 'GUBAT DIWATA' },
+        { id: 6, code: '2-3', name: 'BALETE RUINS', boss: 'HARING TIKBALANG', music: 1, mx: 286, my: 128, world: 1, variant: 2, region: 'GUBAT DIWATA' },
+        { id: 7, code: '2-4', name: 'DIWATA CANOPY', boss: 'HARING TIKBALANG', music: 1, mx: 394, my: 128, world: 1, variant: 3, region: 'GUBAT DIWATA', bossStage: 1 },
+
+        { id: 8, code: '3-1', name: 'MOONRISE PASS', boss: 'GINTONG BAKUNAWA', music: 1, mx: 70, my: 182, world: 2, variant: 0, region: 'BITUIN HIGHLANDS' },
+        { id: 9, code: '3-2', name: 'ECHO CAVE', boss: 'GINTONG BAKUNAWA', music: 1, mx: 178, my: 182, world: 2, variant: 1, region: 'BITUIN HIGHLANDS' },
+        { id: 10, code: '3-3', name: 'CRYSTAL CAVERN', boss: 'GINTONG BAKUNAWA', music: 1, mx: 286, my: 182, world: 2, variant: 2, region: 'BITUIN HIGHLANDS' },
+        { id: 11, code: '3-4', name: 'CLOUD TEMPLE', boss: 'GINTONG BAKUNAWA', music: 1, mx: 394, my: 182, world: 2, variant: 3, region: 'BITUIN HIGHLANDS', bossStage: 1 },
+
+        { id: 12, code: '4-1', name: 'ASHEN FIELDS', boss: 'EMPERADOR KAPRE', music: 1, mx: 70, my: 236, world: 3, variant: 0, region: 'APOY KINGDOM' },
+        { id: 13, code: '4-2', name: 'MOLTEN WORKS', boss: 'EMPERADOR KAPRE', music: 1, mx: 178, my: 236, world: 3, variant: 1, region: 'APOY KINGDOM' },
+        { id: 14, code: '4-3', name: 'LAVA FORTRESS', boss: 'EMPERADOR KAPRE', music: 1, mx: 286, my: 236, world: 3, variant: 2, region: 'APOY KINGDOM' },
+        { id: 15, code: '4-4', name: 'HARING APOY CITADEL', boss: 'EMPERADOR KAPRE', music: 1, mx: 394, my: 236, world: 3, variant: 3, region: 'APOY KINGDOM', bossStage: 1 }
+    ];
+`;
+
+const NEW_BUILD_STAGE =
+`    function buildStage(id) {
+        id = M.max(0, M.min(15, id | 0));
+        const cfg = STAGES[id], wid = cfg.world || 0, variant = cfg.variant || 0;
+        const cols = 128, rows = 15, grid = new Uint8Array(cols * rows);
+        const setT = (c, r, v) => { if (c >= 0 && c < cols && r >= 0 && r < rows) grid[r * cols + c] = v; };
+        const fill = (c0, r0, w, h, v) => { for (let r = r0; r < r0 + h; r++) for (let c = c0; c < c0 + w; c++) setT(c, r, v); };
+        fill(0, 12, cols, 3, 1);
+
+        const pit = (c, w) => { fill(c, 12, w, 3, 0); fill(c, 13, w, 2, 7); };
+        const plat = (c, r, w, v = 2) => fill(c, r, w, 1, v);
+        const pow = (c, r) => setT(c, r, 4);
+
+        pit(18 + variant, 4 + (wid > 1 ? 1 : 0));
+        pit(48 + wid, 4 + (variant === 3 ? 2 : 0));
+        if (id >= 8) pit(72 + variant, 3);
+        if (id >= 12) pit(92, 3 + variant);
+
+        plat(13, 9, 4, 3); pow(15, 9);
+        plat(27 + variant, 9 - (variant & 1), 5, 2);
+        fill(38, 10, 2, 2, 6);
+        plat(54, 8 - (wid === 2 ? 1 : 0), 5, 2);
+        plat(66, 9, 4, 3); pow(67, 9); pow(68, 9);
+        fill(80, 10, 6, 2, wid === 3 ? 6 : 1);
+        plat(92, 8, 5, 2);
+
+        if (variant >= 1) plat(34, 7, 4, 2);
+        if (variant >= 2) { plat(104, 7, 4, 2); pow(106, 7); }
+        if (variant >= 3) { plat(113, 9, 4, 3); plat(118, 7, 3, 2); }
+
+        if (wid === 1) { plat(43, 7, 3, 2); plat(73, 8, 3, 2); plat(101, 6, 4, 2); }
+        else if (wid === 2) { plat(31, 6, 3, 2); plat(59, 6, 4, 2); plat(86, 5, 3, 2); }
+        else if (wid === 3) { fill(20, 11, 5, 1, 6); fill(57, 11, 5, 1, 6); fill(88, 11, 6, 1, 6); }
+
+        const pipes = [
+            { c: 24 + (variant === 1 ? 2 : 0), r: 10, h: 2, gold: 0, tun: 1 },
+            { c: 62, r: 9, h: 3, gold: 1, tun: 0 },
+            { c: 76 + (wid > 1 ? 2 : 0), r: 10, h: 2, gold: 0, tun: 2 },
+            { c: 98, r: 10, h: 2, gold: 1, tun: 0 }
+        ];
+        if (variant === 2) pipes.push({ c: 43, r: 10, h: 2, gold: 0, tun: 0 });
+        for (const pp of pipes) fill(pp.c, pp.r, 2, pp.h, 8);
+
+        const items = [];
+        const coinCols = [7, 8, 9, 28, 29, 30, 55, 56, 57, 82, 83, 93, 94, 105, 106];
+        for (const c of coinCols) {
+            const rr = c > 103 ? 6 : c > 91 ? 6 : c > 53 && c < 59 ? 6 : c > 26 && c < 31 ? 7 : 10;
+            items.push({ x: c * core_1.TS + 3, y: rr * core_1.TS, t: 'coin', got: 0 });
+        }
+        items.push({ x: (15 + variant) * core_1.TS, y: 7 * core_1.TS, t: 'sili', got: 0 });
+        items.push({ x: (35 + wid) * core_1.TS, y: 10 * core_1.TS, t: 'buddy', got: 0 });
+        items.push({ x: (67 + variant) * core_1.TS, y: 7 * core_1.TS, t: id >= 8 ? '1up' : 'cape', got: 0 });
+        if (id >= 4) items.push({ x: 110 * core_1.TS, y: 7 * core_1.TS, t: 'cape', got: 0 });
+
+        const enemies = [
+            { type: 'imp', x: 12 * core_1.TS, y: 10 * core_1.TS, vx: -48 - wid * 4, hp: 1, dir: -1, home: 12 * core_1.TS, jT: 1.2 },
+            { type: 'beetle', x: 30 * core_1.TS, y: 10 * core_1.TS, vx: -52 - wid * 3, hp: 1, dir: -1, home: 30 * core_1.TS },
+            { type: 'chomper', x: 24 * core_1.TS + 6, y: 9 * core_1.TS, vx: 0, hp: 2, dir: -1, home: 24 * core_1.TS, baseY: 9 * core_1.TS, spitT: 1.8 - wid * 0.12 },
+            { type: 'frog', x: 45 * core_1.TS, y: 10 * core_1.TS, vx: -54 - wid * 3, hp: 1, dir: -1, home: 45 * core_1.TS, jT: 0.9 },
+            { type: 'golem', x: 58 * core_1.TS, y: 10 * core_1.TS, vx: -32 - wid * 2, hp: 3 + (wid > 1 ? 1 : 0), dir: -1, home: 58 * core_1.TS },
+            { type: 'beetle', x: 70 * core_1.TS, y: 10 * core_1.TS, vx: -56 - wid * 3, hp: 1, dir: -1, home: 70 * core_1.TS },
+            { type: 'frog', x: 88 * core_1.TS, y: 10 * core_1.TS, vx: -58 - wid * 2, hp: 1, dir: -1, home: 88 * core_1.TS, jT: 1.0 },
+            { type: 'imp', x: 96 * core_1.TS, y: 6 * core_1.TS, vx: -52 - wid * 3, hp: 1, dir: -1, home: 94 * core_1.TS, jT: 1.0 }
+        ];
+        if (variant >= 1 || id >= 4) {
+            enemies.push({ type: 'chomper', x: 76 * core_1.TS + 6, y: 9 * core_1.TS, vx: 0, hp: 2, dir: -1, home: 76 * core_1.TS, baseY: 9 * core_1.TS, spitT: 2.4 - wid * 0.15 });
+            enemies.push({ type: 'bat', x: 40 * core_1.TS, y: 6 * core_1.TS, baseY: 6 * core_1.TS, home: 40 * core_1.TS, hp: 1, dir: 1, ph: 0 });
+            enemies.push({ type: 'bat', x: 84 * core_1.TS, y: 5 * core_1.TS, baseY: 5 * core_1.TS, home: 84 * core_1.TS, hp: 1, dir: 1, ph: 1.5 });
+        }
+        if (variant >= 2 || id >= 8) {
+            enemies.push({ type: 'golem', x: 34 * core_1.TS, y: 10 * core_1.TS, vx: -32 - wid * 2, hp: 3 + wid, dir: -1, home: 34 * core_1.TS });
+            enemies.push({ type: 'bat', x: 100 * core_1.TS, y: 6 * core_1.TS, baseY: 6 * core_1.TS, home: 100 * core_1.TS, hp: 1, dir: 1, ph: 3 });
+        }
+        if (variant === 3 || id >= 12) {
+            enemies.push({ type: 'chomper', x: 111 * core_1.TS + 6, y: 9 * core_1.TS, vx: 0, hp: 2 + (wid > 2), dir: -1, home: 111 * core_1.TS, baseY: 9 * core_1.TS, spitT: 1.35 });
+            enemies.push({ type: 'golem', x: 116 * core_1.TS, y: 10 * core_1.TS, vx: -36, hp: 4 + wid, dir: -1, home: 116 * core_1.TS });
+        }
+
+        return {
+            cfg, cols, rows, grid, pipes, items, enemies, decor: (0, world_1.buildDecor)(wid),
+            tuns: [buildTunnel(wid, 1), buildTunnel(wid, 2)],
+            cpX: (52 + variant * 2) * core_1.TS, cpGot: 0, goalX: 121 * core_1.TS, bossArenaX: 104 * core_1.TS
+        };
+    }
+`;
+
+const NEW_START_STAGE =
+`    function startStage(id) {
+        id = M.max(0, M.min(15, id | 0));
+        ST = buildStage(id);
+        const wid = ST.cfg.world || 0, vv = ST.cfg.variant || 0;
+        PARTS.forEach(p => p.on = 0);
+        POPS.forEach(p => p.on = 0);
+        PROJS.forEach(p => p.on = 0);
+        PL = {
+            x: 56, y: 220, vx: 0, vy: 0, dir: 1, onG: 0, coyote: 0, jBuf: 0, dbl: 0,
+            hp: 4, maxHp: 4, lives: 3, inv: 0, hurtT: 0, form: 0, reserve: null,
+            atkT: 0, landT: 0, riding: 0, score: 0, coins: 0, gliding: 0, wet: 0
+        };
+        BUD = null;
+        const bh = 10 + wid * 3 + vv * 2 + (ST.cfg.bossStage ? 8 : 0);
+        BOSS = { id: wid, name: ST.cfg.boss, x: 117 * core_1.TS, y: 8 * core_1.TS, vx: -58 - wid * 4, vy: 0, hp: bh, maxHp: bh, active: 0, alive: 1, atkT: 1.5, hurtT: 0, dir: -1, tele: 0, dieT: 0, dead: 0 };
+        inTun = 0;
+        pipeAnim = null;
+        irisR = 0;
+        camX = 0;
+        hitStop = 0;
+        shakeT = 0;
+        winT = 0;
+        bannerT = 170;
+        (0, world_1.getPar)(wid);
+        (0, world_1.getTiles)(wid);
+        initAmb(wid, 0);
+        ambCam = 0;
+        state = 'play';
+    }
+`;
+
+const NEW_MAP =
+`    /* ---------- Overworld map ---------- */
+    const MAP_DEC = [['palm', 42, 276], ['kubo', 102, 276], ['palm2', 206, 112], ['bush', 44, 104], ['mango', 244, 92], ['palm', 430, 102], ['bamboo', 456, 160], ['pillar', 426, 198], ['brazier', 368, 246], ['bush3', 410, 276]];
+    function drawMap() {
+        g.imageSmoothingEnabled = false;
+        rc(0, 0, core_1.SW, core_1.SH, core_1.P.blu1);
+        for (let y = 0; y < core_1.SH; y += 4)
+            (0, core_1.dithRect)(g, 0, y, core_1.SW, 1, core_1.P.blu1, core_1.P.blu2, M.floor(y / core_1.SH * 10) + 2);
+
+        const worldNames = ['BARRIO VERDE', 'GUBAT DIWATA', 'BITUIN HIGHLANDS', 'APOY KINGDOM'];
+        const worldCols = [core_1.P.grn2, core_1.P.blu3, core_1.P.pur2, core_1.P.red2];
+
+        for (let w = 0; w < 4; w++) {
+            const y = 52 + w * 54;
+            rc(26, y - 20, 420, 40, core_1.P.ink);
+            rc(28, y - 18, 416, 36, w === (mapI >> 2) ? 'rgba(245,196,81,0.18)' : 'rgba(255,255,255,0.05)');
+            rc(32, y - 14, 82, 5, worldCols[w]);
+            txt('WORLD ' + (w + 1) + ' · ' + worldNames[w], 36, y + 14, w === (mapI >> 2) ? core_1.P.gld3 : core_1.P.sil2, 'left', 8);
+        }
+
+        for (const pair of MAP_DEC) {
+            const spr = (0, world_1.getDecor)(pair[0]);
+            g.drawImage(spr, pair[1] - (spr.def.w >> 1), pair[2] - spr.def.h + 1);
+        }
+
+        for (let i = 0; i < STAGES.length - 1; i++) {
+            const a = STAGES[i], b = STAGES[i + 1], n = 8;
+            for (let k = 1; k < n; k++) {
+                const t = k / n, px = a.mx + (b.mx - a.mx) * t, py = a.my + (b.my - a.my) * t;
+                if (i + 1 >= SAV.unlocked) rc(px - 1, py - 1, 3, 3, core_1.P.car2);
+                else { rc(px - 2, py - 2, 5, 5, core_1.P.ink); rc(px - 1, py - 1, 3, 3, core_1.P.gld3); }
+            }
+        }
+
+        STAGES.forEach((s, i) => {
+            const un = i < SAV.unlocked, cl = SAV.cleared & (1 << i), boss = (i & 3) === 3;
+            (0, core_1.pixEll)(g, s.mx, s.my + 3, boss ? 20 : 17, boss ? 12 : 10, 'rgba(0,0,0,0.32)');
+            (0, core_1.pixEll)(g, s.mx, s.my, boss ? 21 : 18, boss ? 20 : 17, core_1.P.ink);
+            (0, core_1.pixEll)(g, s.mx, s.my, boss ? 18 : 16, boss ? 17 : 15, !un ? core_1.P.car1 : cl ? core_1.P.grn2 : boss ? core_1.P.red2 : core_1.P.gld2);
+            (0, core_1.pixEll)(g, s.mx - 2, s.my - 5, boss ? 12 : 10, 6, !un ? core_1.P.car2 : cl ? core_1.P.grn3 : boss ? core_1.P.pnk : core_1.P.gld3);
+            txt(s.code, s.mx, s.my + 4, un ? core_1.P.ink : core_1.P.sil1, 'center', 8);
+            if (boss) txt('★', s.mx, s.my - 18, un ? core_1.P.gld3 : core_1.P.sil1, 'center', 9);
+            if (!un) {
+                rc(s.mx - 5, s.my - 15, 10, 8, core_1.P.ink);
+                rc(s.mx - 4, s.my - 14, 8, 6, core_1.P.sil1);
+                rc(s.mx - 3, s.my - 20, 6, 6, core_1.P.ink);
+                rc(s.mx - 2, s.my - 19, 4, 5, core_1.P.car2);
+            }
+            if (cl) {
+                rc(s.mx + 10, s.my - 22, 2, 14, core_1.P.ink);
+                rc(s.mx + 12, s.my - 22, 10, 7, core_1.P.red2);
+                rc(s.mx + 12, s.my - 22, 10, 2, core_1.P.pnk);
+            }
+            if (i === mapI) {
+                glowAt(s.mx, s.my, 1.2, 0.35 + 0.15 * M.sin(tick * 0.14));
+                g.drawImage((0, sprites_1.getLoloSp)('idle' + ((tick >> 5) & 1), 0, 0), s.mx - 22, (s.my - 62 + M.sin(tick * 0.14) * 3) | 0);
+            }
+        });
+
+        panel(16, 282, 448, 66);
+        const cur = STAGES[mapI], ok = mapI < SAV.unlocked, done = SAV.cleared & (1 << mapI);
+        txt(cur.region + ' · ' + cur.code + ' ' + cur.name, 34, 306, ok ? core_1.P.gld2 : core_1.P.sil1, 'left', 11);
+        txt('BOSS: ' + cur.boss + (cur.bossStage ? ' · WORLD BOSS' : ' · GUARDIAN'), 34, 326, core_1.P.sil2, 'left', 9);
+        txt(done ? 'CLEARED' : ok ? 'START / B: PLAY' : 'LOCKED', 444, 326, done ? core_1.P.grn3 : ok ? core_1.P.gld3 : core_1.P.red2, 'right', 10);
+        txt('16-STAGE QUEST · 4 WORLDS', 240, 24, core_1.P.bar3, 'center', 12);
+    }
+`;
+
+function applyPatch(src){
+  if(!src.includes("Arcade 94 v47 HD")) throw new Error("This does not look like the original Arcade94 v47 HTML.");
+  if(!src.includes("SUPER LOLO") || !src.includes("PACIFIC WINGS") || !src.includes("METAL FURY")) throw new Error("Required Arcade94 modules were not found.");
+  if(src.includes("Arcade94 v48 Super Lolo Repaired")) throw new Error("This source already appears to be upgraded.");
+
+  let out = src;
+
+  out = out.replace(
+    "<title>Arcade 94 v47 HD · Pacific Wings · Final Gear · Metal Fury · Island Misfits · Super Lolo</title>",
+    "<title>Arcade94 v48 Super Lolo Repaired v3 · Pacific Wings · Final Gear · Metal Fury · Island Misfits · Super Lolo</title>"
+  );
+
+  out = replaceBetween(out, "    const STAGES = [", "    function buildTunnel", NEW_STAGES + "    function buildTunnel", "Super Lolo 16-stage table");
+  out = replaceBetween(out, "    function buildStage(id) {", "    /* ---------- Particle / popup / projectile / ambient pools ---------- */", NEW_BUILD_STAGE + "    /* ---------- Particle / popup / projectile / ambient pools ---------- */", "Super Lolo stage generator");
+
+  const saveNeedle =
+`    const persist = () => { try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(SAV));
+    }
+    catch (e) { } };
+    /* ---------- Stages ---------- */`;
+
+  const saveRepl =
+`    const persist = () => { try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(SAV));
+    }
+    catch (e) { } };
+    if (!SAV.v48Expanded) {
+        SAV.unlocked = M.max(1, M.min(16, SAV.unlocked || 1));
+        SAV.cleared = SAV.cleared || 0;
+        SAV.v48Expanded = 1;
+        persist();
+    }
+    else {
+        SAV.unlocked = M.max(1, M.min(16, SAV.unlocked || 1));
+    }
+    /* ---------- Stages ---------- */`;
+
+  out = replaceOnce(out, saveNeedle, saveRepl, "Super Lolo save migration");
+  out = replaceBetween(out, "    function startStage(id) {", "    const tAt =", NEW_START_STAGE + "    const tAt =", "Super Lolo stage start");
+
+  out = replaceOnce(
+    out,
+    "        if (id + 1 >= SAV.unlocked && id < 3)\n            SAV.unlocked = id + 2;",
+    "        if (id + 1 >= SAV.unlocked && id < 15)\n            SAV.unlocked = id + 2;",
+    "Super Lolo 16-stage unlock rule"
+  );
+
+  out = replaceOnce(
+    out,
+    "        const id = ST.cfg.id, par = (0, world_1.getPar)(id), ts = (0, world_1.getTiles)(id);",
+    "        const sid = ST.cfg.id, id = ST.cfg.world || (sid >> 2), par = (0, world_1.getPar)(id), ts = (0, world_1.getTiles)(id);",
+    "Super Lolo world-ID graphics safety"
+  );
+
+  out = replaceBetween(out, "    /* ---------- Overworld map ---------- */", "    /* ---------- Main step/draw ---------- */", NEW_MAP + "    /* ---------- Main step/draw ---------- */", "Super Lolo 16-node world map");
+
+  out = replaceOnce(out,
+`        else if (state === 'map') {
+            if (H.l || H.d)
+                mapI = (mapI + 3) % 4;
+            if (H.r || H.u)
+                mapI = (mapI + 1) % 4;
+            if (H.e)
+                state = 'title';
+            else if (go && mapI < SAV.unlocked)
+                startStage(mapI);
+        }`,
+`        else if (state === 'map') {
+            const col = mapI & 3, row = mapI >> 2;
+            if (H.l) mapI = row * 4 + ((col + 3) & 3);
+            if (H.r) mapI = row * 4 + ((col + 1) & 3);
+            if (H.u) mapI = ((row + 3) & 3) * 4 + (mapI & 3);
+            if (H.d) mapI = ((row + 1) & 3) * 4 + (mapI & 3);
+            if (H.e)
+                state = 'title';
+            else if (go && mapI < SAV.unlocked)
+                startStage(mapI);
+        }`,
+    "Super Lolo map controls"
+  );
+
+  out = replaceAllExact(out, "mapI = M.min(3, SAV.unlocked - 1);", "mapI = M.min(15, SAV.unlocked - 1);", "Super Lolo clear-return map cap", 2);
+
+  out = out.replace(
+    "const tabs = ['LOLO POSES', 'BUDDY', '6 ENEMIES', '4 BOSSES'];",
+    "const tabs = ['LOLO POSES', 'BUDDY', '6 ENEMIES', '4 WORLD BOSSES'];"
+  );
+
+  out = out.replace(END_TAG, "\n<!-- Arcade94 v48 Super Lolo Repaired v3 upgrade applied -->\n" + END_TAG);
+
+  if(!out.includes("PALAYAN PATH") || !out.includes("HARING APOY CITADEL")) throw new Error("16-stage Super Lolo data did not apply.");
+  if(!out.includes("Arcade94 v48 Super Lolo Repaired v3")) throw new Error("v48 repaired title marker did not apply.");
+  if(out.includes("banner = ST.cfg.code")) throw new Error("Unsafe banner assignment found.");
+  if(!out.includes("PACIFIC WINGS") || !out.includes("METAL FURY") || !out.includes("FINAL GEAR")) throw new Error("Shared hub modules missing after patch.");
+  if(!out.trimEnd().endsWith(END_TAG)) throw new Error("HTML closing structure check failed.");
+
+  try {
+    const mainScriptStart = out.lastIndexOf("<script>");
+    const mainScriptEnd = out.lastIndexOf(END_TAG);
+    if (mainScriptStart < 0) throw new Error("Main game script not found.");
+    if (mainScriptEnd <= mainScriptStart) throw new Error("Main game script end not found.");
+    new Function(out.slice(mainScriptStart + 8, mainScriptEnd));
+  } catch (syntaxError) {
+    throw new Error("Generated JavaScript failed syntax check: " + syntaxError.message);
+  }
+
+  return out;
+}
+
+async function loadSource(){
+  try{
+    setStatus("", "Loading verified Arcade94 source parts from GitHub…");
+    const parts = [];
+
+    for(let i = 1; i <= TOTAL_PARTS; i++){
+      setStatus("", "Loading source part " + i + " of " + TOTAL_PARTS + "…");
+      const response = await fetch(partUrl(i), {cache:"no-store"});
+      if(!response.ok) throw new Error("Part " + i + " returned HTTP " + response.status + ".");
+      parts.push(stripHeader(await response.text(), i));
+      mParts.textContent = i + " of " + TOTAL_PARTS;
+    }
+
+    const src = parts.join("");
+    const hash = await sha256(src);
+    const lineCount = splitLines(src).length;
+    mLines.textContent = lineCount.toLocaleString();
+
+    if(hash !== "unavailable" && hash !== EXPECTED_HASH) throw new Error("Reconstructed source checksum does not match the verified original.");
+    if(!src.startsWith("<!DOCTYPE html>") || !src.includes("SUPER LOLO") || !src.includes("PACIFIC WINGS") || !src.includes("METAL FURY") || !src.trimEnd().endsWith(END_TAG)) throw new Error("Reconstructed source failed Arcade94 structure check.");
+
+    BASE_SOURCE = src;
+    buildBtn.disabled = false;
+    setStatus("good", "Source verified. Tap Build Repaired Super Lolo v48 File.");
+  } catch(e) {
+    buildBtn.disabled = true;
+    setStatus("bad", "Could not load the verified source.\n\n" + (e && e.message ? e.message : String(e)));
+  }
+}
+
+buildBtn.addEventListener("click", () => {
+  try{
+    buildBtn.disabled = true;
+    setStatus("", "Applying repaired Super Lolo v48 Stage 1 upgrade…");
+    const upgraded = applyPatch(BASE_SOURCE);
+    download("Arcade_94_v48_SuperLolo_REPAIRED.html", upgraded);
+    setStatus("good", "Done. Download created:\n\nArcade_94_v48_SuperLolo_REPAIRED.html\n\nOpen it. If the gamehub appears, choose Super Lolo and check the 16-stage map. Your original v47 file was not changed.");
+  } catch(e) {
+    setStatus("bad", "Build stopped safely. No game file was changed.\n\n" + (e && e.message ? e.message : String(e)));
+  } finally {
+    buildBtn.disabled = false;
+  }
+});
+
+loadSource();
+})();
+</script>
+</body>
+</html>
